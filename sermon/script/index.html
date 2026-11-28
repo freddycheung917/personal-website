@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>超過所求所想｜講稿</title>
+<style>
+:root{--fs:26px;--bg:#0e161d;--card:#16222b;--tx:#f3efe7;--gold:#d4aa55;--dim:#8fa0ad;--teal:#5db3ab;--bd:#243542}
+body.light{--bg:#faf6ec;--card:#fff;--tx:#1f2328;--gold:#9a6b00;--dim:#6b7580;--teal:#0f7d74;--bd:#e2d9c4}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:var(--fs);line-height:1.75}
+#side{position:fixed;left:0;top:0;bottom:0;width:260px;padding:20px 14px;background:var(--card);border-right:1px solid var(--bd);overflow-y:auto;z-index:5}
+#side .ttl{font-size:20px;font-weight:700;color:var(--gold);padding:4px 10px 14px;line-height:1.4}
+#side a{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--tx);border-radius:12px;padding:14px 12px;font-size:20px;line-height:1.3;margin-bottom:4px;min-height:52px}
+#side a.n2{padding:10px 12px 10px 48px;font-size:18px;min-height:44px;color:var(--dim)}
+#side a.on{background:rgba(212,170,85,.18);color:var(--gold);font-weight:700}
+.nn{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.tools{display:flex;gap:8px;padding:14px 4px 4px;flex-wrap:wrap}
+.tools button{flex:1;min-width:52px;height:52px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:20px;font-weight:700;font-family:inherit}
+.tools button:active{background:var(--gold);color:#000}
+#top{display:none}
+main{margin-left:260px;padding:24px 56px 160px;max-width:1100px}
+section{padding-top:20px;margin-bottom:40px;scroll-margin-top:12px}
+section header{display:flex;gap:20px;align-items:center;margin:30px 0 22px;padding-bottom:16px;border-bottom:2px solid var(--gold)}
+.hn{font-size:48px;font-weight:700;color:var(--gold);width:64px;text-align:center}
+h2{margin:0;font-size:1.35em;line-height:1.3}
+.hs{color:var(--dim);font-size:.62em;margin-top:2px}
+p{margin:0 0 .85em;position:relative}
+p.st{color:var(--dim);font-style:italic;font-size:.85em}
+h3{color:var(--gold);font-size:1.12em;margin:1.4em 0 .5em;scroll-margin-top:12px}
+blockquote{margin:.9em 0 1.1em;padding:16px 22px;border-left:6px solid var(--gold);background:var(--card);border-radius:0 14px 14px 0;color:var(--gold);font-weight:600;position:relative}
+blockquote b{color:var(--tx)}
+b{color:var(--gold)}
+.pp{display:inline-block;font-size:14px;line-height:1;font-style:normal;font-weight:700;color:var(--bg);background:var(--teal);border-radius:8px;padding:5px 8px;margin-right:10px;vertical-align:middle;position:relative;top:-2px;letter-spacing:.5px}
+@media (max-width:1000px){
+ #side{display:none}
+ main{margin:0;padding:84px 22px 140px}
+ #top{display:block;position:fixed;top:0;left:0;right:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:8px 10px 6px;padding-top:max(8px,env(safe-area-inset-top))}
+ #top .row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+ #top a{flex:none;text-decoration:none;color:var(--tx);border:1px solid var(--bd);border-radius:22px;padding:11px 18px;font-size:19px;white-space:nowrap}
+ #top a.on{background:var(--gold);color:#000;font-weight:700;border-color:var(--gold)}
+ #top .row2{margin-top:6px}
+ #top .row2 a{font-size:16px;padding:8px 14px;color:var(--dim)}
+ #top .row2 a.on{color:#000}
+ #top .tl{display:flex;gap:6px;margin-top:6px}
+ #top .tl button{flex:1;height:44px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:18px;font-weight:700;font-family:inherit}
+ section{scroll-margin-top:200px}
+ h3,#t1,#t2,#t3,#t4,#t5{scroll-margin-top:200px}
+}
+#fab{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--gold);color:#000;border:0;font-size:26px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:6}
+
+#tp{position:fixed;left:260px;right:0;bottom:0;z-index:7;display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+#tp button{height:60px;min-width:60px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:24px;font-weight:700;font-family:inherit;padding:0 16px}
+#tp button:active{background:var(--gold);color:#000}
+#tp #play{min-width:96px;background:var(--gold);color:#000;border-color:var(--gold);font-size:28px}
+#tp .lv{min-width:120px;text-align:center;line-height:1.2;font-size:22px;font-weight:700;color:var(--gold)}
+#tp .lv small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+#tp #rl{font-size:17px}
+#tp #rl.off{opacity:.5}
+#rline{position:fixed;left:260px;right:0;top:33%;height:0;border-top:3px solid rgba(212,170,85,.55);z-index:4;pointer-events:none;display:none}
+#rline::before{content:"▶";position:absolute;left:8px;top:-17px;font-size:22px;color:var(--gold)}
+body.rl #rline{display:block}
+body.rl::before,body.rl::after{content:"";position:fixed;left:260px;right:0;z-index:3;pointer-events:none}
+body.rl::before{top:0;height:20%;background:linear-gradient(to bottom,var(--bg),transparent);opacity:.8}
+body.rl::after{bottom:0;height:30%;background:linear-gradient(to top,var(--bg),transparent);opacity:.8}
+main{padding-bottom:300px}
+#fab{bottom:96px}
+@media (max-width:1000px){body.rl::before,body.rl::after{left:0}#tp,#rline{left:0}#tp{gap:6px}#tp button{min-width:52px;padding:0 10px}#tp .lv{min-width:90px;font-size:19px}}
+
+#bar{position:fixed;left:260px;right:0;bottom:0;z-index:7;background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(0,0,0,.25);padding:8px 14px calc(8px + env(safe-area-inset-bottom))}
+#bar #tp{position:static;box-shadow:none;border:0;padding:6px 0 0;left:auto;right:auto}
+#tm{display:flex;gap:10px;align-items:center;justify-content:center}
+#tm button{height:52px;min-width:52px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:22px;font-weight:700;font-family:inherit;padding:0 12px}
+#tm button:active{background:var(--gold);color:#000}
+#tmgo{min-width:84px;background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+#clock{font-size:44px;font-weight:700;font-variant-numeric:tabular-nums;min-width:150px;text-align:center;line-height:1;color:var(--tx)}
+#clock.w5{color:#e8b63a}#clock.w2{color:#ff9a3c}#clock.w0{color:#ff5a5a}
+#prog{min-width:190px;font-size:18px;line-height:1.3;text-align:left}
+#prog b{color:inherit}
+#prog .st{display:block;font-weight:700}
+#prog .ok{color:var(--gold)}#prog .ah{color:#4fd18b}#prog .bh{color:#ff6b6b}
+#tm .len{font-size:16px;color:var(--dim);min-width:62px;text-align:center;line-height:1.2}
+main{padding-bottom:380px}
+#fab{bottom:160px}
+@media (max-width:1000px){#bar{left:0}#clock{font-size:36px;min-width:120px}#prog{min-width:130px;font-size:15px}#tm{gap:6px}}
+</style></head><body>
+<nav id="side"><div class="ttl">超過所求所想<br><span style="font-size:15px;color:var(--dim);font-weight:400">以弗所書 3:20 · 講稿</span></div>
+<a class="n1" href="#s1" data-t="s1"><span class="nn">一</span><span class="nt">引言</span></a>
+<a class="n1" href="#s2" data-t="s2"><span class="nn">二</span><span class="nt">經文世界</span></a>
+<a class="n1" href="#s3" data-t="s3"><span class="nn">三</span><span class="nt">我哋嘅處境</span></a>
+<a class="n1" href="#s4" data-t="s4"><span class="nn">四</span><span class="nt">Appraisal 嗰日</span></a>
+<a class="n1" href="#s5" data-t="s5"><span class="nn">五</span><span class="nt">神能，但神唔一定做</span></a>
+<a class="n1" href="#s6" data-t="s6"><span class="nn">六</span><span class="nt">點樣仲可以頌讚？</span></a>
+<a class="n2" href="#t1" data-t="t1">第一　冇能力？</a>
+<a class="n2" href="#t2" data-t="t2">第二　冇愛？</a>
+<a class="n2" href="#t3" data-t="t3">第三　有旨意？</a>
+<a class="n2" href="#t4" data-t="t4">總結　三樣擺埋</a>
+<a class="n2" href="#t5" data-t="t5">祈禱有咩用？</a>
+<div class="tools"><button data-a="-" aria-label="字體縮小">A−</button><button data-a="+" aria-label="字體放大">A＋</button><button data-a="t" aria-label="深淺色">深淺</button></div></nav>
+<div id="top"><div class="row" id="r1"></div><div class="row row2" id="r2" hidden></div>
+<div class="tl"><button data-a="-">A−</button><button data-a="+">A＋</button><button data-a="t">深淺</button></div></div>
+<main>
+<section id="s1" data-sec="1"><header><div class="hn">一</div><div><h2>引言</h2><div class="hs">誰更信祈禱？　·　PPT 1–9</div></div></header><p><span class="pp">p.2</span>弟兄姊妹，主內平安。</p><p>今日同大家睇一節經文，以弗所書 3:20。我想由一個故事講起。</p><p><span class="pp">p.2</span>話說有個小鎮，有間小教會。有一日，教會隔離開咗一間酒吧。每晚音樂開到震天，酒客飲醉咗，仲喺教會門口搞事。牧師同教友真係好困擾，但報警、投訴都冇用，點算呢？牧師話：「我哋一齊祈禱啦。」於是成間教會日夜切切禱告：「主啊，求你出手，開一條出路，還返個安靜嘅環境畀我哋，最好令佢做唔落去。」</p><p><span class="pp">p.3</span>禱告咗冇幾耐，有一日朝早，幾架工程車突然駛到。市政局緊急宣布，酒吧正門口地底檢測到高壓電纜老化，有安全風險，即時用幾塊兩米高嘅大鐵板，「嘭」一聲圍正喺酒吧門口，車入唔到、人行唔過，連個招牌都遮住埋。更絕嘅係，工程公司話要等外國訂購特別零件，成個地盤擺喺度一動不動、完全冇聲，淨係塊大圍板死死實實封住門口足足半年。教會即刻清靜晒，而酒吧就拍足半年烏蠅，交唔起租，徹底倒閉。</p><p class="st">（停一停）</p><p><span class="pp">p.4</span>老闆嬲到跳。佢諗：條街咁長，早唔圍晚唔圍，偏偏喺教會日日祈禱之後就圍正我門口？肯定係教會搞出嚟！於是佢上法庭，告教會，要求賠償營業損失。</p><p>審訊嗰日，老闆企起身，指住班教友：「法官大人，就係佢哋日夜祈禱，引嚟市政局圍板封舖，搞到我執笠！」教會呢邊，律師同教友即刻緊張起上嚟，連忙擺手：「法官大人，我哋只係祈禱啫！政府工程、市政規劃，邊係我哋祈禱控制到？呢單純屬巧合，同我哋無關！」</p><p><span class="pp">p.5</span>法官聽晒雙方講，摸住下巴，講咗一句：「我唔知呢單案最後點判。但係有一樣嘢，我好清楚：喺呢個法庭入面，酒吧老闆相信祈禱係有效嘅；而一班基督徒，反而唔信。」</p><p class="st">（停。等笑聲落。）</p><p><span class="pp">p.6</span>笑完之後，我想問一句：呢個笑話，係笑緊邊個？</p><p>係笑緊我哋。</p><p>我哋成日話「祈禱」。主日有祈禱，飯前有祈禱，臨睡有祈禱。但係如果有一日，我哋求嘅嘢真係發生，我哋係歡呼，定係驚一驚，仲要搵律師解釋：「我哋唔係真係想㗎」？</p><p>我自己都要誠實：我有啲祈禱，求嗰陣，心入面其實有一把聲：「求吓啫，應該唔會真係得㗎啦。」</p><p><span class="pp">p.7</span>所以今日，我想同大家一齊問一個最基本嘅問題：祈禱，有咩用？</p><p>有人話，祈禱令我心平氣和。有人話，祈禱唔係改變事情，係改變自己。又有人話，祈禱係同神傾偈，唔使有咩目的。</p><p>呢啲都有道理。但係今日，我想帶大家睇一節經文。呢節經文，好多時都係牧師喺崇拜完結時祝福用嘅。我哋一齊讀下：</p><blockquote><span class="pp">p.8</span>「神能照著運行在我們心裏的大能充充足足地成就一切，超過我們所求所想的。」（以弗所書 3:20）</blockquote><p>如果淨係單聽呢一句，好似神會俾我哋成功、健康、富足，仲要多過我哋想像。</p><p><span class="pp">p.9</span>但係，寫呢句嘅人，唔係喺順境入面寫嘅。佢當時坐緊監，冇自由，冇得揀環境。呢個人，係使徒保羅。</p><p>今日同大家睇下，佢點解可以講出讚美上帝嘅禱告。</p></section>
+<section id="s2" data-sec="1"><header><div class="hn">二</div><div><h2>經文世界</h2><div class="hs">寫信嘅人，同收信嘅人　·　PPT 10–17</div></div></header><p><span class="pp">p.10</span>先講寫信嘅人。</p><p>3:1，保羅話：「為你們外邦人作基督耶穌被囚的我保羅」。4:1 再講一次：「我為主被囚的」。</p><p>即係話，呢封信，係一個坐緊監嘅人寫嘅。冇自由，冇得揀，行唔出去。</p><p>保羅就係呢個情況下，寫咗以弗所書。</p><p><span class="pp">p.11</span>而呢封信嘅收信人，解經家會有唔同嘅詮釋。主要係以弗所一帶嘅外邦信徒，即係唔係猶太人。</p><p>點解咁講？因為第二章話：「你們從前按肉體是外邦人」。</p><p>另外，最古老嘅抄本，以弗所書 1:1 冇「在以弗所」呢幾個字。所以好多學者推測，呢封信係一封傳閱信，由使者帶去小亞細亞（今日土耳其西部）嘅多間教會，逐間宣讀。</p><p><span class="pp">p.12</span>點解重要？因為當時嘅教會，好多信徒係猶太人：有猶太嘅血統、傳統、聖經。外邦信徒入咗教會，佢哋心入面會唔會有一個問題：「我係咪真係屬於呢度？」</p><p><span class="pp">p.13</span>保羅喺 2:11–12 講咗佢哋嘅處境：與基督<b>無關</b>，與以色列選民團體<b>隔絕</b>，在應許的約上是<b>局外人</b>，在世上<b>沒有指望</b>，<b>沒有神</b>。</p><p><span class="pp">p.15</span>不過，保羅無停喺度。2:13，一個轉折，兩個字：「如今」。</p><blockquote>「從前你們是遠離神的人，<b>如今</b>卻在基督耶穌裏，靠著他的血，已經得以親近了。14因為他自己是我們的和平，使雙方合而為一，<b>拆毀了中間隔絕的牆</b>⋯⋯」</blockquote><p><span class="pp">p.16</span>呢堵牆係乜？有學者認為，可能係聖殿裡面嗰堵隔牆，外邦人唔可以越過。而其實保羅要坐監，導火線正正係有人指佢帶外邦人入聖殿，而且仲點名話個外邦人係以弗所人特羅非摩（使徒行傳 21:28 至 29）。</p><p><span class="pp">p.17</span>去到 2:19，保羅講出個結論：</p><blockquote>「這樣，你們不再作外人和客旅，是與聖徒同國，是神家裡的人了。」</blockquote><p>外人，變成同國。客旅，變成家裡人。</p><p>從前連入都入唔到嘅人，而家竟然係神嘅家人。</p><p><span class="pp">p.18</span>以弗所嘅外邦信徒，其實已經入咗教會，同猶太信徒坐埋一齊。但係心入面，可以想像，始終有一個位，覺得自己係外人。</p><p>呢種感覺，我哋當中好多人，應該唔陌生。</p><p>我哋當中有人有住，有車，有工開，有交稅，日常生活，同一個加拿大人，好似冇乜分別。但係總有一樣嘢，仲未拎到。</p><p><span class="pp">p.19</span>我唔係話，我哋同以弗所人一模一樣。佢哋面對嘅，係信仰上屬唔屬於；我哋面對嘅，係身分文件。但係「被擋喺外面，懷疑自己屬唔屬於」呢種心情，兩邊都有。</p><p>所以保羅嗰句「你哋不再作外人」，我諗，唔淨係講俾二千年前嘅以弗所人聽。</p></section>
+<section id="s3" data-sec="1"><header><div class="hn">三</div><div><h2>我哋嘅處境</h2><div class="hs">Y&F 兩年幾　·　PPT 18–22</div></div></header><p><span class="pp">p.20</span>Yonge &amp; Finch係一間接待香港新移民嘅教會。兩年幾前我哋開始係呢度聚會。</p><p>幾年前，我哋離開熟悉嘅地方，嚟到加拿大，希望重新開始生活。第一年學習生存、點樣用3個3，兩個鐘之內搭TTC去多幾個華超買餸、為嘅只係慳得一蚊得一蚊，留個錢旁身；</p><p>第一次經歷白色聖誕，我哋覺得非常浪漫；但經歷過-20度(體感溫度係-30度)下帶小朋友行5分鐘返學嘅路，我哋知道要有一架車。點樣揀車、點樣養車、點樣洗車，又係一課生存技能訓練班。</p><p>到一切Settle Down，我哋發現搵份自己專長嘅工原來都係一種奢侈；唔緊要，搵住份Parttime先，搵住份唔係做開嘅先；</p><p>當我哋以為只要咬緊牙關，交足所有表格，就會有一個身份，我哋又發現，原來呢個世界唔係你做得啱，就會有應有嘅結果。</p><p><span class="pp">p.21</span>面對要等50年，我哋曾經嬲過，爭取過、甚至乎去到最後，我哋只能以平常心去面對；當移民部長話，加拿大有好多移民嘅Pathway，呢條路唔得，仲可以試下其他。</p><p>嗰一刻，連嬲嘅氣力都無。弟兄姊妹，呢個係我哋嘅經歷。我哋帶種一份見步行步，無路就暫時企係度嘅心態，過咗呢兩年。</p><p><span class="pp">p.22</span>以弗所人被擋在牆外面，我諗我哋都好明白。</p></section>
+<section id="s4" data-sec="1"><header><div class="hn">四</div><div><h2>Appraisal 嗰日</h2><div class="hs">我嘅見證　·　PPT 23–31</div></div></header><p><span class="pp">p.23</span>今年十月，我上司同我做 Appraisal。</p><p><span class="pp">p.24</span>去到尾，佢問我：「Freddy，有冇咩需要我為你禱告？」</p><p>我望住佢，答咗兩個字：「PR。」</p><p>我要老實同大家講，我嗰個答案，唔係帶住期望講嘅。我哋攞咗 AIP 年幾，一直無聲無氣。我講「PR」，基本上係條件反射，順口就答出嚟。</p><p><span class="pp">p.25</span>然後佢就帶住我祈禱，去到最尾，佢嘅禱告係咁嘅：</p><blockquote>「神呀，我大膽地去求，求你俾 Freddy 一家 PR 嘅申請，可以今年之內通過。」</blockquote><p>老實講，當時嘅我心入面諗嘅係：</p><p>「唔好玩啦。有咩可能。」</p><p><span class="pp">p.26</span>大家記唔記得開頭個故事？教會嗰班人話：「我哋只係祈禱啫，祈禱點可能真係叫一間酒吧執笠？」</p><p>我就係嗰班人。</p><p><span class="pp">p.27</span>然後，十一月五號。加拿大政府宣布咗一個特別嘅移民政策：政府會特別增加20萬PR配額，當中有3萬幾，係俾HK Pathway。預期2027年內，完成所有申請嘅過案。</p><p><span class="pp">p.31</span>雖然直至今日，我仲未收到 PR。但我嘅感受係：我對神嘅信心，原來係好細。上司求嘅，係我一家，今年之內。我唔敢話，呢個政策轉變就係我上司禱告嘅直接答案。但係呢件事令我重新思想，原來神所能做嘅，遠遠超過我當時所能想像。</p><blockquote>「超過我們所求所想的。」</blockquote><p><span class="pp">p.28</span>寫緊呢份講章嘅時候，我WhatsApp有唔少朋友，收到要去打手指模；IRCC Backlog條隊，終於都識郁喇⋯⋯我反而擔心依家係打手指模嘅舖頭會有Backlog。</p><p>當然，我哋知道，呢個政策上嘅轉變，唔係一個人嘅功勞，係好多人嘅努力。</p><p><span class="pp">p.29</span>多謝國會議員，喺議會入面，為香港人發聲。</p><p>多謝民間組織，同每一次集會嘅籌辦同義工，一次又一次落力。</p><p><span class="pp">p.30</span>多謝每一位一齊簽名、一齊出席集會嘅香港人。我都有簽名，有出席集會，有出一分力。但係我知道，我只係其中一個。</p><p><span class="pp">p.29</span>最後，多謝我上司。係佢，俾我見到，原來可以放膽咁求。</p><p>不過如果你睇返加拿大今日嘅處境，係生活成本高，可居住房屋缺少嘅情況下，IRCC維持現狀，每年俾幾千Quota H&amp;C，係更合理嘅做法。無原因為你哋呢班無票嘅臨時居民，去得罪有票嘅國民，係咪？意見接受，做法照舊，其實香港人唔難理解。</p><p>所以呢個突然嘅風向轉變，對於我嚟講，神係做咗一件，超過我，甚至好多移民專家所求所想嘅事。</p><p><span class="pp">p.31</span>但我要即刻補一句：我仲未收到 PR。</p></section>
+<section id="s5" data-sec="1"><header><div class="hn">五</div><div><h2>神能，但神唔一定做</h2><div class="hs">未完嘅見證　·　PPT 32–35</div></div></header><p><span class="pp">p.32</span>我今日講嘅見證，係未完嘅。</p><p>有人會同我講：「Freddy，唔好咁快開心住。移民部話 2027 年內可以批哂，但唔一定做到。真係收到 PR，先開心都未遲。」</p><p>佢講得啱。我而家，仲未收到。</p><p><span class="pp">p.33</span>如果最後，PR 遲嚟，甚至冇嚟呢？神能，但祂冇做。我仲可以點樣頌讚？</p><p>呢個問題，我哋好少聽人面對。因為上台分享嘅，多數係求到嘅人。</p><p><span class="pp">p.34</span>有個講法，叫「倖存者偏差」。二戰時，有人睇返嚟嘅飛機，見到邊度中彈最多，就想加強邊度。後來有人提醒：你睇到嘅，係「飛得返嚟」嘅飛機。飛唔返嚟嘅，你冇睇到。</p><p>我哋聽見證，都係聽到「飛得返嚟」嗰啲。求咗冇得到嘅，好多時，坐喺台下，冇出聲。</p><p><span class="pp">p.35</span>我要回去睇保羅。</p><p>保羅寫呢節嘅時候，佢坐緊監。佢冇出獄，冇得揀環境。呢個人，係寫低「神能」。</p><p>保羅唔係話，神必定照我哋所求嘅方式成就；佢係宣告，神有能力成就遠超我哋所求所想嘅事。</p></section>
+<section id="s6" data-sec="1"><header><div class="hn">六</div><div><h2>點樣仲可以頌讚？</h2><div class="hs">神能，但祂冇做　·　PPT 36–54</div></div></header><p><span class="pp">p.36</span>我哋嘅問題係：神能，但祂冇做。我哋仲可以點樣頌讚？</p><p><span class="pp">p.37</span>如果祂冇做，我諗最多有三個可能：祂冇能力？祂冇愛？定係祂有自己嘅旨意？</p><p><span class="pp">p.38</span>寫呢封信嘅對象，都有同樣嘅問題。佢哋見到保羅為外邦人入獄，心入面諗：佢為我哋出頭先出事，我哋點算？神點解唔救佢？</p><p>我哋睇保羅點答。佢用嘅係同一章經文，以弗所書第三章。</p><h3 id="t1" data-sub="1">第一，祂冇能力？</h3><p><span class="pp">p.39</span>保羅講得好清楚，3:20：</p><blockquote>「神能照著運行在我們心裏的大能充充足足地成就一切，超過我們所求所想的。」</blockquote><p>而且，保羅不是理論。佢話，3:7，佢自己做咗福音嘅執事，係靠同一股大能嘅運行。呢股力量，同 3:20 嘅大能，係同一股。</p><p>3:8 仲有一句：「我本來比眾聖徒中最小的還小」。佢話自己比最小嘅還小，但神用佢，將基督測不盡嘅豐富，傳給外邦人。保羅冇功勞，係神做。</p><p>所以答案：唔係祂冇能力。</p><h3 id="t2" data-sub="1">第二，祂冇愛？</h3><p><span class="pp">p.40</span>保羅回答之前，先做一件事：跪低。</p><blockquote>3:14–15：「因此，我在父面前屈膝—15天上地上的各家都是從他得名的。」</blockquote><p>留意，佢跪喺嘅，唔係一個老闆面前，唔係一部機器面前。佢跪喺「父」面前。</p><p><span class="pp">p.41</span>跟住 3:17 至 19，佢求佢哋明白基督嘅愛，話呢個愛「過於人所能測度的」。</p><blockquote>「又要他使基督因著你們的信住在你們心裏，使你們既在愛中生根立基，能夠和眾聖徒一同明白基督的愛是何等的長、闊、高、深，並知道這愛是超過人的知識所能測度的，為要使你們充滿神一切的豐盛。」（3:17–19）</blockquote><p>咁呢位神，係點樣愛佢哋？祂嘅愛，大到我哋量度唔晒。</p><p>所以答案：唔係祂冇愛。</p><h3 id="t3" data-sub="1">第三，祂有自己嘅旨意？</h3><p><span class="pp">p.42</span>呢度，就係保羅真正嘅答案。但呢段經文唔容易，我哋一步一步睇。</p><h3>第一步：保羅喺邊度寫信？</h3><p>監牢入面。睇 3:1，佢講自己係誰：「為你們外邦人作基督耶穌被囚的我保羅」。佢唔係話「羅馬嘅囚徒」，佢話，佢係「基督耶穌嘅囚徒」。而且，佢入獄，係「為你們外邦人」。</p><h3>第二步：收信人驚乜？</h3><p>佢哋驚嘅，係佢哋嘅恐懼：保羅都入獄，係咪計劃出咗事？係咪神唔管我哋？</p><h3><span class="pp">p.43</span>第三步：保羅答，唔係。睇 3:10 至 11：</h3><blockquote>「為要在現今藉著教會使天上執政的、掌權的知道神百般的智慧。這是照著神在我們主基督耶穌裏所完成的永恆的計劃。」</blockquote><h3><span class="pp">p.44</span>第四步：呢句話，用白話講。</h3><p>「執政的、掌權的」，一般解釋，係指天上嘅一切權柄。意思係：神要透過教會，即係一班本來唔同背景嘅人，猶太人同外邦人坐埋一齊，向天上地上嘅一切，顯明祂嘅智慧。</p><p>而且，呢件事唔係臨時諗出嚟，係「永恆嘅計劃」。祂早就定咗。</p><h3>第五步：連埋睇。</h3><p><span class="pp">p.46</span>保羅被囚，並唔代表神嘅計劃失敗。因為神嘅計劃，從來唔係保羅一定要自由，先可以完成。神嘅計劃，係要藉住基督，將原本分隔嘅人帶到一齊，成為神嘅家。</p><p>所以保羅雖然失去自由，但佢所傳嘅福音，冇失去方向。</p><p>換句話講，神嘅工作，唔一定係將我哋帶離困境；有時，祂係喺困境之中，繼續成就祂嘅工作。</p><p><span class="pp">p.45</span>仲有 3:13：「所以我求你們，不要因我為你們所受的患難喪膽，這原是你們的榮耀。」佢話唔好喪膽。佢嘅患難，在神嘅計劃入面，係佢哋嘅榮耀。</p><p><span class="pp">p.46</span>領袖會倒，神唔會倒。保羅會被囚，但神嘅計劃唔會倒。</p><p>所以答案：祂有自己嘅旨意。而呢個旨意，比我哋嘅盤算更大。</p><p>我唔知道神點解咁安排我嘅 PR。但我知道，祂嘅計劃，唔會因為我哋等得辛苦而落空。</p><h3 id="t4" data-sub="1">總結：呢位神係誰？</h3><p><span class="pp">p.47</span>三樣擺埋一齊：有能力，有愛，有旨意。</p><p><span class="pp">p.48</span>如果只有能力，冇愛，祂係一個暴君。</p><p>如果只有愛，冇能力，祂係一位無奈嘅同情者。</p><p>如果有能力同愛，卻冇自己嘅旨意，祂就係一個神燈精靈：你擦一下，祂就照你講嘅做。</p><p>三樣都有，就係一位父親。你可以同祂傾偈，但你唔可以操控祂。</p><p><span class="pp">p.49</span>點樣面對？我諗，就係 3:12：</p><blockquote>「我們因信耶穌，就在他裏面放膽無懼，滿有自信地進到神面前。」</blockquote><p><span class="pp">p.50</span>面對一位父親，我可以帶住失望，來到祂面前。我唔使扮冇事。我可以問，可以求，我仲可以頌讚。</p><p>點解可以放膽？唔係因為 PR，而係因為祂係神。</p><p>點解可以頌讚？就算今年未見，頌讚都係因為祂係神，而唔係因為祂做咗啲咩。</p><h3 id="t5" data-sub="1">回到頭先條問題：祈禱，究竟有咩用？</h3><p><span class="pp">p.51</span>我哋返去頭先個故事。法官話：酒吧老闆相信祈禱係有效嘅，而一班基督徒，反而唔信。</p><p>今日我哋睇完以弗所書，我會咁樣答：祈禱，唔係用嚟操控結果嘅工具，而係向一位<b>有能力、有愛、有自己旨意嘅父親</b>，放膽咁求。當我哋真正認識祂係邊個，頌讚嘅焦點，就唔再係「件事有冇成真」，而係「祂係神」。</p><p><span class="pp">p.52</span>耶穌曾經問過一個好簡單嘅問題：</p><blockquote>「你們中間誰有兒子求餅，反給他石頭呢？求魚，反給他蛇呢？」（馬太福音 7:9–10）</blockquote><p>一個真正認識神嘅人，唔係因為次次心想事成先感恩，而係因為深信呢位父親，永遠唔會虧待自己嘅仔女。就算環境不似預期，我哋依然有底氣心存感恩，繼續行落去。</p><p>其實唔止係信仰，人生行到某個階段，我哋總要承認：呢個世界有好多事——無論係際遇、前途、定係身體狀況——任憑你點樣努力、點樣掙扎，總有感到無能為力嘅時候。</p><p>但係好感恩，喺我哋無能為力嗰陣，我哋並唔係孤單一個。我哋仲有一位有能力、有自己旨意、同時亦願意聽我哋傾偈嘅父親，肯陪住我哋一齊行。</p><p><span class="pp">p.53</span>所以今個星期，如果你心入面有一樣嘢好想求，但係成日有把聲同你講：「算啦，求咗都唔會真係得㗎啦。」——唔好收埋，寫低佢，放膽向呢位父親求一次。</p><p><span class="pp">p.54</span>保羅話：神能。</p><p>讓我哋一齊讀一次 3:20–21：</p><blockquote>「神能照著運行在我們心裏的大能充充足足地成就一切，超過我們所求所想的。」</blockquote><blockquote>「願他在教會中，並在基督耶穌裏，得著榮耀，直到世世代代，永永遠遠。阿們！」</blockquote></section>
+</main>
+<div id="rline"></div>
+<div id="bar"><div id="tm"><button id="tmgo" aria-label="計時開始／暫停">⏱ 開始</button><div id="clock">30:00</div><div class="len"><button id="lmin" aria-label="減一分鐘">−</button></div><div class="len" id="lenv">30 分</div><div class="len"><button id="lplus" aria-label="加一分鐘">＋</button></div><button id="tmrs" aria-label="重設">↺</button><div id="prog"><span class="st ok" id="pst">未開始</span><span id="ptx"></span></div></div><div id="tp"><button id="slow" aria-label="慢">慢 −</button><button id="play" aria-label="開始／暫停">▶</button><button id="fast" aria-label="快">快 ＋</button><div class="lv"><span id="lvn">速度 3</span><small id="eta"></small></div><button id="rl" aria-label="閱讀線">閱讀線</button></div></div>
+<button id="fab" aria-label="回到頂部">↑</button>
+<script>
+(function(){
+var B=document.body,sizes=[20,23,26,30,34,38,44],idx=2;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}}
+var si=parseInt(ls('fsi'));if(si>=0&&si<sizes.length)idx=si;
+if(ls('theme')==='light')B.classList.add('light');
+function ap(){document.documentElement.style.setProperty('--fs',sizes[idx]+'px');B.style.setProperty('--fs',sizes[idx]+'px');ls('fsi',idx)}
+ap();
+document.addEventListener('click',function(e){var b=e.target.closest('button[data-a]');if(!b)return;var a=b.dataset.a;
+ if(a==='-')idx=Math.max(0,idx-1);else if(a==='+')idx=Math.min(sizes.length-1,idx+1);else{B.classList.toggle('light');ls('theme',B.classList.contains('light')?'light':'dark')}
+ ap()});
+/* top bar for narrow screens */
+var r1=document.getElementById('r1'),r2=document.getElementById('r2');
+document.querySelectorAll('#side a.n1').forEach(function(a){var c=document.createElement('a');c.href=a.getAttribute('href');c.dataset.t=a.dataset.t;c.textContent=a.querySelector('.nn').textContent+' '+a.querySelector('.nt').textContent.slice(0,10);r1.appendChild(c)});
+document.querySelectorAll('#side a.n2').forEach(function(a){var c=document.createElement('a');c.href=a.getAttribute('href');c.dataset.t=a.dataset.t;c.textContent=a.textContent;r2.appendChild(c)});
+/* scrollspy */
+var secs=[].slice.call(document.querySelectorAll('section[data-sec]')),subs=[].slice.call(document.querySelectorAll('[data-sub]'));
+function spy(){
+ var y=window.innerHeight*0.3,cur=secs[0];
+ secs.forEach(function(s){if(s.getBoundingClientRect().top<=y)cur=s});
+ var cs=null;subs.forEach(function(s){if(s.getBoundingClientRect().top<=y&&cur.contains(s))cs=s});
+ document.querySelectorAll('[data-t]').forEach(function(a){var t=a.dataset.t;a.classList.toggle('on',t===cur.id||(cs&&t===cs.id))});
+ var in6=cur.id==='s6';r2.hidden=!in6;
+ document.querySelectorAll('#top a.on').forEach(function(a){var r=a.parentNode;try{r.scrollTo({left:a.offsetLeft-r.clientWidth/2+a.clientWidth/2})}catch(e){}});
+ try{history.replaceState(null,'',cs?'#'+cs.id:'#'+cur.id)}catch(e){}
+}
+var tk=false;window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;spy()})}},{passive:true});
+window.addEventListener('resize',spy);spy();
+document.getElementById('fab').onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};
+/* keep screen awake */
+var wl=null;function lock(){try{if(navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
+lock();document.addEventListener('visibilitychange',lock);document.addEventListener('click',lock,{once:true});
+
+/* teleprompter */
+var playing=false,lvl=3,pos=0,last=0,acc=0,rlon=true;
+var pbtn=document.getElementById('play'),lvn=document.getElementById('lvn'),eta=document.getElementById('eta');
+var l2=parseInt(ls('tplv'));if(l2>=1&&l2<=10)lvl=l2;if(ls('rl')==='0')rlon=false;
+function speed(){return lvl*3*(sizes[idx]/26)}
+function maxS(){return document.documentElement.scrollHeight-window.innerHeight}
+function showLv(){lvn.textContent='速度 '+lvl;var rem=(maxS()-window.scrollY)/speed();eta.textContent=rem>1?'尚餘約 '+Math.max(1,Math.round(rem/60))+' 分鐘':'已到底';ls('tplv',lvl)}
+function setRl(){B.classList.toggle('rl',rlon);document.getElementById('rl').classList.toggle('off',!rlon);ls('rl',rlon?'1':'0')}
+function stop(){playing=false;pbtn.textContent='▶'}
+function start(){if(maxS()-window.scrollY<2)return;playing=true;pos=window.scrollY;acc=0;last=0;pbtn.textContent='⏸';requestAnimationFrame(step)}
+function step(t){if(!playing)return;if(!last)last=t;var dt=Math.min(.1,(t-last)/1000);last=t;pos+=speed()*dt;
+ var m=maxS();if(pos>=m){window.scrollTo({top:m,behavior:'instant'});stop();showLv();return}
+ window.scrollTo({top:pos,behavior:'instant'});requestAnimationFrame(step)}
+function tog(){playing?stop():start();showLv()}
+pbtn.onclick=tog;
+document.getElementById('slow').onclick=function(){lvl=Math.max(1,lvl-1);showLv()};
+document.getElementById('fast').onclick=function(){lvl=Math.min(10,lvl+1);showLv()};
+document.getElementById('rl').onclick=function(){rlon=!rlon;setRl()};
+/* manual scroll / jump pauses; tap on text toggles */
+['touchmove','wheel'].forEach(function(ev){window.addEventListener(ev,function(){if(playing){stop();showLv()}},{passive:true})});
+document.addEventListener('click',function(e){if(e.target.closest('a,button,#side,#top,#bar'))return;var sel=window.getSelection&&String(window.getSelection());if(sel)return;tog()});
+document.addEventListener('click',function(e){if(e.target.closest('#side a,#top a')){stop();showLv()}});
+document.addEventListener('keydown',function(e){if(e.code==='Space'){e.preventDefault();tog()}else if(e.key==='ArrowUp'){lvl=Math.min(10,lvl+1);showLv()}else if(e.key==='ArrowDown'){lvl=Math.max(1,lvl-1);showLv()}});
+window.addEventListener('scroll',function(){if(!playing)showLv()},{passive:true});
+setRl();showLv();
+
+/* timer */
+var tmLen=30,tmEl=0,tmRun=false,tmLast=0;
+var tl=parseInt(ls('tmlen'));if(tl>=5&&tl<=90)tmLen=tl;
+var clk=document.getElementById('clock'),go=document.getElementById('tmgo'),pst=document.getElementById('pst'),ptx=document.getElementById('ptx'),lenv=document.getElementById('lenv');
+function fmt(sec){var n=sec<0,a=Math.abs(Math.floor(sec)),m=Math.floor(a/60),s=a%60;return (n?'−':'')+m+':'+(s<10?'0':'')+s}
+function tmDraw(){
+ var tot=tmLen*60,rem=tot-tmEl;
+ clk.textContent=fmt(rem);lenv.textContent=tmLen+' 分';
+ clk.className=rem<=0?'w0':rem<=120?'w2':rem<=300?'w5':'';
+ var ms=maxS(),readP=ms>0?Math.min(1,window.scrollY/ms):0,shouldP=Math.min(1,tmEl/tot);
+ var diff=(readP-shouldP)*tot; /* seconds ahead (+) or behind (-) */
+ var started=tmEl>0||tmRun;
+ if(!started){pst.className='st ok';pst.textContent='未開始';ptx.textContent='已讀 '+Math.round(readP*100)+'%'}
+ else{
+  var cls='ok',tx='準時';
+  if(diff>120){cls='ah';tx='超前 '+fmt(diff)}else if(diff<-120){cls='bh';tx='落後 '+fmt(-diff)}
+  pst.className='st '+cls;pst.textContent=tx;
+  ptx.textContent='已讀 '+Math.round(readP*100)+'% · 應讀 '+Math.round(shouldP*100)+'%';
+ }
+}
+function tmTick(){var now=Date.now();if(tmRun){tmEl+=(now-tmLast)/1000}tmLast=now;tmDraw()}
+setInterval(tmTick,500);
+go.onclick=function(){tmRun=!tmRun;tmLast=Date.now();go.textContent=tmRun?'⏸ 暫停':(tmEl>0?'⏱ 繼續':'⏱ 開始');tmDraw()};
+document.getElementById('tmrs').onclick=function(){tmRun=false;tmEl=0;go.textContent='⏱ 開始';tmDraw()};
+document.getElementById('lmin').onclick=function(){tmLen=Math.max(5,tmLen-1);ls('tmlen',tmLen);tmDraw()};
+document.getElementById('lplus').onclick=function(){tmLen=Math.min(90,tmLen+1);ls('tmlen',tmLen);tmDraw()};
+window.addEventListener('scroll',tmDraw,{passive:true});
+tmDraw();
+})();
+</script></body></html>
