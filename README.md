@@ -27,6 +27,7 @@ personal-website/
 - **新增查經資料**：將新 HTML 放進 `biblestudy/`（例如 `1-samuel-26.html`、`romans-8.html`），再喺 `data/biblestudy.json` 加一條紀錄，主頁同 `/biblestudy` 總目錄會自動更新。
 - **接上講道 YouTube Playlist**：喺 `data/sermons.json` 填入 `playlistId`（YouTube 清單網址 `list=` 後面嗰串字）同 `url`，主頁會自動嵌入播放器。
 - **更新 AI 資訊／小工具**：直接編輯 `data/ai.json` 或 `data/tools.json`。
+- **新頁面加圖示同分享預覽**：由 `index.html` 嘅 `<head>` 抄 `description`、`icon` 同 `og:` 嗰幾行，改 `og:url`、`og:title` 同 `description` 就得。圖示放喺 `assets/icons/`，分享圖係 `assets/og/default.png`。
 
 ## 本地預覽
 
