@@ -708,3 +708,20 @@ main {
     padding: 20px;
   }
 }
+
+/* HTML hidden 屬性要贏過 display 設定（AI 資訊開關用） */
+[hidden] {
+  display: none !important;
+}
+
+/* 講道回顧：簡報與講稿卡 */
+.sermon-slides {
+  margin-top: 16px;
+}
+
+.sermon-slides-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
