@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Campground Sasquatch — Expanded Edition</title>
+<title>Campground Sasquatch — Storybook Edition</title>
 <meta name="description" content="A sneaky campground game: forage, fish and snack your way through the campsite.">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -20,215 +20,211 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
   :root {
-    --bg: #182319;
-    --panel: rgba(24, 34, 26, 0.94);
-    --panel-border: #5b7c58;
-    --accent: #f4b942;
-    --accent-2: #6cd47f;
-    --danger: #e85d5d;
-    --text: #f3f6ee;
-    --muted: #b6c4b2;
+    --bg: #172419;
+    --cream: #fcf7ea;
+    --cream-soft: #f1e6cf;
+    --wood-dark: #452c17;
+    --wood-mid: #7a502c;
+    --leaf: #4ea84b;
+    --leaf-dark: #215924;
+    --accent: #f5b335;
+    --danger: #dc2626;
+    --text: #2c1f14;
+    --muted: #6c5742;
   }
-  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   html, body {
     margin: 0; padding: 0; width: 100%; height: 100%;
     overflow: hidden; background: var(--bg);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Fredoka", "Nunito", ui-rounded, "Segoe UI", system-ui, sans-serif;
     color: var(--text);
   }
-  #gameWrap {
-    position: relative; width: 100vw; height: 100vh; overflow: hidden;
-  }
-  canvas#gameCanvas {
-    display: block; width: 100%; height: 100%; outline: none; background: #2d4c2b;
-  }
+  #gameWrap { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+  canvas#gameCanvas { display: block; width: 100%; height: 100%; outline: none; touch-action: none; }
 
   /* HUD */
   #hud {
     position: absolute; top: 10px; left: 10px; right: 10px;
     display: none; justify-content: space-between; align-items: flex-start;
-    pointer-events: none; gap: 10px; z-index: 10;
+    pointer-events: none; gap: 10px; z-index: 10; flex-wrap: wrap;
   }
-  .hud-group {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: auto;
+  .hud-card {
+    pointer-events: auto;
+    background: rgba(252, 247, 234, 0.94);
+    border: 3px solid var(--wood-dark);
+    border-radius: 18px;
+    padding: 7px 13px;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    box-shadow: 0 8px 22px rgba(0,0,0,0.32), inset 0 2px 0 #fff;
   }
   .pill {
-    background: rgba(20, 29, 22, 0.85);
-    border: 1.5px solid rgba(126, 168, 120, 0.55);
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 13px;
-    font-weight: 600;
-    display: inline-flex; align-items: center; gap: 6px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
-    backdrop-filter: blur(4px);
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #efe3ca; border: 2px solid #c5aa82;
+    border-radius: 12px; padding: 4px 10px;
+    font-size: 13px; font-weight: 800; white-space: nowrap;
   }
-  .hud-btn {
-    background: rgba(28, 42, 31, 0.9);
-    color: var(--text);
-    border: 1.5px solid rgba(145, 192, 138, 0.6);
-    border-radius: 10px;
-    padding: 6px 10px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.1s, background 0.15s;
-  }
-  .hud-btn:hover { background: #35523b; transform: translateY(-1px); }
-  .hud-btn:active { transform: translateY(0); }
-  .hud-btn.active { border-color: var(--accent); color: var(--accent); }
-
   .bar-wrap {
-    width: 78px; height: 9px; background: #263327;
-    border-radius: 999px; overflow: hidden; border: 1px solid #486148;
+    width: 78px; height: 11px; background: #dfd1b6;
+    border-radius: 999px; overflow: hidden; border: 2px solid #8c6d4c;
   }
-  .bar-fill { height: 100%; background: var(--accent-2); transition: width 0.2s; }
+  .bar-fill { height: 100%; background: #4ea84b; transition: width 0.2s; border-radius: 999px; }
+  .hud-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; pointer-events: auto; }
+  .hud-btn {
+    appearance: none;
+    background: linear-gradient(180deg, #fffdf7 0%, #eedfc3 100%);
+    color: var(--text); border: 2.5px solid var(--wood-dark);
+    border-radius: 13px; padding: 6px 10px;
+    font-family: inherit; font-size: 12.5px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 3px 0 var(--wood-dark);
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .hud-btn:hover { background: linear-gradient(180deg, #fff 0%, #f6ead4 100%); }
+  .hud-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-dark); }
+  .hud-btn.active {
+    background: linear-gradient(180deg, #86efac 0%, #4ade80 100%);
+    border-color: #166534; box-shadow: 0 3px 0 #166534;
+  }
 
-  /* Prompt & Toast */
+  /* Prompts & Toasts */
   #interactPrompt {
-    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
-    background: rgba(18, 26, 20, 0.92);
-    border: 2px solid var(--accent);
-    color: #fff; padding: 9px 18px; border-radius: 999px;
-    font-size: 14px; font-weight: 700;
-    display: none; z-index: 12; pointer-events: none;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(34, 23, 14, 0.94); border: 3px solid var(--accent);
+    color: #fff9ec; padding: 9px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 800; display: none; z-index: 12;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.42); cursor: pointer;
   }
   #toast {
-    position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
-    background: rgba(20, 30, 22, 0.94);
-    border: 1.5px solid var(--accent-2);
-    color: var(--text); padding: 8px 16px; border-radius: 10px;
-    font-size: 13px; font-weight: 600;
-    opacity: 0; pointer-events: none; transition: opacity 0.25s;
-    z-index: 25; text-align: center; max-width: 90vw;
+    position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
+    background: #fef3c7; border: 2.5px solid #d97706; color: #78350f;
+    padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 25;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.28); text-align: center; max-width: 90vw;
   }
   #saveBadge {
     position: absolute; bottom: 14px; right: 14px;
-    background: rgba(20, 30, 22, 0.9); border: 1px solid var(--accent-2);
-    color: var(--accent-2); padding: 5px 11px; border-radius: 999px;
-    font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.3s;
+    background: rgba(20, 36, 23, 0.92); border: 2px solid #4ade80;
+    color: #dcfce7; padding: 5px 12px; border-radius: 999px;
+    font-size: 12.5px; font-weight: 800; opacity: 0; transition: opacity 0.3s;
     pointer-events: none; z-index: 25;
   }
   #alertBanner {
-    position: absolute; top: 64px; right: 14px;
-    background: rgba(185, 36, 36, 0.92); border: 2px solid #ffb3b3;
-    color: #fff; padding: 7px 14px; border-radius: 10px;
-    font-size: 13px; font-weight: 800; display: none; z-index: 15;
-    animation: pulse 0.6s infinite alternate;
+    position: absolute; top: 68px; right: 14px;
+    background: #dc2626; border: 2.5px solid #fecaca; color: #fff;
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 900;
+    display: none; z-index: 15; box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+    animation: pulseWarn 0.55s infinite alternate;
   }
-  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+  @keyframes pulseWarn { from { transform: scale(1); } to { transform: scale(1.06); } }
 
   /* Start Screen */
   #startScreen {
     position: absolute; inset: 0;
-    background: radial-gradient(circle at 50% 30%, #2a492e 0%, #142117 75%);
+    background: radial-gradient(circle at 50% 35%, rgba(44, 92, 49, 0.85), rgba(16, 30, 19, 0.95));
     display: flex; align-items: center; justify-content: center;
-    z-index: 40; padding: 18px;
+    z-index: 40; padding: 16px; backdrop-filter: blur(4px);
   }
   .start-card {
-    background: var(--panel);
-    border: 2px solid var(--panel-border);
-    border-radius: 20px;
-    padding: 28px 30px;
-    max-width: 560px; width: 100%;
-    text-align: center;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+    background: var(--cream); border: 4px solid var(--wood-dark);
+    border-radius: 26px; padding: 24px 28px; max-width: 560px; width: 100%;
+    text-align: center; box-shadow: 0 22px 54px rgba(0,0,0,0.5), inset 0 3px 0 #fff;
   }
   .start-card h1 {
-    margin: 0 0 6px; font-size: 32px; color: var(--accent);
-    letter-spacing: 0.4px;
+    margin: 6px 0 4px; font-size: clamp(26px, 5vw, 36px);
+    color: var(--wood-dark); text-shadow: 0 2px 0 #f2d39c;
   }
-  .start-card p.sub {
-    margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5;
-  }
+  .start-card p.sub { margin: 0 0 14px; color: var(--muted); font-size: 14px; font-weight: 700; }
   .feature-grid {
     display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    margin: 14px 0 18px; text-align: left;
+    margin: 12px 0 14px; text-align: left;
   }
   .feat {
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px; padding: 8px 10px; font-size: 12px; color: #dbe6d7;
+    background: var(--cream-soft); border: 2px solid #d4bea0;
+    border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 700; color: var(--text);
   }
-  .feat strong { color: var(--accent-2); display: block; margin-bottom: 2px; }
+  .feat strong { color: #256b29; display: block; margin-bottom: 2px; font-size: 13px; }
   .save-summary {
-    background: rgba(108, 212, 127, 0.12);
-    border: 1px solid rgba(108, 212, 127, 0.45);
-    border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;
-    font-size: 13px; color: #dcf7e1; display: none;
+    background: #fffbeb; border: 2.5px solid #d97706;
+    border-radius: 14px; padding: 9px 14px; margin-bottom: 14px;
+    font-size: 13px; font-weight: 800; color: #78350f; display: none;
   }
   .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
   .primary-btn {
-    background: linear-gradient(180deg, #f8c958, #df9b24);
-    color: #1f1706; border: none; border-radius: 12px;
-    padding: 12px 26px; font-size: 16px; font-weight: 800;
-    cursor: pointer; box-shadow: 0 6px 16px rgba(223,155,36,0.35);
-    transition: transform 0.12s;
+    background: linear-gradient(180deg, #62c458 0%, #3a9635 100%);
+    color: #fff; border: 3px solid #1f5e20; border-radius: 16px;
+    padding: 12px 26px; font-family: inherit; font-size: 16px; font-weight: 900;
+    cursor: pointer; box-shadow: 0 5px 0 #1f5e20;
+    transition: transform 0.08s;
   }
-  .primary-btn:hover { transform: translateY(-2px); }
+  .primary-btn:hover { filter: brightness(1.06); }
+  .primary-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #1f5e20; }
   .secondary-btn {
-    background: #2c3e2f; color: var(--text);
-    border: 1.5px solid #587856; border-radius: 12px;
-    padding: 12px 18px; font-size: 14px; font-weight: 700;
-    cursor: pointer;
+    background: linear-gradient(180deg, #fffdf7 0%, #e7d8bc 100%);
+    color: var(--wood-dark); border: 3px solid var(--wood-dark);
+    border-radius: 16px; padding: 11px 18px; font-family: inherit;
+    font-size: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 4px 0 var(--wood-dark);
   }
-  .secondary-btn:hover { background: #38503c; }
   .danger-btn {
-    background: #6b2323; color: #fff; border: 1.5px solid #c95656;
-    border-radius: 10px; padding: 9px 16px; font-weight: 700; cursor: pointer;
+    background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+    color: #fff; border: 3px solid #7f1d1d; border-radius: 14px;
+    padding: 10px 18px; font-family: inherit; font-weight: 900; cursor: pointer;
+    box-shadow: 0 4px 0 #7f1d1d;
   }
 
   /* Modals */
   .modal-backdrop {
-    position: absolute; inset: 0; background: rgba(8, 13, 9, 0.72);
-    display: none; align-items: center; justify-content: center;
-    z-index: 35; padding: 14px;
+    position: absolute; inset: 0; background: rgba(14, 24, 16, 0.72);
+    backdrop-filter: blur(4px); display: none; align-items: center;
+    justify-content: center; z-index: 35; padding: 14px;
   }
   .modal {
-    background: var(--panel); border: 2px solid var(--panel-border);
-    border-radius: 18px; width: 100%; max-width: 540px; max-height: 86vh;
+    background: var(--cream); border: 4px solid var(--wood-dark);
+    border-radius: 22px; width: 100%; max-width: 540px; max-height: 86vh;
     display: flex; flex-direction: column; overflow: hidden;
-    box-shadow: 0 18px 46px rgba(0,0,0,0.6);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 3px 0 #fff;
   }
   .modal-header {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 13px 18px; border-bottom: 2px dashed #d6c3a3;
   }
-  .modal-header h2 { margin: 0; font-size: 19px; color: var(--accent); }
+  .modal-header h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--wood-dark); }
   .close-btn {
-    background: rgba(255,255,255,0.08); color: #fff; border: none;
-    border-radius: 8px; width: 32px; height: 32px; font-size: 18px;
-    cursor: pointer; font-weight: 700;
+    background: #e5d5b7; color: var(--wood-dark); border: 2px solid var(--wood-dark);
+    border-radius: 10px; width: 34px; height: 34px; font-size: 18px;
+    cursor: pointer; font-weight: 900;
   }
-  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 14px; }
+  .modal-body { padding: 14px 18px; overflow-y: auto; font-size: 14px; }
   .item-row {
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+    background: #fffdf7; border: 2px solid #d4bea0;
+    border-radius: 14px; padding: 10px 12px; margin-bottom: 8px;
   }
-  .item-row.done { border-color: rgba(108,212,127,0.5); background: rgba(108,212,127,0.08); }
-  .item-info strong { display: block; font-size: 14px; }
-  .item-info span { font-size: 12px; color: var(--muted); }
+  .item-row.done { border-color: #4ade80; background: #ecfdf5; }
+  .item-info strong { display: block; font-size: 14.5px; color: var(--wood-dark); }
+  .item-info span { font-size: 12px; color: var(--muted); font-weight: 700; }
   .small-btn {
-    background: var(--accent); color: #1f1706; border: none;
-    border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 800;
-    cursor: pointer; white-space: nowrap;
+    background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+    color: #2d1803; border: 2.5px solid #78350f; border-radius: 11px;
+    padding: 7px 12px; font-family: inherit; font-size: 12.5px; font-weight: 900;
+    cursor: pointer; white-space: nowrap; box-shadow: 0 3px 0 #78350f;
   }
-  .small-btn:disabled { background: #465448; color: #9aa99b; cursor: not-allowed; }
-  .small-btn.green { background: var(--accent-2); color: #102414; }
+  .small-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .small-btn.green {
+    background: linear-gradient(180deg, #62c458 0%, #3a9635 100%);
+    color: #fff; border-color: #1f5e20; box-shadow: 0 3px 0 #1f5e20;
+  }
 
   /* Minigame Overlay */
   #minigameModal .modal { max-width: 560px; }
   #mgCanvas {
     display: block; width: 100%; height: 310px;
-    background: #17271c; border-radius: 12px;
-    border: 1.5px solid #496b4d; cursor: crosshair;
+    background: #17271c; border-radius: 14px;
+    border: 3px solid var(--wood-dark); cursor: crosshair;
   }
   #mgControls {
     margin-top: 12px; display: flex; justify-content: space-between;
     align-items: center; gap: 10px; flex-wrap: wrap;
   }
-  #mgHint { font-size: 13px; color: var(--muted); flex: 1; }
+  #mgHint { font-size: 13px; font-weight: 700; color: var(--muted); flex: 1; }
 
   /* Touch Pad */
   #touchControls {
@@ -241,18 +237,26 @@
     gap: 5px; pointer-events: auto;
   }
   .pad-btn {
-    background: rgba(24, 38, 28, 0.78); border: 1.5px solid rgba(160, 204, 156, 0.55);
-    color: #fff; border-radius: 12px; font-size: 18px; font-weight: 700;
+    background: rgba(252, 247, 234, 0.86); border: 2.5px solid var(--wood-dark);
+    color: var(--wood-dark); border-radius: 13px; font-size: 18px; font-weight: 900;
     display: flex; align-items: center; justify-content: center; touch-action: none;
+    box-shadow: 0 3px 0 var(--wood-dark);
   }
-  .pad-btn:active { background: rgba(244, 185, 66, 0.45); }
-  .action-pad { display: flex; gap: 10px; pointer-events: auto; }
+  .pad-btn:active { background: #f5c26b; }
+  .action-pad { display: flex; gap: 10px; pointer-events: auto; align-items: flex-end; }
   .act-btn {
     width: 66px; height: 66px; border-radius: 50%;
-    background: rgba(244, 185, 66, 0.88); color: #1f1706;
-    border: 2px solid #fff; font-weight: 900; font-size: 13px; touch-action: none;
+    background: linear-gradient(180deg, #62c458, #3a9635); color: #fff;
+    border: 3px solid #1f5e20; font-weight: 900; font-size: 13px; touch-action: none;
+    box-shadow: 0 4px 0 #1f5e20;
   }
-  .act-btn.sprint { background: rgba(108, 212, 127, 0.85); width: 56px; height: 56px; }
+  .act-btn.sprint {
+    background: linear-gradient(180deg, #fbbf24, #d97706); color: #2d1803;
+    border-color: #78350f; width: 56px; height: 56px; box-shadow: 0 4px 0 #78350f;
+  }
+  @media (max-width: 640px) {
+    .feature-grid { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -261,16 +265,15 @@
 
   <!-- HUD -->
   <div id="hud">
-    <div class="hud-group">
+    <div class="hud-card">
       <div class="pill" id="hudDay">☀️ Day 1 · 8:00 AM</div>
-      <div class="pill" id="hudCoins">🪙 20</div>
-      <div class="pill">
-        🍗
-        <div class="bar-wrap"><div class="bar-fill" id="hungerBar" style="width:100%"></div></div>
+      <div class="pill" id="hudCoins">🪙 25</div>
+      <div class="pill" title="Hunger">
+        🍎 <div class="bar-wrap"><div class="bar-fill" id="hungerBar" style="width:100%"></div></div>
       </div>
-      <div class="pill" id="hudDisguise">🐾 Wild</div>
+      <div class="pill" id="hudDisguise">🐒 Wild</div>
     </div>
-    <div class="hud-group">
+    <div class="hud-actions">
       <button class="hud-btn" id="btnMissions">📋 Missions (Q)</button>
       <button class="hud-btn" id="btnBag">🎒 Bag (B)</button>
       <button class="hud-btn" id="btnDisguise">🧢 Disguise (C)</button>
@@ -288,26 +291,52 @@
   <!-- Start Screen -->
   <div id="startScreen">
     <div class="start-card">
-      <h1>🐾 Campground Sasquatch</h1>
-      <p class="sub">Sneak through Pinewood Campground, raid picnic coolers, dodge patrolling Rangers, complete 10 missions, and master 4 woodland mini-games — completely free.</p>
+      <!-- Hand-Crafted Shaggy Monkey / Sasquatch SVG Emblem -->
+      <svg width="86" height="86" viewBox="0 0 110 110" aria-hidden="true" style="margin:0 auto;display:block;">
+        <circle cx="55" cy="55" r="48" fill="#d9f0d1" stroke="#452c17" stroke-width="4.5"/>
+        <!-- Round Monkey Ears -->
+        <circle cx="24" cy="46" r="12" fill="#5c361a" stroke="#361d0c" stroke-width="3"/>
+        <circle cx="24" cy="46" r="6.5" fill="#d9ab7e"/>
+        <circle cx="86" cy="46" r="12" fill="#5c361a" stroke="#361d0c" stroke-width="3"/>
+        <circle cx="86" cy="46" r="6.5" fill="#d9ab7e"/>
+        <!-- Shaggy Body -->
+        <ellipse cx="55" cy="76" rx="28" ry="20" fill="#5c361a" stroke="#361d0c" stroke-width="3"/>
+        <!-- Shaggy Head with Hair Tuft -->
+        <path d="M30 48 Q30 22 48 22 L53 14 L58 22 Q78 22 80 48 Q80 68 55 68 Q30 68 30 48 Z" fill="#5c361a" stroke="#361d0c" stroke-width="3"/>
+        <!-- Tan Monkey Face Mask & Snout -->
+        <circle cx="46" cy="42" r="10" fill="#d9ab7e"/>
+        <circle cx="64" cy="42" r="10" fill="#d9ab7e"/>
+        <ellipse cx="55" cy="54" rx="17" ry="12" fill="#d9ab7e"/>
+        <!-- Expressive Eyes -->
+        <circle cx="46" cy="42" r="3.6" fill="#1e120a"/>
+        <circle cx="47.2" cy="40.8" r="1.2" fill="#fff"/>
+        <circle cx="64" cy="42" r="3.6" fill="#1e120a"/>
+        <circle cx="65.2" cy="40.8" r="1.2" fill="#fff"/>
+        <!-- Cute Nose & Smile -->
+        <circle cx="51.5" cy="51" r="1.8" fill="#3b200e"/>
+        <circle cx="58.5" cy="51" r="1.8" fill="#3b200e"/>
+        <path d="M47 57 Q55 63 63 57" stroke="#3b200e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      </svg>
+      <h1>Campground Sasquatch</h1>
+      <p class="sub">Sneak snacks, dodge Park Rangers, master 4 woodland mini-games &amp; complete 10 missions!</p>
       <div class="feature-grid">
-        <div class="feat"><strong>🎣 Pine Pond Fishing</strong>Reel in Bass, Trout, Salmon & Golden Carp.</div>
-        <div class="feat"><strong>⛳ 3-Hole Mini-Golf</strong>Aim, power up & sink under Par 9 in the meadow.</div>
+        <div class="feat"><strong>🎣 Pine Pond Fishing</strong>Reel in Bass, Trout, Salmon &amp; Golden Carp.</div>
+        <div class="feat"><strong>⛳ 3-Hole Mini-Golf</strong>Aim, power up &amp; beat Par 9 in the meadow.</div>
         <div class="feat"><strong>🔥 Marshmallow Roast</strong>Toast Perfect S'mores at any campfire.</div>
-        <div class="feat"><strong>🔐 Ranger Safe Heist</strong>Crack the 3-tumbler safe without tripping alarms.</div>
+        <div class="feat"><strong>🔐 Ranger Safe Heist</strong>Crack the 3-tumbler safe without alarms.</div>
       </div>
       <div class="save-summary" id="saveSummary"></div>
       <div class="btn-row">
-        <button class="primary-btn" id="btnPlay">Play Now</button>
-        <button class="secondary-btn" id="btnNewGame" style="display:none;">New Game</button>
+        <button class="primary-btn" id="btnPlay">🌲 Play Now</button>
+        <button class="secondary-btn" id="btnNewGame" style="display:none;">✨ New Game</button>
       </div>
-      <p style="margin:14px 0 0; font-size:12px; color:#96a894;">
+      <p style="margin:12px 0 0; font-size:12px; color:var(--muted); font-weight:700;">
         Controls: <b>WASD / Arrows</b> Move · <b>Shift</b> Sprint · <b>E / Space</b> Interact · <b>C</b> Disguise · <b>Q</b> Missions · <b>B</b> Bag
       </p>
     </div>
   </div>
 
-  <!-- Generic Modal (Bag, Shop, Bear, Missions, Duck, Confirm) -->
+  <!-- Generic Modal -->
   <div class="modal-backdrop" id="uiModal">
     <div class="modal">
       <div class="modal-header">
@@ -353,16 +382,16 @@
 (() => {
   'use strict';
 
-  const SAVE_KEY = 'campground_sasquatch_expanded_v2';
-  const WORLD_W = 1900;
-  const WORLD_H = 1350;
+  const SAVE_KEY = 'campground_sasquatch_storybook_v3';
+  const WORLD_W = 1960;
+  const WORLD_H = 1400;
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
   const mgCanvas = document.getElementById('mgCanvas');
   const mgCtx = mgCanvas.getContext('2d');
 
-  // --- Cross-browser rounded rect ---
+  // --- Cross-browser Rounded Rect ---
   function drawRoundRect(c, x, y, w, h, r) {
     const rad = Math.min(r, w / 2, h / 2);
     c.beginPath();
@@ -374,7 +403,7 @@
     c.closePath();
   }
 
-  // --- Audio Synthesizer ---
+  // --- Guarded Web Audio Synthesizer ---
   let audioCtx = null;
   let muted = false;
   function ensureAudio() {
@@ -405,61 +434,61 @@
     } catch (_) {}
   }
   const sfx = {
-    pickup: () => { playTone(520, 0.09, 'triangle', 0.09, 780); },
+    pickup: () => playTone(520, 0.09, 'triangle', 0.09, 780),
     coin: () => { playTone(880, 0.08, 'sine', 0.08); setTimeout(() => playTone(1175, 0.14, 'sine', 0.08), 65); },
-    alert: () => { playTone(680, 0.12, 'sawtooth', 0.09, 440); setTimeout(() => playTone(760, 0.15, 'sawtooth', 0.09, 480), 130); },
-    win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.09), i * 80)); },
-    fail: () => { playTone(260, 0.18, 'sawtooth', 0.08, 140); },
-    hit: () => { playTone(190, 0.07, 'triangle', 0.09, 110); },
-    splash: () => { playTone(320, 0.16, 'sine', 0.07, 180); }
+    alert: () => { playTone(720, 0.12, 'sawtooth', 0.09, 460); setTimeout(() => playTone(820, 0.16, 'sawtooth', 0.09, 500), 130); },
+    win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.09), i * 80)),
+    fail: () => playTone(260, 0.18, 'sawtooth', 0.08, 140),
+    hit: () => playTone(190, 0.07, 'triangle', 0.09, 110),
+    splash: () => playTone(320, 0.16, 'sine', 0.07, 180)
   };
 
-  // --- Items & Catalog ---
+  // --- Items, Upgrades & 10 Missions ---
   const ITEMS = {
-    apple:       { name: 'Crisp Apple',       icon: '🍎', sell: 8,  hunger: 18 },
-    sandwich:    { name: 'Camp Sandwich',     icon: '🥪', sell: 14, hunger: 32 },
-    hotdog:      { name: 'Grilled Hot Dog',   icon: '🌭', sell: 16, hunger: 35 },
-    soda:        { name: 'Root Beer',         icon: '🥤', sell: 10, hunger: 16 },
-    berrypie:    { name: 'Ranger Berry Pie',  icon: '🥧', sell: 35, hunger: 60 },
-    smore_ok:    { name: 'Toasted S\'more',   icon: '🍡', sell: 14, hunger: 28 },
-    smore_perf:  { name: 'Perfect S\'more',   icon: '✨', sell: 28, hunger: 50 },
-    bass:        { name: 'Pine Bass',         icon: '🐟', sell: 18, hunger: 25 },
-    trout:       { name: 'Rainbow Trout',     icon: '🐠', sell: 24, hunger: 30 },
-    salmon:      { name: 'Silver Salmon',     icon: '🍣', sell: 38, hunger: 42 },
-    goldcarp:    { name: 'Golden Carp',       icon: '🐡', sell: 65, hunger: 55 }
+    apple:      { name: 'Crisp Apple',      icon: '🍎', sell: 8,  hunger: 18 },
+    sandwich:   { name: 'Camp Sandwich',    icon: '🥪', sell: 14, hunger: 32 },
+    hotdog:     { name: 'Grilled Hot Dog',  icon: '🌭', sell: 16, hunger: 35 },
+    soda:       { name: 'Root Beer',        icon: '🥤', sell: 10, hunger: 16 },
+    berrypie:   { name: 'Ranger Berry Pie', icon: '🥧', sell: 35, hunger: 60 },
+    smore_ok:   { name: "Toasted S'more",   icon: '🍡', sell: 14, hunger: 28 },
+    smore_perf: { name: "Perfect S'more",   icon: '✨', sell: 28, hunger: 50 },
+    bass:       { name: 'Pine Bass',        icon: '🐟', sell: 18, hunger: 25 },
+    trout:      { name: 'Rainbow Trout',    icon: '🐠', sell: 24, hunger: 30 },
+    salmon:     { name: 'Silver Salmon',    icon: '🍣', sell: 38, hunger: 42 },
+    goldcarp:   { name: 'Golden Carp',      icon: '🐡', sell: 65, hunger: 55 }
   };
 
   const SHOP_UPGRADES = [
-    { id: 'disguise', name: 'Camper Disguise', icon: '🧢', price: 40, desc: 'Press C to blend in with campers & Rangers (unless caught stealing!).' },
+    { id: 'disguise', name: 'Camper Disguise', icon: '🧢', price: 40, desc: 'Red cap, plaid shirt & shades! Press C to blend in.' },
     { id: 'rod',      name: 'Fishing Rod',     icon: '🎣', price: 35, desc: 'Unlocks the Pine Pond fishing dock mini-game.' },
     { id: 'lockpick', name: 'Lockpick Kit',    icon: '🗝️', price: 45, desc: 'Slows the Ranger Safe dial and widens the sweet spot.' },
-    { id: 'shoes',    name: 'Running Shoes',   icon: '👟', price: 50, desc: '+40% faster sprint speed to outrun Rangers.' },
+    { id: 'shoes',    name: 'Running Shoes',   icon: '👟', price: 50, desc: '+40% faster sprint speed to outrun Park Rangers.' },
     { id: 'bag',      name: 'Bigger Backpack', icon: '🎒', price: 60, desc: 'Doubles backpack capacity from 8 to 16 items.' }
   ];
 
   const MISSION_DEFS = [
-    { id: 'steal_1',     title: 'First Midnight Snack',  desc: 'Raid any campsite cooler or picnic table.',           reward: 25, check: s => s.stats.stolen >= 1 },
-    { id: 'sell_3',      title: 'Bear\'s Best Customer', desc: 'Sell 3 snacks or fish to the Bear.',                  reward: 30, check: s => s.stats.sold >= 3 },
-    { id: 'disguise',    title: 'Master of Disguise',    desc: 'Buy the Camper Disguise & put it on (C).',            reward: 35, check: s => s.stats.disguisedOnce },
-    { id: 'smore_perf',  title: 'S\'more Perfection',    desc: 'Roast a Perfect S\'more at any lit campfire.',        reward: 45, check: s => s.stats.perfectSmores >= 1 },
-    { id: 'fish_2',      title: 'Gone Fishin\'',         desc: 'Catch 2 fish at the Pine Pond dock.',                 reward: 40, check: s => s.stats.fishCaught >= 2 },
-    { id: 'bush_escape', title: 'Bush Ninja',            desc: 'Escape a Ranger chase by hiding in a bush.',          reward: 50, check: s => s.stats.bushEscapes >= 1 },
-    { id: 'golf_par',    title: 'Par for the Sasquatch', desc: 'Finish 3-hole Mini-Golf at or under Par 9.',          reward: 60, check: s => s.stats.bestGolf !== null && s.stats.bestGolf <= 9 },
-    { id: 'safe_crack',  title: 'The Ranger Heist',      desc: 'Crack the Ranger Station Safe without getting caught.', reward: 80, check: s => s.stats.safesCracked >= 1 },
-    { id: 'rare_fish',   title: 'Golden Catch',          desc: 'Catch a Silver Salmon or Golden Carp.',               reward: 75, check: s => s.stats.rareFish >= 1 },
-    { id: 'legend',      title: 'Campground Legend',     desc: 'Complete 8 missions & own all 5 Raccoon upgrades.',   reward: 150, check: s => countDoneMissions(s, 'legend') >= 8 && Object.values(s.upgrades).every(Boolean) }
+    { id: 'steal_1',     title: 'First Midnight Snack',  desc: 'Raid any campsite cooler.',                            reward: 25, check: s => s.stats.stolen >= 1 },
+    { id: 'sell_3',      title: "Bear's Best Customer",  desc: 'Sell 3 snacks or fish to the Bear.',                   reward: 30, check: s => s.stats.sold >= 3 },
+    { id: 'disguise',    title: 'Master of Disguise',    desc: 'Buy the Camper Disguise & put it on (C).',             reward: 35, check: s => s.stats.disguisedOnce },
+    { id: 'smore_perf',  title: "S'more Perfection",     desc: "Roast a Perfect S'more at any lit campfire.",          reward: 45, check: s => s.stats.perfectSmores >= 1 },
+    { id: 'fish_2',      title: "Gone Fishin'",          desc: 'Catch 2 fish at the Pine Pond dock.',                  reward: 40, check: s => s.stats.fishCaught >= 2 },
+    { id: 'bush_escape', title: 'Bush Ninja',            desc: 'Escape a Ranger chase by hiding in a bush.',           reward: 50, check: s => s.stats.bushEscapes >= 1 },
+    { id: 'golf_par',    title: 'Par for the Sasquatch', desc: 'Finish 3-hole Mini-Golf at or under Par 9.',           reward: 60, check: s => s.stats.bestGolf !== null && s.stats.bestGolf <= 9 },
+    { id: 'safe_crack',  title: 'The Ranger Heist',      desc: 'Crack the Ranger Station Safe without tripping alarms.', reward: 80, check: s => s.stats.safesCracked >= 1 },
+    { id: 'rare_fish',   title: 'Golden Catch',          desc: 'Catch a Silver Salmon or Golden Carp.',                reward: 75, check: s => s.stats.rareFish >= 1 },
+    { id: 'legend',      title: 'Campground Legend',     desc: 'Complete 8 missions & own all 5 Raccoon upgrades.',    reward: 150, check: s => countDoneMissions(s, 'legend') >= 8 && Object.values(s.upgrades).every(Boolean) }
   ];
 
   const DUCK_CRAVINGS = ['apple', 'sandwich', 'hotdog', 'smore_perf', 'bass', 'trout'];
 
   // --- Game State ---
-  let gameState = 'START'; // START, PLAYING, MODAL, MINIGAME
+  let gameState = 'START';
   let state = createDefaultState();
 
   function createDefaultState() {
     return {
       day: 1,
-      timeMin: 8 * 60, // 8:00 AM
+      timeMin: 8 * 60,
       coins: 25,
       hunger: 100,
       bag: ['apple'],
@@ -480,47 +509,78 @@
   function countDoneMissions(s, excludeId = null) {
     return MISSION_DEFS.filter(m => m.id !== excludeId && (s.claimedMissions[m.id] || m.check(s))).length;
   }
-
   function maxBagSize() { return state.upgrades.bag ? 16 : 8; }
 
-  // --- World Entities ---
-  const player = { x: 260, y: 690, vx: 0, vy: 0, r: 16, facing: 0, hidden: false, stepTimer: 0 };
+  // --- World Layout & Decorative Details ---
+  const player = {
+    x: 265, y: 715, r: 17, facing: 0, hidden: false,
+    walkPhase: 0, moving: false, sprinting: false,
+    blinkTimer: 2.4, isBlinking: false, dustTimer: 0
+  };
   const camera = { x: 0, y: 0 };
 
   const buildings = [
-    { id: 'cabin',   x: 110, y: 580, w: 130, h: 100, color: '#6b4423', roof: '#4a2c15', label: 'Sasquatch Cabin', doorX: 175, doorY: 690 },
-    { id: 'ranger',  x: 190, y: 120, w: 170, h: 110, color: '#4c5b43', roof: '#2f3d28', label: 'Ranger Station',  doorX: 275, doorY: 242 },
-    { id: 'golfhut', x: 1470, y: 140, w: 135, h: 90, color: '#396b4d', roof: '#234a32', label: 'Mini-Golf Booth', doorX: 1538, doorY: 242 }
+    { id: 'cabin',   x: 100, y: 560, w: 150, h: 112, wall: '#8f5b30', roof: '#593318', trim: '#c79763', label: 'Sasquatch Cabin', doorX: 175, doorY: 678, chimney: true },
+    { id: 'ranger',  x: 185, y: 110, w: 180, h: 118, wall: '#6c7c59', roof: '#34472c', trim: '#d2c29d', label: 'Ranger Station',  doorX: 275, doorY: 234, chimney: true },
+    { id: 'golfhut', x: 1470, y: 128, w: 148, h: 98,  wall: '#4f7d5b', roof: '#274d35', trim: '#f3e5c3', label: 'Mini-Golf Booth', doorX: 1544, doorY: 232, chimney: false }
   ];
 
-  const pond = { x: 760, y: 1030, rx: 220, ry: 125 };
-  const dock = { x: 725, y: 880, w: 70, h: 95 };
+  const pond = { x: 780, y: 1060, rx: 235, ry: 132 };
+  const dock = { x: 744, y: 896, w: 72, h: 104 };
+  const safeSpot = { x: 332, y: 244, r: 22 };
 
   const npcs = [
-    { id: 'raccoon', name: 'Raccoon Shop', x: 315, y: 650, r: 16, color: '#7a7d85', icon: '🦝' },
-    { id: 'bear',    name: 'Bear Den',     x: 245, y: 1100, r: 22, color: '#5c3a21', icon: '🐻' },
-    { id: 'duck',    name: 'Hungry Duck',  x: 655, y: 925, r: 14, color: '#f2c94c', icon: '🦆' },
-    { id: 'golfpro', name: 'Golf Pro Fox', x: 1538, y: 268, r: 16, color: '#d96b27', icon: '🦊' }
+    { id: 'raccoon', name: "Raccoon's Shop", x: 340, y: 642, r: 18 },
+    { id: 'bear',    name: "Bear's Den",     x: 245, y: 1120, r: 24 },
+    { id: 'duck',    name: 'Hungry Duck',    x: 658, y: 942, r: 14 },
+    { id: 'golfpro', name: 'Golf Pro Fox',   x: 1544, y: 272, r: 17 }
   ];
 
-  const safeSpot = { x: 275, y: 256, r: 22, label: 'Ranger Safe' };
-
   const bushes = [
-    { x: 430, y: 550, r: 26 }, { x: 520, y: 310, r: 26 }, { x: 380, y: 290, r: 26 },
-    { x: 750, y: 420, r: 26 }, { x: 960, y: 300, r: 26 }, { x: 1120, y: 530, r: 26 },
-    { x: 1380, y: 440, r: 26 }, { x: 1220, y: 840, r: 26 }, { x: 890, y: 740, r: 26 },
-    { x: 540, y: 830, r: 26 }, { x: 1580, y: 710, r: 26 }, { x: 1440, y: 980, r: 26 }
+    { x: 430, y: 550, r: 29 }, { x: 525, y: 312, r: 30 }, { x: 400, y: 282, r: 28 },
+    { x: 755, y: 425, r: 30 }, { x: 965, y: 300, r: 29 }, { x: 1130, y: 535, r: 30 },
+    { x: 1385, y: 445, r: 29 }, { x: 1225, y: 855, r: 30 }, { x: 905, y: 748, r: 28 },
+    { x: 540, y: 845, r: 30 }, { x: 1615, y: 715, r: 30 }, { x: 1465, y: 1015, r: 29 }
   ];
 
   const trees = [];
-  (function generateTrees() {
-    const spots = [
-      [80,90],[140,80],[440,80],[610,90],[820,80],[1080,90],[1290,85],[1740,110],[1820,240],
-      [1810,470],[1820,690],[1800,950],[1780,1180],[1560,1240],[1260,1240],[1020,1250],
-      [480,1230],[110,1210],[80,980],[75,780],[85,430],[80,260],[470,440],[1310,270],
-      [1350,620],[1660,460],[1650,940],[450,980],[1070,1040]
+  const grassTufts = [];
+  const wildflowers = [];
+  const roadStones = [];
+  const pondFish = [];
+  const particles = [];
+  const stars = [];
+
+  (function buildDecor() {
+    let seed = 8821;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+    const treeSpots = [
+      [75,85],[140,75],[445,75],[615,85],[825,75],[1095,85],[1310,80],[1785,105],[1870,240],
+      [1860,470],[1870,695],[1845,965],[1825,1215],[1590,1285],[1285,1285],[1045,1295],
+      [485,1270],[105,1250],[75,1005],[70,795],[80,435],[75,260],[475,445],[1335,270],
+      [1370,625],[1705,465],[1695,955],[455,995],[1095,1075],[1185,165],[860,150]
     ];
-    spots.forEach(([x, y], i) => trees.push({ x, y, r: 26 + (i % 3) * 5 }));
+    treeSpots.forEach(([x, y], i) => {
+      trees.push({ x, y, r: 28 + (i % 3) * 6, shade: i % 2, phase: rand() * Math.PI * 2 });
+    });
+
+    for (let i = 0; i < 260; i++) {
+      grassTufts.push({ x: 40 + rand() * (WORLD_W - 80), y: 40 + rand() * (WORLD_H - 80), s: 0.75 + rand() * 0.6 });
+    }
+    const fCols = ['#fef08a', '#fda4af', '#bae6fd', '#ffffff', '#fbcfe8'];
+    for (let i = 0; i < 110; i++) {
+      wildflowers.push({ x: 50 + rand() * (WORLD_W - 100), y: 50 + rand() * (WORLD_H - 100), c: fCols[Math.floor(rand() * fCols.length)] });
+    }
+    for (let i = 0; i < 65; i++) {
+      roadStones.push({ x: 140 + rand() * (WORLD_W - 280), y: 140 + rand() * (WORLD_H - 280), r: 2 + rand() * 3 });
+    }
+    for (let i = 0; i < 7; i++) {
+      pondFish.push({ a: rand() * Math.PI * 2, rx: 55 + rand() * 120, ry: 32 + rand() * 64, spd: (0.25 + rand() * 0.3) * (rand() < 0.5 ? 1 : -1), sz: 7 + rand() * 5 });
+    }
+    for (let i = 0; i < 75; i++) {
+      stars.push({ x: rand(), y: rand() * 0.6, r: 1 + rand() * 1.7, phase: rand() * Math.PI * 2 });
+    }
   })();
 
   let campsites = [];
@@ -529,18 +589,21 @@
 
   function initCampgroundWorld() {
     const siteCoords = [
-      { x: 640, y: 260 }, { x: 1040, y: 250 },
-      { x: 660, y: 590 }, { x: 1090, y: 630 },
-      { x: 1440, y: 610 }, { x: 1350, y: 1010 }
+      { x: 645, y: 262 }, { x: 1055, y: 252 },
+      { x: 665, y: 598 }, { x: 1105, y: 640 },
+      { x: 1465, y: 620 }, { x: 1375, y: 1030 }
     ];
     const lootPool = ['apple', 'sandwich', 'hotdog', 'soda'];
+    const tentColors = ['#e05347', '#3b82f6', '#eab308', '#a855f7', '#14b8a6', '#f97316'];
+    const coolerColors = ['#dc2626', '#2563eb', '#16a34a', '#ea580c', '#dc2626', '#2563eb'];
+
     campsites = siteCoords.map((c, idx) => ({
-      id: idx,
-      x: c.x, y: c.y,
-      tent: { x: c.x - 58, y: c.y - 42, w: 66, h: 52, color: ['#d9534f','#3b82f6','#e69f00','#8b5cf6','#10b981','#ec4899'][idx] },
-      fire: { x: c.x + 28, y: c.y + 10 },
+      id: idx, x: c.x, y: c.y,
+      tent: { x: c.x - 74, y: c.y - 48, w: 72, h: 56, color: tentColors[idx] },
+      table: { x: c.x + 12, y: c.y - 46, w: 58, h: 36 },
+      fire: { x: c.x + 26, y: c.y + 18 },
       cooler: {
-        x: c.x - 30, y: c.y + 38,
+        x: c.x - 36, y: c.y + 42, color: coolerColors[idx],
         loot: [
           lootPool[(idx + state.day) % lootPool.length],
           lootPool[(idx * 2 + 1 + state.day) % lootPool.length]
@@ -548,26 +611,25 @@
       }
     }));
 
+    const camperShirts = ['#ef4444', '#38bdf8', '#a855f7', '#22c55e', '#f43f5e', '#f59e0b'];
+    const camperHair = ['#3b2414', '#d97706', '#1f2937', '#7c2d12', '#eab308', '#4b5563'];
     campers = campsites.map((s, idx) => ({
-      siteId: idx,
-      x: s.x + 55, y: s.y - 10,
-      homeX: s.x + 15, homeY: s.y + 5,
-      tx: s.x + 40, ty: s.y + 20,
-      wait: 1 + idx * 0.4,
-      color: ['#f97316','#38bdf8','#a855f7','#22c55e','#f43f5e','#eab308'][idx],
-      panicTimer: 0
+      siteId: idx, x: s.x + 62, y: s.y - 6, homeX: s.x + 18, homeY: s.y + 8,
+      tx: s.x + 44, ty: s.y + 22, wait: 1 + idx * 0.4,
+      shirt: camperShirts[idx], hair: camperHair[idx],
+      facing: 0, walkPhase: 0, panicTimer: 0
     }));
 
     rangers = [
       {
-        x: 420, y: 270, speed: 95, chaseSpeed: 162, angle: 0,
-        waypoints: [{ x: 390, y: 270 }, { x: 900, y: 390 }, { x: 900, y: 740 }, { x: 430, y: 740 }],
-        wpIdx: 0, state: 'PATROL', alertTimer: 0, searchTimer: 0, lastSeenX: 0, lastSeenY: 0
+        x: 425, y: 278, speed: 95, chaseSpeed: 164, angle: 0, walkPhase: 0,
+        waypoints: [{ x: 395, y: 278 }, { x: 910, y: 405 }, { x: 910, y: 755 }, { x: 435, y: 755 }],
+        wpIdx: 0, state: 'PATROL', alertTimer: 0, lastSeenX: 0, lastSeenY: 0
       },
       {
-        x: 1260, y: 420, speed: 95, chaseSpeed: 162, angle: Math.PI,
-        waypoints: [{ x: 1260, y: 370 }, { x: 1260, y: 890 }, { x: 870, y: 830 }, { x: 870, y: 410 }],
-        wpIdx: 0, state: 'PATROL', alertTimer: 0, searchTimer: 0, lastSeenX: 0, lastSeenY: 0
+        x: 1280, y: 425, speed: 95, chaseSpeed: 164, angle: Math.PI, walkPhase: 0,
+        waypoints: [{ x: 1280, y: 375 }, { x: 1280, y: 905 }, { x: 885, y: 840 }, { x: 885, y: 415 }],
+        wpIdx: 0, state: 'PATROL', alertTimer: 0, lastSeenX: 0, lastSeenY: 0
       }
     ];
   }
@@ -594,8 +656,7 @@
       if (!parsed || typeof parsed.day !== 'number') return null;
       const base = createDefaultState();
       return {
-        ...base,
-        ...parsed,
+        ...base, ...parsed,
         upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
         stats: { ...base.stats, ...(parsed.stats || {}) },
         duckQuest: { ...base.duckQuest, ...(parsed.duckQuest || {}) },
@@ -612,13 +673,13 @@
     if (saved) {
       const done = countDoneMissions(saved);
       sum.style.display = 'block';
-      sum.innerHTML = `💾 <b>Saved Adventure Found:</b> Day ${saved.day} · 🪙 ${saved.coins} Coins · 📋 ${done}/${MISSION_DEFS.length} Missions` +
-        (saved.lastSaved ? ` · Last saved ${saved.lastSaved}` : '');
-      playBtn.textContent = 'Continue Adventure';
+      sum.innerHTML = `💾 Saved Adventure: Day ${saved.day} · 🪙 ${saved.coins} Coins · 📋 ${done}/${MISSION_DEFS.length} Missions` +
+        (saved.lastSaved ? ` · ${saved.lastSaved}` : '');
+      playBtn.textContent = '🌲 Continue Adventure';
       newBtn.style.display = 'inline-block';
     } else {
       sum.style.display = 'none';
-      playBtn.textContent = 'Play Now';
+      playBtn.textContent = '🌲 Play Now';
       newBtn.style.display = 'none';
     }
   }
@@ -648,16 +709,15 @@
     document.getElementById('hudCoins').textContent = `🪙 ${state.coins}`;
     const bar = document.getElementById('hungerBar');
     bar.style.width = `${Math.max(0, Math.min(100, state.hunger))}%`;
-    bar.style.background = state.hunger < 25 ? '#e85d5d' : (state.hunger < 55 ? '#f4b942' : '#6cd47f');
+    bar.style.background = state.hunger < 25 ? '#dc2626' : (state.hunger < 55 ? '#f59e0b' : '#4ea84b');
     document.getElementById('hudDisguise').textContent = player.hidden
       ? '🌿 Hidden'
-      : (state.disguiseOn ? '🧢 Disguised' : '🐾 Wild');
+      : (state.disguiseOn ? '🧢 Disguised' : '🐒 Wild');
     document.getElementById('btnDisguise').classList.toggle('active', state.disguiseOn);
     const done = countDoneMissions(state);
     document.getElementById('btnMissions').textContent = `📋 Missions ${done}/${MISSION_DEFS.length} (Q)`;
     document.getElementById('btnBag').textContent = `🎒 Bag ${state.bag.length}/${maxBagSize()} (B)`;
-    const chasing = rangers.some(r => r.state === 'CHASE');
-    document.getElementById('alertBanner').style.display = chasing ? 'block' : 'none';
+    document.getElementById('alertBanner').style.display = rangers.some(r => r.state === 'CHASE') ? 'block' : 'none';
   }
 
   function checkMissionRewards() {
@@ -671,15 +731,12 @@
         showToast(`🏆 Mission Complete: ${m.title}! (+${m.reward} coins)`, 3200);
       }
     }
-    if (newlyDone > 0) {
-      updateHUD();
-      saveGame(true);
-    }
+    if (newlyDone > 0) { updateHUD(); saveGame(true); }
   }
 
   function addItemToBag(itemId) {
     if (state.bag.length >= maxBagSize()) {
-      showToast('🎒 Backpack is full! Eat or sell items to Bear.');
+      showToast('🎒 Backpack is full! Eat snacks or sell to Bear.');
       return false;
     }
     state.bag.push(itemId);
@@ -700,27 +757,22 @@
     uiModal.style.display = 'flex';
     if (onBind) onBind(modalBody);
   }
-
   function closeModal() {
     uiModal.style.display = 'none';
-    if (gameState === 'MODAL') {
-      gameState = 'PLAYING';
-      canvas.focus();
-    }
+    if (gameState === 'MODAL') { gameState = 'PLAYING'; canvas.focus(); }
   }
-
   document.getElementById('modalClose').addEventListener('click', closeModal);
   uiModal.addEventListener('click', e => { if (e.target === uiModal) closeModal(); });
 
   function openBagModal() {
     const counts = {};
     state.bag.forEach(id => counts[id] = (counts[id] || 0) + 1);
-    const keys = Object.keys(counts);
-    let html = `<p style="margin-top:0;color:var(--muted);">Capacity: <b>${state.bag.length} / ${maxBagSize()}</b> · Eat snacks to restore hunger, or sell them to Bear!</p>`;
-    if (!keys.length) {
-      html += `<p style="text-align:center;padding:20px;color:var(--muted);">Your backpack is empty. Raid coolers, roast marshmallows, or go fishing!</p>`;
+    const ids = Object.keys(counts);
+    let html = `<p style="margin-top:0;color:var(--muted);font-weight:700;">Capacity: <b>${state.bag.length} / ${maxBagSize()}</b> · Eat snacks to restore hunger, or sell them to Bear!</p>`;
+    if (!ids.length) {
+      html += `<p style="text-align:center;padding:20px;color:var(--muted);font-weight:700;">Your backpack is empty. Raid coolers, roast marshmallows, or go fishing!</p>`;
     } else {
-      keys.forEach(id => {
+      ids.forEach(id => {
         const it = ITEMS[id];
         html += `<div class="item-row">
           <div class="item-info">
@@ -741,9 +793,7 @@
             state.hunger = Math.min(100, state.hunger + ITEMS[id].hunger);
             sfx.pickup();
             showToast(`Yum! Ate ${ITEMS[id].name} (+${ITEMS[id].hunger} hunger)`);
-            updateHUD();
-            saveGame(false);
-            openBagModal();
+            updateHUD(); saveGame(false); openBagModal();
           }
         });
       });
@@ -751,7 +801,7 @@
   }
 
   function openShopModal() {
-    let html = `<p style="margin-top:0;color:var(--muted);">🦝 Raccoon: "Shiny coins for shiny gear! You have <b>🪙 ${state.coins}</b>."</p>`;
+    let html = `<p style="margin-top:0;color:var(--muted);font-weight:700;">🦝 Raccoon: "Shiny coins for woodland gear! Your Coins: <b>🪙 ${state.coins}</b>"</p>`;
     SHOP_UPGRADES.forEach(u => {
       const owned = !!state.upgrades[u.id];
       const canBuy = !owned && state.coins >= u.price;
@@ -761,11 +811,11 @@
           <span>${u.desc}</span>
         </div>
         <button class="small-btn" data-buy="${u.id}" ${owned || !canBuy ? 'disabled' : ''}>
-          ${owned ? 'Owned ✓' : `Buy (${u.price}c)`}
+          ${owned ? 'Owned ✓' : `🪙 ${u.price}`}
         </button>
       </div>`;
     });
-    openModal('🦝 Raccoon\'s Upgrade Shop', html, body => {
+    openModal("🦝 Raccoon's Forest Shop", html, body => {
       body.querySelectorAll('[data-buy]').forEach(btn => {
         btn.addEventListener('click', () => {
           const u = SHOP_UPGRADES.find(x => x.id === btn.dataset.buy);
@@ -773,11 +823,8 @@
           state.coins -= u.price;
           state.upgrades[u.id] = true;
           sfx.coin();
-          showToast(`Bought ${u.name}!`);
-          checkMissionRewards();
-          updateHUD();
-          saveGame(true);
-          openShopModal();
+          showToast(`🛍️ Bought ${u.name}!`);
+          checkMissionRewards(); updateHUD(); saveGame(true); openShopModal();
         });
       });
     });
@@ -786,12 +833,12 @@
   function openBearModal() {
     const counts = {};
     state.bag.forEach(id => counts[id] = (counts[id] || 0) + 1);
-    const keys = Object.keys(counts);
-    let totalVal = state.bag.reduce((sum, id) => sum + (ITEMS[id]?.sell || 0), 0);
-    let html = `<p style="margin-top:0;color:var(--muted);">🐻 Bear: "Got snacks or fish? I'll pay top coin!" · Your Coins: <b>🪙 ${state.coins}</b></p>`;
-    if (keys.length) {
+    const ids = Object.keys(counts);
+    const totalVal = state.bag.reduce((sum, id) => sum + (ITEMS[id]?.sell || 0), 0);
+    let html = `<p style="margin-top:0;color:var(--muted);font-weight:700;">🐻 Bear: "Got picnic snacks or fresh fish? I'll pay top coin!" · Coins: <b>🪙 ${state.coins}</b></p>`;
+    if (ids.length) {
       html += `<div style="margin-bottom:12px;"><button class="small-btn green" id="sellAllBtn">Sell Everything (+${totalVal} coins)</button></div>`;
-      keys.forEach(id => {
+      ids.forEach(id => {
         const it = ITEMS[id];
         html += `<div class="item-row">
           <div class="item-info">
@@ -802,9 +849,9 @@
         </div>`;
       });
     } else {
-      html += `<p style="text-align:center;padding:18px;color:var(--muted);">No snacks or fish to sell right now.</p>`;
+      html += `<p style="text-align:center;padding:18px;color:var(--muted);font-weight:700;">No snacks or fish to sell right now.</p>`;
     }
-    openModal('🐻 Bear\'s Snack Den', html, body => {
+    openModal("🐻 Bear's Snack Den", html, body => {
       const sellAll = body.querySelector('#sellAllBtn');
       if (sellAll) {
         sellAll.addEventListener('click', () => {
@@ -813,11 +860,8 @@
           state.stats.sold += n;
           state.bag = [];
           sfx.coin();
-          showToast(`Sold ${n} items to Bear for +${totalVal} coins!`);
-          checkMissionRewards();
-          updateHUD();
-          saveGame(true);
-          openBearModal();
+          showToast(`🐻 Sold ${n} items to Bear for +${totalVal} coins!`);
+          checkMissionRewards(); updateHUD(); saveGame(true); openBearModal();
         });
       }
       body.querySelectorAll('[data-sell]').forEach(btn => {
@@ -829,10 +873,7 @@
             state.coins += ITEMS[id].sell;
             state.stats.sold += 1;
             sfx.coin();
-            checkMissionRewards();
-            updateHUD();
-            saveGame(true);
-            openBearModal();
+            checkMissionRewards(); updateHUD(); saveGame(true); openBearModal();
           }
         });
       });
@@ -843,23 +884,18 @@
     const dq = state.duckQuest;
     const item = ITEMS[dq.item];
     const hasItem = state.bag.includes(dq.item);
-    let html = '';
-    if (dq.completed) {
-      html = `<p>🦆 Hungry Duck: "Quack! That was delicious! Sleep in your cabin and visit me tomorrow for a new request."</p>
-      <p style="color:var(--muted);font-size:13px;">Daily Duck Quests Completed: <b>${state.stats.duckDone}</b></p>`;
-    } else {
-      html = `<p>🦆 Hungry Duck: "Quack! Today I'm really craving a <b>${item.icon} ${item.name}</b>! Bring me one for <b>🪙 ${dq.reward} coins</b>!"</p>
-      <div class="item-row">
-        <div class="item-info">
-          <strong>Daily Craving: ${item.icon} ${item.name}</strong>
-          <span>Reward: +${dq.reward} coins (Sleep to refresh tomorrow)</span>
-        </div>
-        <button class="small-btn green" id="giveDuckBtn" ${hasItem ? '' : 'disabled'}>
-          ${hasItem ? 'Give to Duck' : 'Need Item'}
-        </button>
-      </div>`;
-    }
-    openModal('🦆 Hungry Duck\'s Daily Quest', html, body => {
+    let html = dq.completed
+      ? `<p style="font-weight:700;">🦆 Hungry Duck: "Quack! That was delicious! Sleep in your cabin and visit me tomorrow for a new request."</p>
+         <p style="color:var(--muted);font-weight:700;">Daily Duck Quests Completed: <b>${state.stats.duckDone}</b></p>`
+      : `<p style="font-weight:700;">🦆 Hungry Duck: "Quack! Today I'm craving a <b>${item.icon} ${item.name}</b>! Bring me one for <b>🪙 ${dq.reward} coins</b>!"</p>
+         <div class="item-row">
+           <div class="item-info">
+             <strong>Daily Craving: ${item.icon} ${item.name}</strong>
+             <span>Reward: +${dq.reward} coins (Sleep to refresh tomorrow)</span>
+           </div>
+           <button class="small-btn green" id="giveDuckBtn" ${hasItem ? '' : 'disabled'}>${hasItem ? 'Give to Duck' : 'Need Item'}</button>
+         </div>`;
+    openModal("🦆 Hungry Duck's Daily Quest", html, body => {
       const btn = body.querySelector('#giveDuckBtn');
       if (btn && hasItem) {
         btn.addEventListener('click', () => {
@@ -871,10 +907,7 @@
             state.stats.duckDone += 1;
             sfx.win();
             showToast(`🦆 Duck loved the ${item.name}! (+${dq.reward} coins)`);
-            checkMissionRewards();
-            updateHUD();
-            saveGame(true);
-            openDuckModal();
+            checkMissionRewards(); updateHUD(); saveGame(true); openDuckModal();
           }
         });
       }
@@ -883,7 +916,7 @@
 
   function openMissionsModal() {
     const doneCount = countDoneMissions(state);
-    let html = `<p style="margin-top:0;color:var(--muted);">Completed <b>${doneCount} / ${MISSION_DEFS.length}</b> missions · Best Mini-Golf: <b>${state.stats.bestGolf ?? '—'}</b> · Safes Cracked: <b>${state.stats.safesCracked}</b></p>`;
+    let html = `<p style="margin-top:0;color:var(--muted);font-weight:700;">Completed <b>${doneCount}/${MISSION_DEFS.length}</b> · Best Mini-Golf: <b>${state.stats.bestGolf ?? '—'}</b> · Safes Cracked: <b>${state.stats.safesCracked}</b></p>`;
     MISSION_DEFS.forEach(m => {
       const done = !!state.claimedMissions[m.id];
       html += `<div class="item-row ${done ? 'done' : ''}">
@@ -891,9 +924,7 @@
           <strong>${done ? '✅' : '⬜'} ${m.title}</strong>
           <span>${m.desc}</span>
         </div>
-        <span style="font-weight:800;color:${done ? 'var(--accent-2)' : 'var(--accent)'};white-space:nowrap;">
-          ${done ? 'Done' : `+${m.reward}c`}
-        </span>
+        <span style="font-weight:900;color:${done ? '#15803d' : '#b45309'};white-space:nowrap;">${done ? 'Done' : `+${m.reward}c`}</span>
       </div>`;
     });
     openModal('📋 Sasquatch Mission Log', html);
@@ -907,15 +938,14 @@
     const nextItem = DUCK_CRAVINGS[(state.day + Math.floor(Math.random() * DUCK_CRAVINGS.length)) % DUCK_CRAVINGS.length];
     state.duckQuest = { item: nextItem, completed: false, reward: nextItem === 'smore_perf' ? 50 : 35 };
     initCampgroundWorld();
-    player.x = 240; player.y = 700;
+    player.x = 265; player.y = 715;
     sfx.win();
     showToast(`🌅 Day ${state.day} begins! Coolers, Ranger Safe & Duck Quest refreshed.`, 3000);
-    updateHUD();
-    saveGame(true);
+    updateHUD(); saveGame(true);
   }
 
   // ==========================================================
-  // MINI-GAMES ENGINE (Fishing, Marshmallow, Mini-Golf, Safe)
+  // 4 INTERACTIVE MINI-GAMES
   // ==========================================================
   const mgModal = document.getElementById('minigameModal');
   const mgTitle = document.getElementById('mgTitle');
@@ -932,21 +962,17 @@
     else if (type === 'golf') startGolfMG();
     else if (type === 'safe') startSafeMG();
   }
-
   function closeMinigame() {
     activeMG = null;
     mgModal.style.display = 'none';
-    if (gameState === 'MINIGAME') {
-      gameState = 'PLAYING';
-      canvas.focus();
-    }
+    if (gameState === 'MINIGAME') { gameState = 'PLAYING'; canvas.focus(); }
   }
   document.getElementById('mgClose').addEventListener('click', closeMinigame);
 
-  // --- 1. PINE POND FISHING ---
+  // 1. Pine Pond Fishing
   function startFishingMG() {
     mgTitle.textContent = '🎣 Pine Pond Fishing';
-    mgHint.textContent = 'Wait for the bobber to dip, then press Space / Click when the slider hits the green zone!';
+    mgHint.textContent = 'Wait for the bobber to dip, then press Space / Click in the green zone!';
     mgActionBtn.textContent = 'Cast / Reel (Space)';
     const pool = [
       { id: 'bass', w: 42, speed: 2.3, zoneW: 110 },
@@ -958,18 +984,12 @@
     for (const p of pool) { r -= p.w; if (r <= 0) { chosen = p; break; } }
 
     activeMG = {
-      type: 'fishing',
-      phase: 'WAIT', // WAIT -> REEL -> DONE
-      waitTimer: 1.0 + Math.random() * 1.4,
-      fish: chosen,
-      cursor: 0, dir: 1,
-      zoneX: 140 + Math.random() * (240 - chosen.zoneW),
-      resultMsg: '',
+      type: 'fishing', phase: 'WAIT', waitTimer: 1.0 + Math.random() * 1.4,
+      fish: chosen, cursor: 0, dir: 1,
+      zoneX: 140 + Math.random() * (240 - chosen.zoneW), resultMsg: '',
       actionDown() {
         if (this.phase === 'WAIT') {
-          sfx.fail();
-          this.phase = 'DONE';
-          this.resultMsg = 'Too early! Scared the fish away.';
+          sfx.fail(); this.phase = 'DONE'; this.resultMsg = 'Too early! Scared the fish away.';
         } else if (this.phase === 'REEL') {
           const cx = 60 + this.cursor * 400;
           if (cx >= this.zoneX && cx <= this.zoneX + this.fish.zoneW) {
@@ -979,24 +999,17 @@
             state.stats.fishCaught += 1;
             if (this.fish.id === 'salmon' || this.fish.id === 'goldcarp') state.stats.rareFish += 1;
             this.resultMsg = `Caught ${it.icon} ${it.name}! (Worth ${it.sell}c)`;
-            checkMissionRewards();
-            saveGame(true);
+            checkMissionRewards(); saveGame(true);
           } else {
-            sfx.fail();
-            this.resultMsg = 'Missed the hook! Try again.';
+            sfx.fail(); this.resultMsg = 'Missed the hook! Try again.';
           }
           this.phase = 'DONE';
-        } else if (this.phase === 'DONE') {
-          startFishingMG();
-        }
+        } else startFishingMG();
       },
       update(dt) {
         if (this.phase === 'WAIT') {
           this.waitTimer -= dt;
-          if (this.waitTimer <= 0) {
-            this.phase = 'REEL';
-            sfx.splash();
-          }
+          if (this.waitTimer <= 0) { this.phase = 'REEL'; sfx.splash(); }
         } else if (this.phase === 'REEL') {
           this.cursor += dt * this.fish.speed * 0.55 * this.dir;
           if (this.cursor >= 1) { this.cursor = 1; this.dir = -1; }
@@ -1004,197 +1017,118 @@
         }
       },
       render(c) {
-        c.fillStyle = '#1b5e7a';
-        c.fillRect(0, 0, 520, 310);
-        // Water ripples
-        c.strokeStyle = 'rgba(255,255,255,0.14)';
+        const g = c.createLinearGradient(0, 0, 0, 310);
+        g.addColorStop(0, '#2a8ab5'); g.addColorStop(1, '#164d6b');
+        c.fillStyle = g; c.fillRect(0, 0, 520, 310);
+        c.strokeStyle = 'rgba(255,255,255,0.18)'; c.lineWidth = 2;
         for (let i = 0; i < 4; i++) {
-          c.beginPath();
-          c.ellipse(260, 125, 35 + i * 28, 12 + i * 9, 0, 0, Math.PI * 2);
-          c.stroke();
+          c.beginPath(); c.ellipse(260, 125, 35 + i * 28, 12 + i * 9, 0, 0, Math.PI * 2); c.stroke();
         }
-        // Bobber
         const dip = this.phase === 'REEL' ? 12 + Math.sin(performance.now() * 0.03) * 5 : Math.sin(performance.now() * 0.005) * 3;
-        c.fillStyle = '#ef4444';
-        c.beginPath(); c.arc(260, 118 + dip, 12, Math.PI, 0); c.fill();
-        c.fillStyle = '#fff';
-        c.beginPath(); c.arc(260, 118 + dip, 12, 0, Math.PI); c.fill();
-
+        c.fillStyle = '#ef4444'; c.beginPath(); c.arc(260, 118 + dip, 13, Math.PI, 0); c.fill();
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(260, 118 + dip, 13, 0, Math.PI); c.fill();
         c.fillStyle = '#fff'; c.font = 'bold 18px sans-serif'; c.textAlign = 'center';
-        if (this.phase === 'WAIT') {
-          c.fillText('Waiting for a bite...', 260, 55);
-        } else if (this.phase === 'REEL') {
-          c.fillStyle = '#fde047';
-          c.fillText('BITE! PRESS SPACE / CLICK IN THE GREEN ZONE!', 260, 55);
-          // Timing bar
-          c.fillStyle = '#10212b';
-          drawRoundRect(c, 60, 215, 400, 32, 10); c.fill();
-          c.fillStyle = '#22c55e';
-          drawRoundRect(c, this.zoneX, 215, this.fish.zoneW, 32, 8); c.fill();
+        if (this.phase === 'WAIT') c.fillText('Waiting for a bite...', 260, 55);
+        else if (this.phase === 'REEL') {
+          c.fillStyle = '#fde047'; c.fillText('BITE! PRESS SPACE / CLICK IN THE GREEN ZONE!', 260, 55);
+          c.fillStyle = '#10212b'; drawRoundRect(c, 60, 215, 400, 32, 10); c.fill();
+          c.fillStyle = '#22c55e'; drawRoundRect(c, this.zoneX, 215, this.fish.zoneW, 32, 8); c.fill();
           const cx = 60 + this.cursor * 400;
-          c.fillStyle = '#fff';
-          c.fillRect(cx - 4, 207, 8, 48);
+          c.fillStyle = '#fff'; c.fillRect(cx - 4, 207, 8, 48);
         } else {
-          c.fillStyle = '#fde047';
-          c.fillText(this.resultMsg, 260, 225);
-          c.fillStyle = '#cbd5e1'; c.font = '14px sans-serif';
+          c.fillStyle = '#fde047'; c.fillText(this.resultMsg, 260, 225);
+          c.fillStyle = '#dbeafe'; c.font = '14px sans-serif';
           c.fillText('Press Space / Click to cast again, or X to exit.', 260, 258);
         }
       }
     };
   }
 
-  // --- 2. CAMPFIRE MARSHMALLOW ROAST ---
+  // 2. Campfire Marshmallow Roast
   function startMarshmallowMG() {
     mgTitle.textContent = '🔥 Campfire Marshmallow Roast';
-    mgHint.textContent = 'HOLD Space or Mouse/Button to toast near the fire. Release to stop! Aim for 65%–85% Golden Brown.';
+    mgHint.textContent = 'HOLD Space or Button to toast near the flames. Release in the 65%–85% Gold Zone!';
     mgActionBtn.textContent = 'Hold to Roast';
     activeMG = {
-      type: 'marshmallow',
-      heat: 0, // 0..100
-      holding: false,
-      started: false,
-      done: false,
-      msg: '',
-      actionDown() {
-        if (this.done) { startMarshmallowMG(); return; }
-        this.holding = true;
-        this.started = true;
-      },
+      type: 'marshmallow', heat: 0, holding: false, done: false, msg: '',
+      actionDown() { if (this.done) { startMarshmallowMG(); return; } this.holding = true; },
       actionUp() {
         if (!this.holding || this.done) return;
-        this.holding = false;
-        this.done = true;
+        this.holding = false; this.done = true;
         if (this.heat >= 65 && this.heat <= 85) {
-          sfx.win();
-          addItemToBag('smore_perf');
-          state.stats.perfectSmores += 1;
-          this.msg = '✨ PERFECT GOLDEN S\'MORE! (+28c value / +50 hunger)';
-          checkMissionRewards();
-          saveGame(true);
+          sfx.win(); addItemToBag('smore_perf'); state.stats.perfectSmores += 1;
+          this.msg = "✨ PERFECT GOLDEN S'MORE! (+28c / +50 hunger)";
+          checkMissionRewards(); saveGame(true);
         } else if (this.heat >= 35 && this.heat < 65) {
-          sfx.pickup();
-          addItemToBag('smore_ok');
-          this.msg = '🍡 Toasted S\'more! Tasty, but try holding a bit longer.';
+          sfx.pickup(); addItemToBag('smore_ok');
+          this.msg = "🍡 Toasted S'more! Hold slightly longer for gold.";
           saveGame(true);
         } else if (this.heat > 85) {
-          sfx.fail();
-          this.msg = '💨 Burnt to a crisp! Too close to the flames!';
+          sfx.fail(); this.msg = '💨 Burnt to a crisp! Too close to the flames!';
         } else {
-          sfx.fail();
-          this.msg = '❄️ Still raw! Hold longer next time.';
+          sfx.fail(); this.msg = '❄️ Still raw! Hold longer next time.';
         }
       },
       update(dt) {
         if (this.holding && !this.done) {
-          const rate = 34 + (this.heat * 0.35);
-          this.heat = Math.min(100, this.heat + rate * dt);
+          this.heat = Math.min(100, this.heat + (34 + this.heat * 0.35) * dt);
           if (this.heat >= 100) this.actionUp();
         }
       },
       render(c) {
-        c.fillStyle = '#1d1410';
-        c.fillRect(0, 0, 520, 310);
-        // Fire glow
-        const g = c.createRadialGradient(260, 240, 10, 260, 240, 140);
-        g.addColorStop(0, 'rgba(255,140,30,0.65)');
-        g.addColorStop(1, 'rgba(255,80,10,0)');
+        c.fillStyle = '#1d1410'; c.fillRect(0, 0, 520, 310);
+        const g = c.createRadialGradient(260, 240, 10, 260, 240, 145);
+        g.addColorStop(0, 'rgba(255,140,30,0.68)'); g.addColorStop(1, 'rgba(255,80,10,0)');
         c.fillStyle = g; c.fillRect(0, 0, 520, 310);
-        // Logs & flames
-        c.fillStyle = '#5c3317';
-        c.fillRect(215, 255, 90, 16);
-        const flicker = Math.sin(performance.now() * 0.02) * 8;
-        c.fillStyle = '#f97316';
-        c.beginPath(); c.moveTo(225, 258); c.quadraticCurveTo(260, 155 + flicker, 295, 258); c.fill();
-        c.fillStyle = '#fde047';
-        c.beginPath(); c.moveTo(240, 258); c.quadraticCurveTo(260, 190 - flicker, 280, 258); c.fill();
-
-        // Stick & marshmallow
+        c.fillStyle = '#5c3317'; c.fillRect(215, 255, 90, 16);
+        const fl = Math.sin(performance.now() * 0.02) * 8;
+        c.fillStyle = '#f97316'; c.beginPath(); c.moveTo(225, 258); c.quadraticCurveTo(260, 155 + fl, 295, 258); c.fill();
+        c.fillStyle = '#fde047'; c.beginPath(); c.moveTo(240, 258); c.quadraticCurveTo(260, 190 - fl, 280, 258); c.fill();
         const my = this.holding ? 182 : 122;
         c.strokeStyle = '#9a6b3e'; c.lineWidth = 5;
         c.beginPath(); c.moveTo(70, my - 10); c.lineTo(255, my); c.stroke();
-        // Color shifts white -> golden -> burnt
-        let mCol = '#fff7ed';
-        if (this.heat > 85) mCol = '#291d18';
-        else if (this.heat >= 65) mCol = '#d98a2b';
-        else if (this.heat >= 35) mCol = '#f3d19c';
-        c.fillStyle = mCol;
+        c.fillStyle = this.heat > 85 ? '#291d18' : (this.heat >= 65 ? '#d98a2b' : (this.heat >= 35 ? '#f3d19c' : '#fff7ed'));
         drawRoundRect(c, 244, my - 15, 32, 30, 8); c.fill();
-
-        // Roast meter
-        c.fillStyle = '#2b2420';
-        drawRoundRect(c, 60, 34, 400, 26, 8); c.fill();
-        // Golden target zone (65..85)
-        c.fillStyle = 'rgba(244, 185, 66, 0.45)';
-        c.fillRect(60 + 400 * 0.65, 34, 400 * 0.20, 26);
-        // Fill
+        c.fillStyle = '#2b2420'; drawRoundRect(c, 60, 34, 400, 26, 8); c.fill();
+        c.fillStyle = 'rgba(244, 185, 66, 0.45)'; c.fillRect(60 + 400 * 0.65, 34, 400 * 0.20, 26);
         c.fillStyle = this.heat > 85 ? '#ef4444' : (this.heat >= 65 ? '#f59e0b' : '#fef3c7');
         drawRoundRect(c, 60, 34, 400 * (this.heat / 100), 26, 8); c.fill();
-
         c.fillStyle = '#fff'; c.font = 'bold 14px sans-serif'; c.textAlign = 'center';
         c.fillText(this.done ? this.msg : (this.holding ? 'Toasting... Release in the Gold Zone!' : 'Hold Space or Button to Roast'), 260, 86);
-        if (this.done) {
-          c.fillStyle = '#cbd5e1'; c.font = '13px sans-serif';
-          c.fillText('Press Space / Click to roast another marshmallow.', 260, 294);
-        }
+        if (this.done) { c.fillStyle = '#cbd5e1'; c.font = '13px sans-serif'; c.fillText('Press Space / Click to roast another marshmallow.', 260, 294); }
       }
     };
   }
 
-  // --- 3. PINEWOOD 3-HOLE MINI-GOLF ---
+  // 3. 3-Hole Pinewood Mini-Golf
   const GOLF_HOLES = [
     { par: 3, start: { x: 80, y: 155 }, cup: { x: 440, y: 155 }, walls: [{ x: 245, y: 85, w: 26, h: 120 }], sand: [{ x: 310, y: 190, r: 34 }] },
     { par: 3, start: { x: 75, y: 245 }, cup: { x: 445, y: 70 },  walls: [{ x: 185, y: 110, w: 26, h: 165 }, { x: 315, y: 35, w: 26, h: 165 }], sand: [{ x: 255, y: 150, r: 28 }] },
     { par: 3, start: { x: 75, y: 75 },  cup: { x: 445, y: 235 }, walls: [{ x: 170, y: 30, w: 24, h: 155 }, { x: 280, y: 145, w: 125, h: 24 }], sand: [{ x: 120, y: 215, r: 32 }, { x: 375, y: 95, r: 30 }] }
   ];
-
   function startGolfMG() {
     mgTitle.textContent = '⛳ Pinewood 3-Hole Mini-Golf (Par 9)';
     mgHint.textContent = 'Move mouse (or Left/Right arrows) to aim. Hold/Release Space or Click to putt!';
     mgActionBtn.textContent = 'Hold to Putt';
-
     const g = {
-      type: 'golf',
-      holeIdx: 0,
-      strokes: 0,
-      totalStrokes: 0,
-      ball: { x: 80, y: 155, vx: 0, vy: 0, r: 8 },
-      angle: 0,
-      charging: false,
-      power: 0,
-      pDir: 1,
-      finished: false,
-      msg: '',
+      type: 'golf', holeIdx: 0, strokes: 0, totalStrokes: 0,
+      ball: { x: 80, y: 155, vx: 0, vy: 0, r: 8 }, angle: 0, charging: false, power: 0, pDir: 1, finished: false, msg: '',
       loadHole(i) {
-        const h = GOLF_HOLES[i];
-        this.holeIdx = i;
-        this.strokes = 0;
+        const h = GOLF_HOLES[i]; this.holeIdx = i; this.strokes = 0;
         this.ball = { x: h.start.x, y: h.start.y, vx: 0, vy: 0, r: 8 };
         this.angle = Math.atan2(h.cup.y - h.start.y, h.cup.x - h.start.x);
         this.charging = false; this.power = 0;
       },
       isMoving() { return Math.hypot(this.ball.vx, this.ball.vy) > 4; },
-      actionDown() {
-        if (this.finished) { startGolfMG(); return; }
-        if (this.isMoving()) return;
-        this.charging = true;
-        this.power = 0.08;
-        this.pDir = 1;
-      },
+      actionDown() { if (this.finished) { startGolfMG(); return; } if (this.isMoving()) return; this.charging = true; this.power = 0.08; this.pDir = 1; },
       actionUp() {
         if (!this.charging || this.finished) return;
         this.charging = false;
         const spd = 120 + this.power * 430;
-        this.ball.vx = Math.cos(this.angle) * spd;
-        this.ball.vy = Math.sin(this.angle) * spd;
-        this.strokes += 1;
-        this.totalStrokes += 1;
-        sfx.hit();
+        this.ball.vx = Math.cos(this.angle) * spd; this.ball.vy = Math.sin(this.angle) * spd;
+        this.strokes += 1; this.totalStrokes += 1; sfx.hit();
       },
-      onMouseMove(mx, my) {
-        if (this.finished || this.isMoving() || this.charging) return;
-        this.angle = Math.atan2(my - this.ball.y, mx - this.ball.x);
-      },
+      onMouseMove(mx, my) { if (!this.finished && !this.isMoving() && !this.charging) this.angle = Math.atan2(my - this.ball.y, mx - this.ball.x); },
       update(dt) {
         if (this.finished) return;
         if (!this.isMoving() && !this.charging) {
@@ -1206,115 +1140,63 @@
           if (this.power >= 1) { this.power = 1; this.pDir = -1; }
           if (this.power <= 0.08) { this.power = 0.08; this.pDir = 1; }
         }
-        const h = GOLF_HOLES[this.holeIdx];
-        const b = this.ball;
-        b.x += b.vx * dt;
-        b.y += b.vy * dt;
-
-        // Border bounce
+        const h = GOLF_HOLES[this.holeIdx], b = this.ball;
+        b.x += b.vx * dt; b.y += b.vy * dt;
         const pad = 26;
         if (b.x - b.r < pad) { b.x = pad + b.r; b.vx = Math.abs(b.vx) * 0.85; sfx.hit(); }
         if (b.x + b.r > 520 - pad) { b.x = 520 - pad - b.r; b.vx = -Math.abs(b.vx) * 0.85; sfx.hit(); }
         if (b.y - b.r < pad) { b.y = pad + b.r; b.vy = Math.abs(b.vy) * 0.85; sfx.hit(); }
         if (b.y + b.r > 310 - pad) { b.y = 310 - pad - b.r; b.vy = -Math.abs(b.vy) * 0.85; sfx.hit(); }
-
-        // Wall obstacles
         for (const w of h.walls) {
-          const cx = Math.max(w.x, Math.min(b.x, w.x + w.w));
-          const cy = Math.max(w.y, Math.min(b.y, w.y + w.h));
-          const dx = b.x - cx, dy = b.y - cy;
-          const dist = Math.hypot(dx, dy);
+          const cx = Math.max(w.x, Math.min(b.x, w.x + w.w)), cy = Math.max(w.y, Math.min(b.y, w.y + w.h));
+          const dx = b.x - cx, dy = b.y - cy, dist = Math.hypot(dx, dy);
           if (dist < b.r) {
-            if (Math.abs(dx) > Math.abs(dy)) {
-              b.vx = -b.vx * 0.85;
-              b.x += (dx >= 0 ? 1 : -1) * (b.r - dist + 1);
-            } else {
-              b.vy = -b.vy * 0.85;
-              b.y += (dy >= 0 ? 1 : -1) * (b.r - dist + 1);
-            }
+            if (Math.abs(dx) > Math.abs(dy)) { b.vx = -b.vx * 0.85; b.x += (dx >= 0 ? 1 : -1) * (b.r - dist + 1); }
+            else { b.vy = -b.vy * 0.85; b.y += (dy >= 0 ? 1 : -1) * (b.r - dist + 1); }
             sfx.hit();
           }
         }
-
-        // Sand drag vs grass drag
         const inSand = h.sand.some(s => Math.hypot(b.x - s.x, b.y - s.y) < s.r);
         const drag = Math.pow(inSand ? 0.08 : 0.34, dt);
         b.vx *= drag; b.vy *= drag;
         if (Math.hypot(b.vx, b.vy) < 5) { b.vx = 0; b.vy = 0; }
-
-        // Cup check
         if (Math.hypot(b.x - h.cup.x, b.y - h.cup.y) < 13 && Math.hypot(b.vx, b.vy) < 190) {
           sfx.win();
-          if (this.holeIdx + 1 < GOLF_HOLES.length) {
-            this.loadHole(this.holeIdx + 1);
-          } else {
+          if (this.holeIdx + 1 < GOLF_HOLES.length) this.loadHole(this.holeIdx + 1);
+          else {
             this.finished = true;
-            const par = 9;
-            const prize = this.totalStrokes <= par ? 45 : 15;
+            const prize = this.totalStrokes <= 9 ? 45 : 15;
             state.coins += prize;
-            if (state.stats.bestGolf === null || this.totalStrokes < state.stats.bestGolf) {
-              state.stats.bestGolf = this.totalStrokes;
-            }
-            this.msg = `Round Complete! Score: ${this.totalStrokes} (Par ${par}) · Won +${prize} coins!`;
-            checkMissionRewards();
-            updateHUD();
-            saveGame(true);
+            if (state.stats.bestGolf === null || this.totalStrokes < state.stats.bestGolf) state.stats.bestGolf = this.totalStrokes;
+            this.msg = `Round Complete! Score: ${this.totalStrokes} (Par 9) · Won +${prize} coins!`;
+            checkMissionRewards(); updateHUD(); saveGame(true);
           }
         }
       },
       render(c) {
         const h = GOLF_HOLES[this.holeIdx];
-        c.fillStyle = '#3b2818';
-        c.fillRect(0, 0, 520, 310);
-        c.fillStyle = '#2d7a47';
-        drawRoundRect(c, 22, 22, 476, 266, 12); c.fill();
-
-        // Sand traps
-        c.fillStyle = '#e2c785';
-        h.sand.forEach(s => { c.beginPath(); c.arc(s.x, s.y, s.r, 0, Math.PI * 2); c.fill(); });
-
-        // Walls
-        c.fillStyle = '#8b5a2b';
-        h.walls.forEach(w => { drawRoundRect(c, w.x, w.y, w.w, w.h, 5); c.fill(); });
-
-        // Cup & flag
-        c.fillStyle = '#111';
-        c.beginPath(); c.arc(h.cup.x, h.cup.y, 11, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = '#fff'; c.lineWidth = 2;
-        c.beginPath(); c.moveTo(h.cup.x, h.cup.y); c.lineTo(h.cup.x, h.cup.y - 28); c.stroke();
-        c.fillStyle = '#ef4444';
-        c.beginPath(); c.moveTo(h.cup.x, h.cup.y - 28); c.lineTo(h.cup.x + 16, h.cup.y - 22); c.lineTo(h.cup.x, h.cup.y - 16); c.fill();
-
-        // Aim line
+        c.fillStyle = '#4a2e18'; c.fillRect(0, 0, 520, 310);
+        c.fillStyle = '#368a4d'; drawRoundRect(c, 22, 22, 476, 266, 12); c.fill();
+        c.fillStyle = '#e8cf90'; h.sand.forEach(s => { c.beginPath(); c.arc(s.x, s.y, s.r, 0, Math.PI * 2); c.fill(); });
+        c.fillStyle = '#8b5a2b'; h.walls.forEach(w => { drawRoundRect(c, w.x, w.y, w.w, w.h, 5); c.fill(); });
+        c.fillStyle = '#111'; c.beginPath(); c.arc(h.cup.x, h.cup.y, 11, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(h.cup.x, h.cup.y); c.lineTo(h.cup.x, h.cup.y - 28); c.stroke();
+        c.fillStyle = '#ef4444'; c.beginPath(); c.moveTo(h.cup.x, h.cup.y - 28); c.lineTo(h.cup.x + 16, h.cup.y - 22); c.lineTo(h.cup.x, h.cup.y - 16); c.fill();
         const b = this.ball;
         if (!this.isMoving() && !this.finished) {
           const len = this.charging ? 24 + this.power * 75 : 42;
-          c.strokeStyle = this.charging ? '#fde047' : 'rgba(255,255,255,0.75)';
-          c.lineWidth = 3; c.setLineDash([5, 5]);
-          c.beginPath();
-          c.moveTo(b.x, b.y);
-          c.lineTo(b.x + Math.cos(this.angle) * len, b.y + Math.sin(this.angle) * len);
-          c.stroke();
+          c.strokeStyle = this.charging ? '#fde047' : 'rgba(255,255,255,0.8)'; c.lineWidth = 3; c.setLineDash([5, 5]);
+          c.beginPath(); c.moveTo(b.x, b.y); c.lineTo(b.x + Math.cos(this.angle) * len, b.y + Math.sin(this.angle) * len); c.stroke();
           c.setLineDash([]);
         }
-
-        // Ball
-        c.fillStyle = '#fff';
-        c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
-
-        // Top bar
-        c.fillStyle = 'rgba(0,0,0,0.55)';
-        c.fillRect(22, 22, 476, 26);
+        c.fillStyle = '#fff'; c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
+        c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(22, 22, 476, 26);
         c.fillStyle = '#fff'; c.font = 'bold 13px sans-serif'; c.textAlign = 'left';
         c.fillText(`Hole ${this.holeIdx + 1}/3 (Par ${h.par}) · Strokes: ${this.strokes} · Total: ${this.totalStrokes}`, 32, 40);
-
         if (this.finished) {
-          c.fillStyle = 'rgba(12,24,16,0.85)';
-          drawRoundRect(c, 50, 108, 420, 96, 14); c.fill();
-          c.fillStyle = '#fde047'; c.font = 'bold 16px sans-serif'; c.textAlign = 'center';
-          c.fillText(this.msg, 260, 148);
-          c.fillStyle = '#cbd5e1'; c.font = '13px sans-serif';
-          c.fillText('Press Space / Click to play another round, or X to exit.', 260, 178);
+          c.fillStyle = 'rgba(12,24,16,0.88)'; drawRoundRect(c, 45, 108, 430, 96, 14); c.fill();
+          c.fillStyle = '#fde047'; c.font = 'bold 16px sans-serif'; c.textAlign = 'center'; c.fillText(this.msg, 260, 148);
+          c.fillStyle = '#cbd5e1'; c.font = '13px sans-serif'; c.fillText('Press Space / Click to play another round, or X to exit.', 260, 178);
         }
       }
     };
@@ -1322,142 +1204,73 @@
     activeMG = g;
   }
 
-  // --- 4. RANGER STATION SAFE HEIST ---
+  // 4. Ranger Station Safe Heist
   function startSafeMG() {
     mgTitle.textContent = '🔐 Ranger Station Safe Heist';
     mgHint.textContent = state.upgrades.lockpick
-      ? '🗝️ Lockpick Kit active! Press Space / Click when the pin hits the glowing zone (3 tumblers).'
-      : 'Press Space / Click when the pin hits the glowing zone 3 times. Buy Lockpick Kit to make it easier!';
+      ? '🗝️ Lockpick Kit active! Press Space / Click in the glowing green zone (3 tumblers).'
+      : 'Press Space / Click when the pin hits the green zone 3 times. Buy Lockpick Kit to slow the dial!';
     mgActionBtn.textContent = 'Crack Tumbler (Space)';
-
     const easy = !!state.upgrades.lockpick;
     activeMG = {
-      type: 'safe',
-      stage: 0, // 0, 1, 2
-      angle: 0,
-      dir: 1,
-      speed: easy ? 1.85 : 2.65,
-      target: Math.random() * Math.PI * 2,
-      arcSize: easy ? 0.68 : 0.44,
-      done: false,
-      won: false,
-      msg: '',
+      type: 'safe', stage: 0, angle: 0, dir: 1, speed: easy ? 1.85 : 2.65,
+      target: Math.random() * Math.PI * 2, arcSize: easy ? 0.68 : 0.44, done: false, won: false, msg: '',
       actionDown() {
         if (this.done) { closeMinigame(); return; }
-        let diff = Math.abs(Math.atan2(Math.sin(this.angle - this.target), Math.cos(this.angle - this.target)));
+        const diff = Math.abs(Math.atan2(Math.sin(this.angle - this.target), Math.cos(this.angle - this.target)));
         if (diff <= this.arcSize / 2) {
-          this.stage += 1;
-          sfx.coin();
+          this.stage += 1; sfx.coin();
           if (this.stage >= 3) {
             this.done = true; this.won = true;
-            state.safeLootedToday = true;
-            state.coins += 55;
-            addItemToBag('berrypie');
-            state.stats.safesCracked += 1;
+            state.safeLootedToday = true; state.coins += 55;
+            addItemToBag('berrypie'); state.stats.safesCracked += 1;
             this.msg = '💰 SAFE CRACKED! +55 coins & Ranger Berry Pie!';
-            sfx.win();
-            checkMissionRewards();
-            updateHUD();
-            saveGame(true);
-          } else {
-            this.dir *= -1;
-            this.speed += 0.42;
-            this.target = Math.random() * Math.PI * 2;
-          }
+            sfx.win(); checkMissionRewards(); updateHUD(); saveGame(true);
+          } else { this.dir *= -1; this.speed += 0.42; this.target = Math.random() * Math.PI * 2; }
         } else {
           this.done = true; this.won = false;
           this.msg = '🚨 ALARM TRIPPED! A Ranger heard you—RUN!';
           sfx.alert();
-          // Alert nearest ranger
-          const r = rangers[0];
-          r.state = 'CHASE'; r.alertTimer = 7;
-          r.lastSeenX = player.x; r.lastSeenY = player.y;
+          rangers[0].state = 'CHASE'; rangers[0].alertTimer = 7;
+          rangers[0].lastSeenX = player.x; rangers[0].lastSeenY = player.y;
           updateHUD();
         }
       },
-      update(dt) {
-        if (!this.done) {
-          this.angle = (this.angle + dt * this.speed * this.dir + Math.PI * 2) % (Math.PI * 2);
-        }
-      },
+      update(dt) { if (!this.done) this.angle = (this.angle + dt * this.speed * this.dir + Math.PI * 2) % (Math.PI * 2); },
       render(c) {
-        c.fillStyle = '#1b2228';
-        c.fillRect(0, 0, 520, 310);
+        c.fillStyle = '#1b2228'; c.fillRect(0, 0, 520, 310);
         const cx = 260, cy = 155, rad = 88;
-        // Safe body
-        c.fillStyle = '#2d3742';
-        drawRoundRect(c, 130, 32, 260, 246, 20); c.fill();
-        c.strokeStyle = '#64748b'; c.lineWidth = 4;
-        c.stroke();
-
-        // Dial ring
-        c.strokeStyle = '#111827'; c.lineWidth = 18;
-        c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.stroke();
-
-        // Sweet spot arc
-        c.strokeStyle = '#22c55e'; c.lineWidth = 18;
-        c.beginPath();
-        c.arc(cx, cy, rad, this.target - this.arcSize / 2, this.target + this.arcSize / 2);
-        c.stroke();
-
-        // Moving pin
-        const px = cx + Math.cos(this.angle) * rad;
-        const py = cy + Math.sin(this.angle) * rad;
-        c.strokeStyle = '#f8fafc'; c.lineWidth = 4;
-        c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke();
-        c.fillStyle = '#facc15';
-        c.beginPath(); c.arc(px, py, 9, 0, Math.PI * 2); c.fill();
-
-        // Tumbler dots
+        c.fillStyle = '#2d3742'; drawRoundRect(c, 130, 32, 260, 246, 20); c.fill();
+        c.strokeStyle = '#64748b'; c.lineWidth = 4; c.stroke();
+        c.strokeStyle = '#111827'; c.lineWidth = 18; c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.stroke();
+        c.strokeStyle = '#22c55e'; c.lineWidth = 18; c.beginPath(); c.arc(cx, cy, rad, this.target - this.arcSize / 2, this.target + this.arcSize / 2); c.stroke();
+        const px = cx + Math.cos(this.angle) * rad, py = cy + Math.sin(this.angle) * rad;
+        c.strokeStyle = '#f8fafc'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke();
+        c.fillStyle = '#facc15'; c.beginPath(); c.arc(px, py, 9, 0, Math.PI * 2); c.fill();
         for (let i = 0; i < 3; i++) {
           c.fillStyle = i < this.stage ? '#22c55e' : '#475569';
           c.beginPath(); c.arc(225 + i * 35, 155, 10, 0, Math.PI * 2); c.fill();
         }
-
         if (this.done) {
-          c.fillStyle = 'rgba(10,14,18,0.88)';
-          drawRoundRect(c, 45, 226, 430, 68, 12); c.fill();
-          c.fillStyle = this.won ? '#fde047' : '#f87171';
-          c.font = 'bold 15px sans-serif'; c.textAlign = 'center';
-          c.fillText(this.msg, 260, 255);
-          c.fillStyle = '#cbd5e1'; c.font = '12px sans-serif';
-          c.fillText('Press Space / Click to close.', 260, 278);
+          c.fillStyle = 'rgba(10,14,18,0.88)'; drawRoundRect(c, 45, 226, 430, 68, 12); c.fill();
+          c.fillStyle = this.won ? '#fde047' : '#f87171'; c.font = 'bold 15px sans-serif'; c.textAlign = 'center'; c.fillText(this.msg, 260, 255);
+          c.fillStyle = '#cbd5e1'; c.font = '12px sans-serif'; c.fillText('Press Space / Click to close.', 260, 278);
         }
       }
     };
   }
 
-  // Minigame input bindings
   function getMGCoords(e) {
     const rect = mgCanvas.getBoundingClientRect();
-    const scaleX = mgCanvas.width / rect.width;
-    const scaleY = mgCanvas.height / rect.height;
-    return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+    return { x: (e.clientX - rect.left) * (mgCanvas.width / rect.width), y: (e.clientY - rect.top) * (mgCanvas.height / rect.height) };
   }
-  mgCanvas.addEventListener('mousemove', e => {
-    if (activeMG && activeMG.onMouseMove) {
-      const p = getMGCoords(e);
-      activeMG.onMouseMove(p.x, p.y);
-    }
-  });
-  mgCanvas.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    if (activeMG && activeMG.actionDown) activeMG.actionDown();
-  });
-  window.addEventListener('pointerup', () => {
-    if (activeMG && activeMG.actionUp) activeMG.actionUp();
-  });
-  mgActionBtn.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    if (activeMG && activeMG.actionDown) activeMG.actionDown();
-  });
-  mgActionBtn.addEventListener('pointerup', () => {
-    if (activeMG && activeMG.actionUp) activeMG.actionUp();
-  });
+  mgCanvas.addEventListener('mousemove', e => { if (activeMG?.onMouseMove) { const p = getMGCoords(e); activeMG.onMouseMove(p.x, p.y); } });
+  mgCanvas.addEventListener('pointerdown', e => { e.preventDefault(); activeMG?.actionDown?.(); });
+  window.addEventListener('pointerup', () => activeMG?.actionUp?.());
+  mgActionBtn.addEventListener('pointerdown', e => { e.preventDefault(); activeMG?.actionDown?.(); });
+  mgActionBtn.addEventListener('pointerup', () => activeMG?.actionUp?.());
 
-  // ==========================================================
-  // INPUT & INTERACTION
-  // ==========================================================
+  // --- Input & Interactions ---
   const keys = {};
   function clearKeys() { Object.keys(keys).forEach(k => keys[k] = false); }
 
@@ -1470,9 +1283,7 @@
     if (gameState === 'MINIGAME') {
       keys[e.code] = true;
       if (e.code === 'Escape') { closeMinigame(); return; }
-      if ((e.code === 'Space' || e.code === 'KeyE') && !e.repeat && activeMG && activeMG.actionDown) {
-        activeMG.actionDown();
-      }
+      if ((e.code === 'Space' || e.code === 'KeyE') && !e.repeat) activeMG?.actionDown?.();
       return;
     }
     if (gameState === 'MODAL') {
@@ -1487,125 +1298,81 @@
     else if (e.code === 'KeyC') toggleDisguise();
     else if (e.code === 'KeyM') toggleMute();
   });
-
   window.addEventListener('keyup', e => {
     keys[e.code] = false;
-    if (gameState === 'MINIGAME' && (e.code === 'Space' || e.code === 'KeyE') && activeMG && activeMG.actionUp) {
-      activeMG.actionUp();
-    }
+    if (gameState === 'MINIGAME' && (e.code === 'Space' || e.code === 'KeyE')) activeMG?.actionUp?.();
   });
 
   function toggleDisguise() {
-    if (!state.upgrades.disguise) {
-      showToast('🧢 Buy the Camper Disguise at Raccoon\'s Shop first!');
-      return;
-    }
+    if (!state.upgrades.disguise) { showToast("🧢 Buy the Camper Disguise at Raccoon's Shop first!"); return; }
     state.disguiseOn = !state.disguiseOn;
     if (state.disguiseOn) state.stats.disguisedOnce = true;
-    sfx.pickup();
-    checkMissionRewards();
-    updateHUD();
-    saveGame(false);
+    sfx.pickup(); checkMissionRewards(); updateHUD(); saveGame(false);
   }
-
-  function toggleMute() {
-    muted = !muted;
-    document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
-  }
+  function toggleMute() { muted = !muted; document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊'; }
 
   function getNearestInteractable() {
     const px = player.x, py = player.y;
-    // Cabin door
-    if (Math.hypot(px - 175, py - 690) < 52) return { label: '🛏️ Sleep in Cabin (Next Day)', run: sleepInCabin };
-    // Raccoon
-    if (Math.hypot(px - npcs[0].x, py - npcs[0].y) < 55) return { label: '🦝 Talk to Raccoon (Shop)', run: openShopModal };
-    // Bear
-    if (Math.hypot(px - npcs[1].x, py - npcs[1].y) < 62) return { label: '🐻 Trade Snacks with Bear', run: openBearModal };
-    // Hungry Duck
-    if (Math.hypot(px - npcs[2].x, py - npcs[2].y) < 55) return { label: '🦆 Talk to Hungry Duck', run: openDuckModal };
-    // Golf Pro
-    if (Math.hypot(px - npcs[3].x, py - npcs[3].y) < 62) return { label: '⛳ Play 3-Hole Mini-Golf', run: () => openMinigame('golf') };
-    // Ranger Safe
-    if (Math.hypot(px - safeSpot.x, py - safeSpot.y) < 54) {
+    if (Math.hypot(px - 175, py - 690) < 56) return { label: '🛏️ Sleep in Cabin (Next Day)', run: sleepInCabin };
+    if (Math.hypot(px - npcs[0].x, py - npcs[0].y) < 60) return { label: "🦝 Open Raccoon's Shop", run: openShopModal };
+    if (Math.hypot(px - npcs[1].x, py - npcs[1].y) < 66) return { label: '🐻 Trade Snacks with Bear', run: openBearModal };
+    if (Math.hypot(px - npcs[2].x, py - npcs[2].y) < 58) return { label: '🦆 Talk to Hungry Duck', run: openDuckModal };
+    if (Math.hypot(px - npcs[3].x, py - npcs[3].y) < 64) return { label: '⛳ Play 3-Hole Mini-Golf', run: () => openMinigame('golf') };
+    if (Math.hypot(px - safeSpot.x, py - safeSpot.y) < 56) {
       return {
         label: state.safeLootedToday ? '🔐 Ranger Safe (Empty today)' : '🔐 Crack Ranger Station Safe',
-        run: () => {
-          if (state.safeLootedToday) showToast('🔐 Already looted today! Sleep to restock.');
-          else openMinigame('safe');
-        }
+        run: () => state.safeLootedToday ? showToast('🔐 Already looted today! Sleep to restock.') : openMinigame('safe')
       };
     }
-    // Fishing Dock
-    if (Math.hypot(px - (dock.x + dock.w / 2), py - (dock.y + dock.h)) < 60) {
+    if (Math.hypot(px - (dock.x + dock.w / 2), py - (dock.y + dock.h)) < 64) {
       return {
         label: '🎣 Go Fishing at Pine Pond',
-        run: () => {
-          if (!state.upgrades.rod) showToast('🎣 Buy the Fishing Rod from Raccoon first (35c)!');
-          else openMinigame('fishing');
-        }
+        run: () => !state.upgrades.rod ? showToast('🎣 Buy the Fishing Rod from Raccoon first (35c)!') : openMinigame('fishing')
       };
     }
-    // Campsite Coolers & Campfires
     for (const s of campsites) {
-      if (s.cooler.loot.length > 0 && Math.hypot(px - s.cooler.x, py - s.cooler.y) < 46) {
+      if (s.cooler.loot.length > 0 && Math.hypot(px - s.cooler.x, py - s.cooler.y) < 48) {
         return {
           label: `🧊 Raid Cooler (${s.cooler.loot.length} snack${s.cooler.loot.length > 1 ? 's' : ''})`,
           run: () => {
             const itemId = s.cooler.loot[0];
             if (!addItemToBag(itemId)) return;
-            s.cooler.loot.shift();
-            state.stats.stolen += 1;
-            sfx.pickup();
-            showToast(`Stole ${ITEMS[itemId].icon} ${ITEMS[itemId].name}!`);
-            // Check if a camper or ranger sees the theft
-            alertWitnesses(px, py, true);
-            checkMissionRewards();
-            saveGame(true);
+            s.cooler.loot.shift(); state.stats.stolen += 1;
+            sfx.pickup(); showToast(`Stole ${ITEMS[itemId].icon} ${ITEMS[itemId].name}!`);
+            alertWitnesses(px, py, true); checkMissionRewards(); saveGame(true);
           }
         };
       }
-      if (Math.hypot(px - s.fire.x, py - s.fire.y) < 48) {
+      if (Math.hypot(px - s.fire.x, py - s.fire.y) < 50) {
         return { label: '🔥 Roast Marshmallow at Campfire', run: () => openMinigame('marshmallow') };
       }
     }
     return null;
   }
-
-  function triggerInteract() {
-    const act = getNearestInteractable();
-    if (act) act.run();
-  }
+  function triggerInteract() { getNearestInteractable()?.run(); }
 
   function alertWitnesses(x, y, caughtStealing = false) {
     campers.forEach(c => {
-      if (Math.hypot(c.x - x, c.y - y) < 170) {
-        c.panicTimer = 3.5;
-        sfx.alert();
+      if (Math.hypot(c.x - x, c.y - y) < 175) {
+        c.panicTimer = 3.6; sfx.alert();
         showToast(caughtStealing ? '😱 Camper saw you stealing! Ranger alerted!' : '😱 "A SASQUATCH!!"', 2400);
-        // Summon nearest ranger
-        let nearest = rangers[0];
-        if (Math.hypot(rangers[1].x - x, rangers[1].y - y) < Math.hypot(rangers[0].x - x, rangers[0].y - y)) nearest = rangers[1];
-        nearest.state = 'CHASE';
-        nearest.alertTimer = 7;
-        nearest.lastSeenX = x; nearest.lastSeenY = y;
+        const nearest = Math.hypot(rangers[1].x - x, rangers[1].y - y) < Math.hypot(rangers[0].x - x, rangers[0].y - y) ? rangers[1] : rangers[0];
+        nearest.state = 'CHASE'; nearest.alertTimer = 7; nearest.lastSeenX = x; nearest.lastSeenY = y;
       }
     });
   }
 
-  // --- Collision Helpers ---
-  function isBlocked(x, y, r = 14) {
-    if (x < r + 20 || x > WORLD_W - r - 20 || y < r + 20 || y > WORLD_H - r - 20) return true;
+  function isBlocked(x, y, r = 15) {
+    if (x < r + 24 || x > WORLD_W - r - 24 || y < r + 24 || y > WORLD_H - r - 24) return true;
     for (const b of buildings) {
       if (x + r > b.x && x - r < b.x + b.w && y + r > b.y && y - r < b.y + b.h) return true;
     }
     for (const t of trees) {
-      if (Math.hypot(x - t.x, y - t.y) < t.r * 0.62 + r) return true;
+      if (Math.hypot(x - t.x, y - t.y) < t.r * 0.56 + r) return true;
     }
-    // Pond water (allow walking on dock)
-    const onDock = x > dock.x && x < dock.x + dock.w && y > dock.y - 10 && y < dock.y + dock.h + 6;
+    const onDock = x > dock.x && x < dock.x + dock.w && y > dock.y - 10 && y < dock.y + dock.h + 8;
     if (!onDock) {
-      const dx = (x - pond.x) / pond.rx;
-      const dy = (y - pond.y) / pond.ry;
+      const dx = (x - pond.x) / pond.rx, dy = (y - pond.y) / pond.ry;
       if (dx * dx + dy * dy < 0.94) return true;
     }
     return false;
@@ -1613,18 +1380,42 @@
 
   // --- Update Loop ---
   let autoSaveTimer = 0;
-
   function updateWorld(dt) {
-    // Clock & hunger
-    state.timeMin += dt * 4.2;
-    if (state.timeMin >= 24 * 60) {
-      state.timeMin -= 24 * 60;
-      state.day += 1;
+    // Ambient pond fish & embers/smoke
+    pondFish.forEach(pf => { pf.a += pf.spd * dt; });
+    if (Math.random() < dt * 16 && campsites.length) {
+      const cf = campsites[Math.floor(Math.random() * campsites.length)].fire;
+      particles.push({ x: cf.x + (Math.random() - 0.5) * 14, y: cf.y - 4, vx: (Math.random() - 0.5) * 12, vy: -22 - Math.random() * 20, life: 0.9, maxLife: 0.9, r: 2.5, color: Math.random() < 0.5 ? '#fb923c' : '#fde047' });
     }
-    state.hunger = Math.max(0, state.hunger - dt * 0.65);
+    // Chimney smoke puffs
+    if (Math.random() < dt * 4) {
+      buildings.forEach(b => {
+        if (b.chimney) {
+          particles.push({ x: b.x + b.w - 28, y: b.y - 16, vx: 6 + Math.random() * 8, vy: -18 - Math.random() * 10, life: 1.8, maxLife: 1.8, r: 6 + Math.random() * 4, color: 'rgba(235, 240, 245, 0.55)' });
+        }
+      });
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+      if (p.life <= 0) particles.splice(i, 1);
+    }
+
+    if (gameState !== 'PLAYING') return;
+
+    state.timeMin += dt * 4.0;
+    if (state.timeMin >= 24 * 60) { state.timeMin -= 24 * 60; state.day += 1; }
+    state.hunger = Math.max(0, state.hunger - dt * 0.62);
 
     autoSaveTimer += dt;
     if (autoSaveTimer >= 30) { autoSaveTimer = 0; saveGame(false); }
+
+    // Blink timer
+    player.blinkTimer -= dt;
+    if (player.blinkTimer <= 0) {
+      player.isBlinking = !player.isBlinking;
+      player.blinkTimer = player.isBlinking ? 0.14 : 2.2 + Math.random() * 2.4;
+    }
 
     // Player movement
     let mx = 0, my = 0;
@@ -1632,26 +1423,33 @@
     if (keys['KeyS'] || keys['ArrowDown']) my += 1;
     if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
     if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
-    if (mx || my) {
-      const len = Math.hypot(mx, my);
-      mx /= len; my /= len;
-      const sprinting = keys['ShiftLeft'] || keys['ShiftRight'] || keys['TouchSprint'];
-      let spd = sprinting ? (state.upgrades.shoes ? 265 : 210) : 145;
+    player.moving = !!(mx || my);
+    player.sprinting = player.moving && !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['TouchSprint']);
+    if (player.moving) {
+      const len = Math.hypot(mx, my); mx /= len; my /= len;
+      let spd = player.sprinting ? (state.upgrades.shoes ? 268 : 212) : 148;
       if (state.hunger < 15) spd *= 0.72;
-      const nx = player.x + mx * spd * dt;
-      const ny = player.y + my * spd * dt;
+      const nx = player.x + mx * spd * dt, ny = player.y + my * spd * dt;
       if (!isBlocked(nx, player.y, player.r)) player.x = nx;
       if (!isBlocked(player.x, ny, player.r)) player.y = ny;
       player.facing = Math.atan2(my, mx);
-      player.stepTimer += dt * (sprinting ? 10 : 6);
+      player.walkPhase += dt * (player.sprinting ? 16 : 10);
+      if (player.sprinting) {
+        player.dustTimer += dt;
+        if (player.dustTimer > 0.1) {
+          player.dustTimer = 0;
+          particles.push({ x: player.x + (Math.random() - 0.5) * 10, y: player.y + 16, vx: -mx * 20, vy: -my * 20 - 6, life: 0.45, maxLife: 0.45, r: 4 + Math.random() * 3, color: 'rgba(225, 208, 175, 0.7)' });
+        }
+      }
+    } else {
+      player.walkPhase = 0;
     }
 
     // Bush hiding
     const wasHidden = player.hidden;
-    player.hidden = bushes.some(b => Math.hypot(player.x - b.x, player.y - b.y) < b.r - 3);
-    if (!wasHidden && player.hidden) {
-      const escaping = rangers.some(r => r.state === 'CHASE');
-      if (escaping) showToast('🌿 Hiding in a bush... stay still!');
+    player.hidden = bushes.some(b => Math.hypot(player.x - b.x, player.y - b.y) < b.r - 2);
+    if (!wasHidden && player.hidden && rangers.some(r => r.state === 'CHASE')) {
+      showToast('🌿 Hiding in a bush... stay still!');
     }
 
     // Campers AI
@@ -1664,10 +1462,12 @@
         c.wait = 2 + Math.random() * 2.5;
       }
       const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy);
-      if (d > 4) { c.x += (dx / d) * 38 * dt; c.y += (dy / d) * 38 * dt; }
-
-      // Spot undisguised Sasquatch
-      if (!player.hidden && !state.disguiseOn && c.panicTimer <= 0 && Math.hypot(player.x - c.x, player.y - c.y) < 115) {
+      if (d > 4) {
+        c.facing = Math.atan2(dy, dx);
+        c.x += (dx / d) * 38 * dt; c.y += (dy / d) * 38 * dt;
+        c.walkPhase += dt * 7;
+      } else c.walkPhase = 0;
+      if (!player.hidden && !state.disguiseOn && c.panicTimer <= 0 && Math.hypot(player.x - c.x, player.y - c.y) < 118) {
         alertWitnesses(player.x, player.y, false);
       }
     }
@@ -1677,263 +1477,573 @@
       const distP = Math.hypot(player.x - r.x, player.y - r.y);
       const angleToP = Math.atan2(player.y - r.y, player.x - r.x);
       const angleDiff = Math.abs(Math.atan2(Math.sin(angleToP - r.angle), Math.cos(angleToP - r.angle)));
-      const canSee = !player.hidden && !state.disguiseOn && distP < 205 && angleDiff < 0.72;
+      const canSee = !player.hidden && !state.disguiseOn && distP < 210 && angleDiff < 0.7;
 
       if (canSee) {
         if (r.state !== 'CHASE') sfx.alert();
-        r.state = 'CHASE';
-        r.alertTimer = 5.5;
-        r.lastSeenX = player.x; r.lastSeenY = player.y;
+        r.state = 'CHASE'; r.alertTimer = 5.5; r.lastSeenX = player.x; r.lastSeenY = player.y;
       }
 
       if (r.state === 'CHASE') {
-        if (!player.hidden && distP < 260) {
-          r.lastSeenX = player.x; r.lastSeenY = player.y;
-          r.alertTimer = Math.max(r.alertTimer, 3.5);
-        } else {
-          r.alertTimer -= dt;
-        }
+        if (!player.hidden && distP < 260) { r.lastSeenX = player.x; r.lastSeenY = player.y; r.alertTimer = Math.max(r.alertTimer, 3.5); }
+        else r.alertTimer -= dt;
         const dx = r.lastSeenX - r.x, dy = r.lastSeenY - r.y, d = Math.hypot(dx, dy);
         if (d > 8) {
           r.angle = Math.atan2(dy, dx);
-          const nx = r.x + (dx / d) * r.chaseSpeed * dt;
-          const ny = r.y + (dy / d) * r.chaseSpeed * dt;
+          const nx = r.x + (dx / d) * r.chaseSpeed * dt, ny = r.y + (dy / d) * r.chaseSpeed * dt;
           if (!isBlocked(nx, ny, 15)) { r.x = nx; r.y = ny; }
+          r.walkPhase += dt * 13;
         }
-        // Caught!
         if (!player.hidden && distP < 26) {
           sfx.fail();
           const fine = Math.min(state.coins, 12);
           state.coins -= fine;
           if (state.bag.length > 0) state.bag.pop();
-          player.x = 240; player.y = 700;
-          r.state = 'PATROL';
+          player.x = 265; player.y = 715;
           rangers.forEach(o => { o.state = 'PATROL'; o.alertTimer = 0; });
           showToast(`🚨 Busted by a Ranger! Sent back to cabin (-${fine} coins).`, 3000);
           saveGame(false);
         } else if (r.alertTimer <= 0) {
           r.state = 'PATROL';
-          if (player.hidden) {
-            state.stats.bushEscapes += 1;
-            showToast('🌿 Ranger lost you! Smooth escape!');
-            checkMissionRewards();
-          }
+          if (player.hidden) { state.stats.bushEscapes += 1; showToast('🌿 Ranger lost you! Smooth escape!'); checkMissionRewards(); }
         }
       } else {
         const wp = r.waypoints[r.wpIdx];
         const dx = wp.x - r.x, dy = wp.y - r.y, d = Math.hypot(dx, dy);
         if (d < 10) r.wpIdx = (r.wpIdx + 1) % r.waypoints.length;
-        else {
-          r.angle = Math.atan2(dy, dx);
-          r.x += (dx / d) * r.speed * dt;
-          r.y += (dy / d) * r.speed * dt;
-        }
+        else { r.angle = Math.atan2(dy, dx); r.x += (dx / d) * r.speed * dt; r.y += (dy / d) * r.speed * dt; r.walkPhase += dt * 7; }
       }
     }
 
-    // Camera follow
     camera.x = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
     camera.y = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
 
-    // Interact prompt
     const act = getNearestInteractable();
     const promptEl = document.getElementById('interactPrompt');
-    if (act) {
-      promptEl.textContent = `${act.label}  [E / Space]`;
-      promptEl.style.display = 'block';
-    } else {
-      promptEl.style.display = 'none';
-    }
+    if (act) { promptEl.textContent = `${act.label}  [E / Space]`; promptEl.style.display = 'block'; }
+    else promptEl.style.display = 'none';
 
     updateHUD();
   }
 
-  // --- Rendering ---
-  function renderWorld() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // ==========================================================
+  // HIGH-DETAIL STORYBOOK VECTOR RENDERER
+  // ==========================================================
+  function drawShaggyMonkey(x, y, timeSec) {
     ctx.save();
-    ctx.translate(-camera.x, -camera.y);
+    ctx.translate(x, y);
 
-    // Grass base
-    ctx.fillStyle = '#3b6b3a';
+    // Soft drop shadow
+    ctx.fillStyle = 'rgba(18, 30, 18, 0.28)';
+    ctx.beginPath(); ctx.ellipse(0, 17, 19, 9, 0, 0, Math.PI * 2); ctx.fill();
+
+    const swing = Math.sin(player.walkPhase);
+    const bob = Math.abs(swing) * 2.5;
+
+    // Animated Big Feet
+    ctx.fillStyle = state.upgrades.shoes ? '#dc2626' : '#4a2a14';
+    ctx.strokeStyle = '#261408'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(-8, 15 + swing * 5, 6.5, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(8, 15 - swing * 5, 6.5, 4.5, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Cute curled monkey tail (when undisguised)
+    if (!state.disguiseOn) {
+      ctx.strokeStyle = '#4e2d16'; ctx.lineWidth = 4.5; ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-12, 8 - bob);
+      ctx.quadraticCurveTo(-24, 6 + Math.sin(timeSec * 5) * 3, -21, -4);
+      ctx.stroke();
+    }
+
+    // Animated Swinging Arms
+    ctx.fillStyle = state.disguiseOn ? '#2563eb' : '#5e371b';
+    ctx.strokeStyle = '#2d180a'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.ellipse(-16, 2 - bob - swing * 4, 5.5, 9, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(16, 2 - bob + swing * 4, 5.5, 9, -0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+
+    // Shaggy Torso (with fur tufts or Plaid Camper Shirt)
+    ctx.fillStyle = state.disguiseOn ? '#2563eb' : '#633a1d';
+    ctx.strokeStyle = '#2d180a'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.ellipse(0, 2 - bob, 16, 15, 0, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+
+    if (state.disguiseOn) {
+      // Plaid lines & collar
+      ctx.strokeStyle = '#1e3a8a'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-13, 2 - bob); ctx.lineTo(13, 2 - bob);
+      ctx.moveTo(0, -10 - bob); ctx.lineTo(0, 14 - bob);
+      ctx.stroke();
+      ctx.fillStyle = '#fef3c7';
+      ctx.beginPath(); ctx.moveTo(-6, -10 - bob); ctx.lineTo(0, -4 - bob); ctx.lineTo(6, -10 - bob); ctx.fill();
+    } else {
+      // Lighter furry belly patch + jagged fur tufts
+      ctx.fillStyle = '#87542e';
+      ctx.beginPath(); ctx.ellipse(0, 5 - bob, 9, 8, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Round Monkey Ears (tan-lined)
+    const hy = -14 - bob;
+    ctx.fillStyle = '#5e371b'; ctx.strokeStyle = '#2d180a'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(-15, hy, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(15, hy, 6.2, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#dcb082';
+    ctx.beginPath(); ctx.arc(-15, hy, 3.2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(15, hy, 3.2, 0, Math.PI * 2); ctx.fill();
+
+    // Shaggy Monkey Head with Top Fur Tuft
+    ctx.fillStyle = '#633a1d'; ctx.strokeStyle = '#2d180a'; ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, hy, 14.5, 0, Math.PI * 2);
+    ctx.fill(); ctx.stroke();
+    // Hair tuft
+    ctx.beginPath();
+    ctx.moveTo(-4, hy - 13); ctx.lineTo(0, hy - 20); ctx.lineTo(5, hy - 13);
+    ctx.fill(); ctx.stroke();
+
+    // Distinct Tan Monkey Face Mask & Snout
+    ctx.fillStyle = '#dfb385';
+    ctx.beginPath(); ctx.arc(-4.5, hy - 2, 6, 0, Math.PI * 2); ctx.arc(4.5, hy - 2, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, hy + 4.5, 10, 6.8, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Eyes or Sunglasses
+    if (state.disguiseOn) {
+      // Cool Sunglasses
+      ctx.fillStyle = '#111827';
+      drawRoundRect(ctx, -10.5, hy - 5.5, 9, 6, 2); ctx.fill();
+      drawRoundRect(ctx, 1.5, hy - 5.5, 9, 6, 2); ctx.fill();
+      ctx.strokeStyle = '#111827'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-1.5, hy - 2.5); ctx.lineTo(1.5, hy - 2.5); ctx.stroke();
+    } else if (player.isBlinking) {
+      ctx.strokeStyle = '#261408'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-7, hy - 2); ctx.lineTo(-2, hy - 2);
+      ctx.moveTo(2, hy - 2); ctx.lineTo(7, hy - 2);
+      ctx.stroke();
+    } else {
+      ctx.fillStyle = '#1f1208';
+      ctx.beginPath(); ctx.arc(-4.5, hy - 2, 2.3, 0, Math.PI * 2); ctx.arc(4.5, hy - 2, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(-3.8, hy - 2.8, 0.8, 0, Math.PI * 2); ctx.arc(5.2, hy - 2.8, 0.8, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Cute Nose & Smile
+    ctx.fillStyle = '#3b200e';
+    ctx.beginPath(); ctx.arc(-2, hy + 3, 1.2, 0, Math.PI * 2); ctx.arc(2, hy + 3, 1.2, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#3b200e'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, hy + 5, 4, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+
+    // Red Baseball Cap (when disguised)
+    if (state.disguiseOn) {
+      ctx.fillStyle = '#dc2626'; ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, hy - 6, 13.5, Math.PI, 0); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#b91c1c';
+      ctx.beginPath(); ctx.ellipse(4, hy - 6, 13, 3.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function drawBuilding(b, isNight) {
+    // Drop shadow
+    ctx.fillStyle = 'rgba(15, 28, 16, 0.28)';
+    drawRoundRect(ctx, b.x + 8, b.y + 10, b.w, b.h, 10); ctx.fill();
+
+    // Wooden Porch
+    ctx.fillStyle = '#a37243'; ctx.strokeStyle = '#4d3017'; ctx.lineWidth = 2.5;
+    drawRoundRect(ctx, b.doorX - 30, b.y + b.h - 4, 60, 18, 4); ctx.fill(); ctx.stroke();
+
+    // Log Walls
+    ctx.fillStyle = b.wall; ctx.strokeStyle = '#362110'; ctx.lineWidth = 3;
+    drawRoundRect(ctx, b.x, b.y, b.w, b.h, 8); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(40, 22, 10, 0.25)'; ctx.lineWidth = 2;
+    for (let ly = b.y + 18; ly < b.y + b.h - 6; ly += 14) {
+      ctx.beginPath(); ctx.moveTo(b.x + 3, ly); ctx.lineTo(b.x + b.w - 3, ly); ctx.stroke();
+    }
+
+    // Windows (glow warmly at night)
+    const winColor = isNight ? '#fde047' : '#8ecae6';
+    [b.x + 18, b.x + b.w - 42].forEach(wx => {
+      ctx.fillStyle = winColor; ctx.strokeStyle = '#3d2410'; ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, wx, b.y + b.h - 44, 24, 22, 4); ctx.fill(); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(wx + 12, b.y + b.h - 44); ctx.lineTo(wx + 12, b.y + b.h - 22);
+      ctx.moveTo(wx, b.y + b.h - 33); ctx.lineTo(wx + 24, b.y + b.h - 33);
+      ctx.stroke();
+    });
+
+    // Door
+    ctx.fillStyle = '#4a2b13'; ctx.strokeStyle = '#291608'; ctx.lineWidth = 2.5;
+    drawRoundRect(ctx, b.doorX - 14, b.y + b.h - 30, 28, 30, 4); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(b.doorX + 8, b.y + b.h - 14, 2.5, 0, Math.PI * 2); ctx.fill();
+
+    // Shingled Pitched Roof
+    ctx.fillStyle = b.roof; ctx.strokeStyle = '#24160b'; ctx.lineWidth = 3;
+    drawRoundRect(ctx, b.x - 8, b.y - 10, b.w + 16, b.h * 0.56, 10); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 2;
+    for (let ry = b.y + 4; ry < b.y + b.h * 0.42; ry += 12) {
+      ctx.beginPath(); ctx.moveTo(b.x - 2, ry); ctx.lineTo(b.x + b.w + 2, ry); ctx.stroke();
+    }
+
+    // Stone Chimney
+    if (b.chimney) {
+      ctx.fillStyle = '#78716c'; ctx.strokeStyle = '#3f3b38'; ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, b.x + b.w - 38, b.y - 20, 20, 24, 3); ctx.fill(); ctx.stroke();
+    }
+
+    // Painted Signboard
+    ctx.fillStyle = '#f5e4c3'; ctx.strokeStyle = '#4a2e16'; ctx.lineWidth = 2.2;
+    const sw = b.label.length * 7.2 + 18;
+    drawRoundRect(ctx, b.x + b.w / 2 - sw / 2, b.y - 34, sw, 20, 6); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#361f0d'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(b.label, b.x + b.w / 2, b.y - 20);
+  }
+
+  function drawLayeredPine(t, timeSec) {
+    const sway = Math.sin(timeSec * 1.6 + t.phase) * 2.5;
+    // Shadow
+    ctx.fillStyle = 'rgba(15, 34, 18, 0.24)';
+    ctx.beginPath(); ctx.ellipse(t.x + 8, t.y + 14, t.r * 0.95, t.r * 0.48, 0, 0, Math.PI * 2); ctx.fill();
+    // Trunk
+    ctx.fillStyle = '#633c1e'; ctx.fillRect(t.x - 6, t.y - 4, 12, 20);
+    // 3 Scalloped Tiers
+    const c1 = t.shade ? '#1f5728' : '#1a4c23';
+    const c2 = t.shade ? '#2e7538' : '#276830';
+    const c3 = t.shade ? '#44994d' : '#3a8a43';
+    [
+      { dy: -8, rad: t.r * 0.95, col: c1, ox: sway * 0.4 },
+      { dy: -19, rad: t.r * 0.74, col: c2, ox: sway * 0.75 },
+      { dy: -29, rad: t.r * 0.50, col: c3, ox: sway }
+    ].forEach(tier => {
+      ctx.fillStyle = tier.col; ctx.strokeStyle = '#133619'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(t.x + tier.ox, t.y + tier.dy, tier.rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+  }
+
+  function drawNPC(n, timeSec) {
+    const bob = Math.sin(timeSec * 3 + n.x) * 1.5;
+    ctx.save(); ctx.translate(n.x, n.y);
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(0, 14, n.r + 4, 8, 0, 0, Math.PI * 2); ctx.fill();
+
+    if (n.id === 'raccoon') {
+      // Striped tail
+      ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-10, 6); ctx.quadraticCurveTo(-24, 12, -26, 2); ctx.stroke();
+      // Raccoon body & bandit mask
+      ctx.fillStyle = '#6b7280'; ctx.strokeStyle = '#27272a'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, -14 + bob, 13, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1f2937'; drawRoundRect(ctx, -10, -18 + bob, 20, 7, 3); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(-4.5, -14.5 + bob, 2, 0, Math.PI * 2); ctx.arc(4.5, -14.5 + bob, 2, 0, Math.PI * 2); ctx.fill();
+      // Wooden Shop Stall & Striped Awning
+      ctx.fillStyle = '#a36e3b'; ctx.strokeStyle = '#472d14'; ctx.lineWidth = 2.5;
+      drawRoundRect(ctx, -28, -4, 56, 20, 5); ctx.fill(); ctx.stroke();
+      ['#dc2626','#fffbeb','#dc2626','#fffbeb','#dc2626'].forEach((col, i) => {
+        ctx.fillStyle = col; ctx.fillRect(-30 + i * 12, -40, 12, 11);
+      });
+      ctx.strokeStyle = '#472d14'; ctx.lineWidth = 2; ctx.strokeRect(-30, -40, 60, 11);
+    } else if (n.id === 'bear') {
+      // Cozy Rocky Den behind Bear
+      ctx.fillStyle = '#6b7075'; ctx.strokeStyle = '#3e4247'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(0, -42, 46, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#1f2326'; ctx.beginPath(); ctx.ellipse(0, -20, 22, 16, 0, Math.PI, 0); ctx.fill();
+      // Big Friendly Bear
+      ctx.fillStyle = '#5c381c'; ctx.strokeStyle = '#2e1a0b'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(0, 2 + bob, 22, 18, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -16 + bob, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(-12, -28 + bob, 5.5, 0, Math.PI * 2); ctx.arc(12, -28 + bob, 5.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#c49a6c'; ctx.beginPath(); ctx.ellipse(0, -11 + bob, 8.5, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1c1008'; ctx.beginPath(); ctx.arc(-5.5, -18 + bob, 2.2, 0, Math.PI * 2); ctx.arc(5.5, -18 + bob, 2.2, 0, Math.PI * 2); ctx.arc(0, -13 + bob, 3, 0, Math.PI * 2); ctx.fill();
+    } else if (n.id === 'duck') {
+      // Cute Yellow/Mallard Duck
+      ctx.fillStyle = '#facc15'; ctx.strokeStyle = '#854d0e'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 3 + bob, 13, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(4, -9 + bob, 9, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.ellipse(13, -8 + bob, 6, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(6.5, -11 + bob, 1.8, 0, Math.PI * 2); ctx.fill();
+      // Floating Thought Bubble with Today's Craving!
+      if (!state.duckQuest.completed) {
+        ctx.fillStyle = '#fff'; ctx.strokeStyle = '#475569'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(18, -32 + bob, 15, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(ITEMS[state.duckQuest.item].icon, 18, -26 + bob);
+      }
+    } else if (n.id === 'golfpro') {
+      // Orange Fox with Golf Visor
+      ctx.fillStyle = '#ea580c'; ctx.strokeStyle = '#7c2d12'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 3 + bob, 13, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -10 + bob, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Pointy ears
+      ctx.beginPath(); ctx.moveTo(-9, -18 + bob); ctx.lineTo(-12, -28 + bob); ctx.lineTo(-2, -20 + bob); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(9, -18 + bob); ctx.lineTo(12, -28 + bob); ctx.lineTo(2, -20 + bob); ctx.fill(); ctx.stroke();
+      // Golf Visor
+      ctx.fillStyle = '#fff'; ctx.fillRect(-10, -16 + bob, 20, 4);
+      ctx.fillStyle = '#16a34a'; ctx.beginPath(); ctx.ellipse(3, -14 + bob, 11, 3, 0, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.fillStyle = '#fff9ec'; ctx.font = '800 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.strokeStyle = 'rgba(28, 18, 10, 0.85)'; ctx.lineWidth = 3;
+    const ly = n.id === 'bear' ? -96 : (n.id === 'raccoon' ? -48 : -28);
+    ctx.strokeText(n.name, 0, ly); ctx.fillText(n.name, 0, ly);
+    ctx.restore();
+  }
+
+  function renderWorld(timeSec) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const isNight = state.timeMin >= 18.5 * 60 || state.timeMin < 6 * 60;
+
+    ctx.save();
+    ctx.translate(-Math.round(camera.x), -Math.round(camera.y));
+
+    // 1. Lush Pacific Northwest Meadow
+    ctx.fillStyle = '#5fa84c';
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
-    // Mini-golf meadow patch (NE)
-    ctx.fillStyle = '#478446';
-    drawRoundRect(ctx, 1410, 80, 340, 270, 26); ctx.fill();
+    // Mini-Golf Meadow (NE)
+    ctx.fillStyle = '#4e9643';
+    drawRoundRect(ctx, 1415, 76, 360, 285, 28); ctx.fill();
 
-    // Dirt roads
-    ctx.strokeStyle = '#9b7b56';
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 44;
-    ctx.beginPath();
-    ctx.moveTo(240, 700); ctx.lineTo(440, 700); ctx.lineTo(440, 270); ctx.lineTo(275, 270);
-    ctx.moveTo(440, 410); ctx.lineTo(1260, 410); ctx.lineTo(1538, 280);
-    ctx.moveTo(870, 410); ctx.lineTo(870, 860); ctx.lineTo(760, 880);
-    ctx.moveTo(440, 700); ctx.lineTo(440, 1080); ctx.lineTo(260, 1100);
-    ctx.moveTo(870, 820); ctx.lineTo(1320, 820); ctx.lineTo(1320, 990);
-    ctx.stroke();
+    // Grass tufts & Wildflowers
+    ctx.fillStyle = '#539941';
+    for (const g of grassTufts) {
+      if (g.x < camera.x - 30 || g.x > camera.x + canvas.width + 30 || g.y < camera.y - 30 || g.y > camera.y + canvas.height + 30) continue;
+      ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x - 4 * g.s, g.y - 8 * g.s); ctx.lineTo(g.x, g.y - 3 * g.s); ctx.lineTo(g.x + 4 * g.s, g.y - 9 * g.s); ctx.lineTo(g.x + 3 * g.s, g.y); ctx.fill();
+    }
+    for (const f of wildflowers) {
+      if (f.x < camera.x - 20 || f.x > camera.x + canvas.width + 20 || f.y < camera.y - 20 || f.y > camera.y + canvas.height + 20) continue;
+      ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill();
+    }
 
-    // Pine Pond
-    ctx.fillStyle = '#257396';
+    // 2. Winding Dirt Roads with Borders & Wheel Ruts
+    const drawRoads = (color, width) => {
+      ctx.strokeStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(240, 710); ctx.lineTo(445, 710); ctx.lineTo(445, 275); ctx.lineTo(275, 275);
+      ctx.moveTo(445, 415); ctx.lineTo(1285, 415); ctx.lineTo(1544, 285);
+      ctx.moveTo(885, 415); ctx.lineTo(885, 875); ctx.lineTo(780, 900);
+      ctx.moveTo(445, 710); ctx.lineTo(445, 1105); ctx.lineTo(260, 1120);
+      ctx.moveTo(885, 835); ctx.lineTo(1355, 835); ctx.lineTo(1355, 1015);
+      ctx.stroke();
+    };
+    drawRoads('#ad8856', 54);
+    drawRoads('#d9b882', 44);
+    drawRoads('rgba(150, 112, 66, 0.25)', 18);
+
+    // 3. Pine Pond & Wooden Dock
+    ctx.fillStyle = '#e5cf9c';
+    ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx + 16, pond.ry + 14, 0, 0, Math.PI * 2); ctx.fill();
+    const pGrad = ctx.createRadialGradient(pond.x - 40, pond.y - 30, 25, pond.x, pond.y, pond.rx);
+    pGrad.addColorStop(0, '#56c2e8'); pGrad.addColorStop(1, '#207ba8');
+    ctx.fillStyle = pGrad;
     ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#c9b37e'; ctx.lineWidth = 8; ctx.stroke();
 
-    // Fishing Dock
-    ctx.fillStyle = '#7c5332';
-    drawRoundRect(ctx, dock.x, dock.y, dock.w, dock.h, 6); ctx.fill();
-    ctx.strokeStyle = '#52341d'; ctx.lineWidth = 2;
-    for (let y = dock.y + 12; y < dock.y + dock.h; y += 14) {
-      ctx.beginPath(); ctx.moveTo(dock.x, y); ctx.lineTo(dock.x + dock.w, y); ctx.stroke();
+    // Animated ripples & fish silhouettes
+    ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      const rr = 10 + ((timeSec * 14 + i * 11) % 24);
+      ctx.globalAlpha = 1 - rr / 34;
+      ctx.beginPath(); ctx.ellipse(pond.x - 75 + i * 55, pond.y - 30 + (i % 2) * 58, rr * 1.4, rr * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
     }
+    ctx.globalAlpha = 1;
+    pondFish.forEach(f => {
+      const fx = pond.x + Math.cos(f.a) * f.rx, fy = pond.y + Math.sin(f.a) * f.ry;
+      ctx.save(); ctx.translate(fx, fy); ctx.rotate(f.a + (f.spd > 0 ? Math.PI / 2 : -Math.PI / 2));
+      ctx.fillStyle = 'rgba(12, 56, 84, 0.35)';
+      ctx.beginPath(); ctx.ellipse(0, 0, f.sz, f.sz * 0.44, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    });
+    // Lily pads
+    [[pond.x + 110, pond.y - 48], [pond.x + 135, pond.y - 25], [pond.x - 105, pond.y + 52]].forEach(([lx, ly]) => {
+      ctx.fillStyle = '#48a84c'; ctx.beginPath(); ctx.arc(lx, ly, 13, 0.25, Math.PI * 2 - 0.25); ctx.lineTo(lx, ly); ctx.fill();
+    });
+    // Planked Dock with Pilings
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(dock.x + 5, dock.y + 7, dock.w, dock.h);
+    ctx.fillStyle = '#9c6b3f'; ctx.strokeStyle = '#4f3116'; ctx.lineWidth = 2.8;
+    drawRoundRect(ctx, dock.x, dock.y, dock.w, dock.h, 6); ctx.fill(); ctx.stroke();
+    ctx.strokeStyle = '#6b4423'; ctx.lineWidth = 2;
+    for (let py = dock.y + 14; py < dock.y + dock.h; py += 14) {
+      ctx.beginPath(); ctx.moveTo(dock.x + 2, py); ctx.lineTo(dock.x + dock.w - 2, py); ctx.stroke();
+    }
+    ctx.fillStyle = '#4f3116';
+    [[dock.x + 7, dock.y + 7], [dock.x + dock.w - 7, dock.y + 7], [dock.x + 7, dock.y + dock.h - 7], [dock.x + dock.w - 7, dock.y + dock.h - 7]].forEach(([px, py]) => {
+      ctx.beginPath(); ctx.arc(px, py, 5.5, 0, Math.PI * 2); ctx.fill();
+    });
 
-    // Campsites
+    // 4. Detailed Campsites
     for (const s of campsites) {
-      // Dirt clearing
-      ctx.fillStyle = 'rgba(145, 114, 76, 0.45)';
-      ctx.beginPath(); ctx.ellipse(s.x, s.y, 95, 72, 0, 0, Math.PI * 2); ctx.fill();
-      // Tent
-      ctx.fillStyle = s.tent.color;
-      drawRoundRect(ctx, s.tent.x, s.tent.y, s.tent.w, s.tent.h, 8); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,0.35)';
-      ctx.beginPath(); ctx.moveTo(s.tent.x + 22, s.tent.y + s.tent.h); ctx.lineTo(s.tent.x + 33, s.tent.y + 24); ctx.lineTo(s.tent.x + 44, s.tent.y + s.tent.h); ctx.fill();
-      // Cooler
-      ctx.fillStyle = s.cooler.loot.length > 0 ? '#e11d48' : '#64748b';
-      drawRoundRect(ctx, s.cooler.x - 16, s.cooler.y - 11, 32, 22, 4); ctx.fill();
+      ctx.fillStyle = 'rgba(196, 166, 118, 0.45)';
+      ctx.beginPath(); ctx.ellipse(s.x, s.y, 108, 82, 0, 0, Math.PI * 2); ctx.fill();
+      // Tent with flap & zipper
+      ctx.fillStyle = 'rgba(0,0,0,0.2)'; drawRoundRect(ctx, s.tent.x + 5, s.tent.y + 7, s.tent.w, s.tent.h, 9); ctx.fill();
+      ctx.fillStyle = s.tent.color; ctx.strokeStyle = '#362110'; ctx.lineWidth = 2.6;
+      drawRoundRect(ctx, s.tent.x, s.tent.y, s.tent.w, s.tent.h, 9); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#261a10';
+      ctx.beginPath(); ctx.moveTo(s.tent.x + 22, s.tent.y + s.tent.h); ctx.lineTo(s.tent.x + 36, s.tent.y + 24); ctx.lineTo(s.tent.x + 50, s.tent.y + s.tent.h); ctx.fill();
+      // Picnic table with red-checkered cloth
+      const tb = s.table;
+      ctx.fillStyle = '#8a5a32'; ctx.fillRect(tb.x + 4, tb.y - 6, tb.w - 8, 6); ctx.fillRect(tb.x + 4, tb.y + tb.h, tb.w - 8, 6);
+      ctx.fillStyle = '#b57c48'; ctx.strokeStyle = '#4a2e16'; ctx.lineWidth = 2.2;
+      drawRoundRect(ctx, tb.x, tb.y, tb.w, tb.h, 5); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ef4444'; ctx.fillRect(tb.x + 12, tb.y + 2, tb.w - 24, tb.h - 4);
       ctx.fillStyle = '#fff';
-      ctx.fillRect(s.cooler.x - 16, s.cooler.y - 11, 32, 6);
-      // Campfire
-      ctx.fillStyle = '#4b5563';
-      ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y, 14, 0, Math.PI * 2); ctx.fill();
-      const fl = 8 + Math.sin(performance.now() * 0.014 + s.id) * 2.5;
-      ctx.fillStyle = '#f97316';
-      ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y, fl, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y, fl * 0.55, 0, Math.PI * 2); ctx.fill();
+      for (let cx = tb.x + 14; cx < tb.x + tb.w - 16; cx += 10) {
+        ctx.fillRect(cx, tb.y + 4, 5, 5); ctx.fillRect(cx + 5, tb.y + 14, 5, 5); ctx.fillRect(cx, tb.y + 24, 5, 5);
+      }
+      // Cooler (closed with sparkle if full, open lid if empty)
+      const cl = s.cooler;
+      ctx.fillStyle = cl.loot.length > 0 ? cl.color : '#64748b'; ctx.strokeStyle = '#241a12'; ctx.lineWidth = 2.2;
+      drawRoundRect(ctx, cl.x - 17, cl.y - 11, 34, 22, 4); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      if (cl.loot.length > 0) {
+        ctx.fillRect(cl.x - 16, cl.y - 10, 32, 7);
+        ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(cl.x + 14, cl.y - 12, 4, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillRect(cl.x - 16, cl.y - 17, 32, 6);
+      }
+      // Stone-ringed Campfire
+      ctx.fillStyle = '#78716c';
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctx.beginPath(); ctx.arc(s.fire.x + Math.cos(a) * 14, s.fire.y + Math.sin(a) * 12, 4.5, 0, Math.PI * 2); ctx.fill();
+      }
+      const fl = 9 + Math.sin(timeSec * 14 + s.id) * 2.5;
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y - 2, fl, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y - 1, fl * 0.55, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Buildings
-    for (const b of buildings) {
-      ctx.fillStyle = 'rgba(0,0,0,0.28)';
-      drawRoundRect(ctx, b.x + 6, b.y + 8, b.w, b.h, 8); ctx.fill();
-      ctx.fillStyle = b.color;
-      drawRoundRect(ctx, b.x, b.y, b.w, b.h, 8); ctx.fill();
-      ctx.fillStyle = b.roof;
-      drawRoundRect(ctx, b.x - 6, b.y - 8, b.w + 12, b.h * 0.56, 8); ctx.fill();
-      ctx.fillStyle = '#2b1b0e';
-      ctx.fillRect(b.doorX - 14, b.y + b.h - 24, 28, 24);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(b.label, b.x + b.w / 2, b.y - 14);
-    }
+    // 5. Buildings & Ranger Safe
+    buildings.forEach(b => drawBuilding(b, isNight));
+    ctx.fillStyle = state.safeLootedToday ? '#475569' : '#f59e0b'; ctx.strokeStyle = '#292524'; ctx.lineWidth = 2.5;
+    drawRoundRect(ctx, safeSpot.x - 14, safeSpot.y - 12, 28, 24, 5); ctx.fill(); ctx.stroke();
+    ctx.font = '14px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('🔐', safeSpot.x, safeSpot.y + 5);
 
-    // Safe icon outside Ranger Station door
-    ctx.fillStyle = state.safeLootedToday ? '#475569' : '#f59e0b';
-    drawRoundRect(ctx, safeSpot.x - 13, safeSpot.y - 11, 26, 22, 4); ctx.fill();
-    ctx.fillStyle = '#111'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText('🔐', safeSpot.x, safeSpot.y + 5);
+    // 6. NPCs
+    npcs.forEach(n => drawNPC(n, timeSec));
 
-    // NPCs
-    for (const n of npcs) {
-      ctx.fillStyle = n.color;
-      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
-      ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(n.icon, n.x, n.y + 7);
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
-      ctx.fillText(n.name, n.x, n.y - n.r - 6);
-    }
-
-    // Campers
+    // 7. Campers
     for (const c of campers) {
-      ctx.fillStyle = c.color;
-      ctx.beginPath(); ctx.arc(c.x, c.y, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fde68a';
-      ctx.beginPath(); ctx.arc(c.x, c.y - 4, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.save(); ctx.translate(c.x, c.y);
+      ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(0, 12, 13, 6, 0, 0, Math.PI * 2); ctx.fill();
+      const sw = Math.sin(c.walkPhase) * 3;
+      ctx.fillStyle = '#334155'; ctx.fillRect(-6, 6 + sw, 4, 7); ctx.fillRect(2, 6 - sw, 4, 7);
+      ctx.fillStyle = c.shirt; ctx.strokeStyle = '#261a10'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(0, 1, 11, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f5cba7'; ctx.beginPath(); ctx.arc(0, -10, 9.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = c.hair; ctx.beginPath(); ctx.arc(0, -13, 9.5, Math.PI, 0); ctx.fill();
       if (c.panicTimer > 0) {
-        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText('A SASQUATCH!!', c.x, c.y - 20);
+        ctx.fillStyle = '#fee2e2'; ctx.strokeStyle = '#991b1b'; ctx.lineWidth = 2;
+        drawRoundRect(ctx, -50, -40, 100, 20, 8); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#991b1b'; ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('A SASQUATCH!!', 0, -26);
+      }
+      ctx.restore();
+    }
+
+    // 8. Rangers + Soft Flashlight Vision Cone
+    for (const r of rangers) {
+      const vGrad = ctx.createRadialGradient(r.x, r.y, 12, r.x, r.y, 210);
+      vGrad.addColorStop(0, r.state === 'CHASE' ? 'rgba(239,68,68,0.34)' : 'rgba(254,240,138,0.32)');
+      vGrad.addColorStop(1, 'rgba(254,240,138,0)');
+      ctx.fillStyle = vGrad;
+      ctx.beginPath(); ctx.moveTo(r.x, r.y); ctx.arc(r.x, r.y, 210, r.angle - 0.65, r.angle + 0.65); ctx.closePath(); ctx.fill();
+
+      ctx.save(); ctx.translate(r.x, r.y);
+      ctx.fillStyle = 'rgba(0,0,0,0.24)'; ctx.beginPath(); ctx.ellipse(0, 13, 15, 7, 0, 0, Math.PI * 2); ctx.fill();
+      const sw = Math.sin(r.walkPhase) * 4;
+      ctx.fillStyle = '#3f2e18'; ctx.fillRect(-7, 7 + sw, 5, 8); ctx.fillRect(2, 7 - sw, 5, 8);
+      // Khaki uniform + gold badge
+      ctx.fillStyle = r.state === 'CHASE' ? '#dc2626' : '#657a3c'; ctx.strokeStyle = '#1f2e0d'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(0, 1, 13, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(5, -1, 3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f2c6a0'; ctx.beginPath(); ctx.arc(0, -11, 10.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Wide-brimmed Ranger Hat
+      ctx.fillStyle = '#78522b'; ctx.beginPath(); ctx.ellipse(0, -17, 16, 4.8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -19, 8.5, Math.PI, 0); ctx.fill(); ctx.stroke();
+      if (r.state === 'CHASE') {
+        const bnc = Math.abs(Math.sin(timeSec * 10)) * 5;
+        ctx.fillStyle = '#ef4444'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('!', 0, -32 - bnc);
+      }
+      ctx.restore();
+    }
+
+    // 9. Shaggy Monkey / Sasquatch Protagonist
+    if (!player.hidden) drawShaggyMonkey(player.x, player.y, timeSec);
+
+    // 10. Hiding Bushes (with Peeking Eyes when Player is Inside!)
+    for (const b of bushes) {
+      const inside = player.hidden && Math.hypot(player.x - b.x, player.y - b.y) < b.r;
+      const rustle = inside && player.moving ? Math.sin(timeSec * 25) * 2.5 : 0;
+      ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.beginPath(); ctx.ellipse(b.x, b.y + 12, b.r + 2, b.r * 0.5, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = inside ? '#338a3b' : '#2a7332'; ctx.strokeStyle = '#18471e'; ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(b.x - b.r * 0.36 + rustle, b.y + 2, b.r * 0.66, 0, Math.PI * 2);
+      ctx.arc(b.x + b.r * 0.36 + rustle, b.y + 2, b.r * 0.66, 0, Math.PI * 2);
+      ctx.arc(b.x + rustle, b.y - b.r * 0.25, b.r * 0.72, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      // Cute berries
+      ctx.fillStyle = '#fb7185';
+      ctx.beginPath(); ctx.arc(b.x - 8, b.y - 4, 2.5, 0, Math.PI * 2); ctx.arc(b.x + 9, b.y + 4, 2.5, 0, Math.PI * 2); ctx.fill();
+      // Peeking Eyes when Sasquatch is hiding inside!
+      if (inside) {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(b.x - 5, b.y - 2, 3.6, 0, Math.PI * 2); ctx.arc(b.x + 5, b.y - 2, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#111';
+        ctx.beginPath(); ctx.arc(b.x - 4.5, b.y - 2, 1.8, 0, Math.PI * 2); ctx.arc(b.x + 5.5, b.y - 2, 1.8, 0, Math.PI * 2); ctx.fill();
       }
     }
 
-    // Rangers + Vision Cones
-    for (const r of rangers) {
-      ctx.fillStyle = r.state === 'CHASE' ? 'rgba(239,68,68,0.28)' : 'rgba(253,224,71,0.18)';
-      ctx.beginPath();
-      ctx.moveTo(r.x, r.y);
-      ctx.arc(r.x, r.y, 200, r.angle - 0.65, r.angle + 0.65);
-      ctx.closePath(); ctx.fill();
-
-      ctx.fillStyle = '#365314';
-      ctx.beginPath(); ctx.arc(r.x, r.y, 15, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#a16207';
-      ctx.beginPath(); ctx.arc(r.x, r.y - 3, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
-      ctx.fillText(r.state === 'CHASE' ? '🚨 RANGER' : 'Ranger', r.x, r.y - 20);
-    }
-
-    // Player (Sasquatch)
-    ctx.save();
-    ctx.globalAlpha = player.hidden ? 0.45 : 1;
-    const bob = Math.sin(player.stepTimer) * 2;
-    ctx.fillStyle = state.disguiseOn ? '#2563eb' : '#5a361d';
-    ctx.beginPath(); ctx.arc(player.x, player.y + bob, player.r, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = state.disguiseOn ? '#f59e0b' : '#7c4a28';
-    ctx.beginPath(); ctx.arc(player.x, player.y - 5 + bob, 11, 0, Math.PI * 2); ctx.fill();
-    // Eyes
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(player.x - 4, player.y - 6 + bob, 2.3, 0, Math.PI * 2);
-    ctx.arc(player.x + 4, player.y - 6 + bob, 2.3, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    // Bushes (drawn over player for hiding effect)
-    for (const b of bushes) {
-      ctx.fillStyle = '#1f4d28';
-      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#2d6a39';
-      ctx.beginPath(); ctx.arc(b.x - 6, b.y - 5, b.r * 0.65, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // Pine Trees
+    // 11. Multi-Tiered Pine Trees
     for (const t of trees) {
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
-      ctx.beginPath(); ctx.arc(t.x + 5, t.y + 7, t.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#183c20';
-      ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#24542f';
-      ctx.beginPath(); ctx.arc(t.x - 4, t.y - 4, t.r * 0.68, 0, Math.PI * 2); ctx.fill();
+      if (t.x < camera.x - 80 || t.x > camera.x + canvas.width + 80 || t.y < camera.y - 80 || t.y > camera.y + canvas.height + 80) continue;
+      drawLayeredPine(t, timeSec);
     }
+
+    // 12. Particles (Dust Puffs, Embers, Chimney Smoke)
+    for (const p of particles) {
+      ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+      ctx.fillStyle = p.color;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
 
     ctx.restore();
 
-    // Day / Night Tint
-    const h = state.timeMin / 60;
-    let darkness = 0;
-    if (h >= 18.5 && h < 21) darkness = ((h - 18.5) / 2.5) * 0.48;
-    else if (h >= 21 || h < 5.5) darkness = 0.48;
-    else if (h >= 5.5 && h < 7.5) darkness = (1 - (h - 5.5) / 2) * 0.48;
-    if (darkness > 0.01) {
-      ctx.fillStyle = `rgba(10, 18, 38, ${darkness.toFixed(2)})`;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    // 13. Day / Sunset / Starry Night Lighting & Campfire Glow
+    const hr = state.timeMin / 60;
+    if (hr >= 16.5 && hr < 19.2) {
+      const a = Math.sin(((hr - 16.5) / 2.7) * Math.PI) * 0.24;
+      ctx.fillStyle = `rgba(245, 130, 50, ${a.toFixed(3)})`; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    } else if (hr >= 19.2 || hr < 6) {
+      ctx.fillStyle = 'rgba(14, 24, 52, 0.48)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        const tw = 0.45 + 0.55 * Math.sin(timeSec * 2.5 + s.phase);
+        ctx.fillStyle = `rgba(255, 253, 230, ${(0.75 * tw).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+    }
+    if (hr >= 17.5 || hr < 6) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      campsites.forEach(s => {
+        const sx = s.fire.x - camera.x, sy = s.fire.y - camera.y;
+        const g = ctx.createRadialGradient(sx, sy, 6, sx, sy, 115);
+        g.addColorStop(0, 'rgba(255, 170, 60, 0.42)'); g.addColorStop(1, 'rgba(255, 140, 40, 0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, 115, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.restore();
     }
 
-    // Mini-map (bottom-left)
-    const mw = 148, mh = 104, mx = 12, my = canvas.height - mh - 12;
-    ctx.fillStyle = 'rgba(14, 22, 16, 0.78)';
-    drawRoundRect(ctx, mx, my, mw, mh, 10); ctx.fill();
-    ctx.strokeStyle = 'rgba(130, 180, 125, 0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    // 14. Mini-Map (bottom-left)
+    const mw = 152, mh = 108, mx = 12, my = canvas.height - mh - 12;
+    ctx.fillStyle = 'rgba(20, 34, 22, 0.84)';
+    drawRoundRect(ctx, mx, my, mw, mh, 12); ctx.fill();
+    ctx.strokeStyle = '#6c4f33'; ctx.lineWidth = 2.5; ctx.stroke();
     const sx = mw / WORLD_W, sy = mh / WORLD_H;
-    // Pond
-    ctx.fillStyle = '#38bdf8';
-    ctx.beginPath(); ctx.ellipse(mx + pond.x * sx, my + pond.y * sy, pond.rx * sx, pond.ry * sy, 0, 0, Math.PI * 2); ctx.fill();
-    // Buildings
-    ctx.fillStyle = '#d97706';
-    buildings.forEach(b => ctx.fillRect(mx + b.x * sx, my + b.y * sy, Math.max(5, b.w * sx), Math.max(5, b.h * sy)));
-    // Rangers
-    ctx.fillStyle = '#ef4444';
-    rangers.forEach(r => { ctx.beginPath(); ctx.arc(mx + r.x * sx, my + r.y * sy, 3, 0, Math.PI * 2); ctx.fill(); });
-    // Player
-    ctx.fillStyle = '#fde047';
-    ctx.beginPath(); ctx.arc(mx + player.x * sx, my + player.y * sy, 3.8, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(mx + pond.x * sx, my + pond.y * sy, pond.rx * sx, pond.ry * sy, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#d97706'; buildings.forEach(b => ctx.fillRect(mx + b.x * sx, my + b.y * sy, Math.max(5, b.w * sx), Math.max(5, b.h * sy)));
+    ctx.fillStyle = '#ef4444'; rangers.forEach(r => { ctx.beginPath(); ctx.arc(mx + r.x * sx, my + r.y * sy, 3.2, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#4ade80'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(mx + player.x * sx, my + player.y * sy, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   }
 
   // --- Main Loop ---
@@ -1942,39 +2052,34 @@
     try {
       const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
       lastTs = ts;
-      if (gameState === 'PLAYING') {
+      if (gameState === 'PLAYING' || gameState === 'START') {
         updateWorld(dt);
-        renderWorld();
+        renderWorld(ts / 1000);
       } else if (gameState === 'MINIGAME' && activeMG) {
         activeMG.update(dt);
         activeMG.render(mgCtx);
       } else if (gameState === 'MODAL') {
-        renderWorld();
+        renderWorld(ts / 1000);
       }
     } catch (err) {
-      console.error('Loop error:', err);
+      console.error('Frame recovered:', err);
     }
     requestAnimationFrame(gameLoop);
   }
 
-  // --- Start / Resize / Buttons ---
+  // --- Start / Resize / UI Bindings ---
   function resize() {
-    canvas.width = window.innerWidth || 960;
-    canvas.height = window.innerHeight || 600;
+    canvas.width = Math.max(320, window.innerWidth || 960);
+    canvas.height = Math.max(240, window.innerHeight || 600);
   }
   window.addEventListener('resize', resize);
 
   function startGame(loadExisting) {
     ensureAudio();
-    if (loadExisting) {
-      const saved = loadSavedState();
-      state = saved || createDefaultState();
-    } else {
-      state = createDefaultState();
-      saveGame(false);
-    }
+    state = loadExisting ? (loadSavedState() || createDefaultState()) : createDefaultState();
+    if (!loadExisting) saveGame(false);
     initCampgroundWorld();
-    player.x = 260; player.y = 690;
+    player.x = 265; player.y = 715; player.hidden = false;
     const ss = document.getElementById('startScreen');
     ss.style.display = 'none';
     ss.style.pointerEvents = 'none';
@@ -1982,20 +2087,14 @@
     gameState = 'PLAYING';
     updateHUD();
     canvas.focus();
-    showToast(`🐾 Welcome to Day ${state.day}! Check Missions (Q) or explore!`, 3000);
+    showToast(`🐒 Welcome to Day ${state.day}! Check Missions (Q) or explore!`, 3000);
   }
 
   document.getElementById('btnPlay').addEventListener('click', () => startGame(!!loadSavedState()));
   document.getElementById('btnNewGame').addEventListener('click', () => {
-    openModal('Start New Adventure?', '<p>This will overwrite your saved progress. Are you sure?</p><div class="btn-row"><button class="danger-btn" id="confirmReset">Yes, Start Fresh</button><button class="secondary-btn" id="cancelReset">Cancel</button></div>', body => {
-      body.querySelector('#confirmReset').addEventListener('click', () => {
-        closeModal();
-        startGame(false);
-      });
-      body.querySelector('#cancelReset').addEventListener('click', () => {
-        uiModal.style.display = 'none';
-        gameState = 'START';
-      });
+    openModal('Start New Adventure?', '<p style="font-weight:700;">This will overwrite your saved progress. Are you sure?</p><div class="btn-row"><button class="danger-btn" id="confirmReset">Yes, Start Fresh</button><button class="secondary-btn" id="cancelReset">Cancel</button></div>', body => {
+      body.querySelector('#confirmReset').addEventListener('click', () => { closeModal(); startGame(false); });
+      body.querySelector('#cancelReset').addEventListener('click', () => { uiModal.style.display = 'none'; gameState = 'START'; });
     });
   });
 
@@ -2004,6 +2103,7 @@
   document.getElementById('btnDisguise').addEventListener('click', toggleDisguise);
   document.getElementById('btnSave').addEventListener('click', () => { saveGame(true); showToast('💾 Progress saved!'); });
   document.getElementById('btnMute').addEventListener('click', toggleMute);
+  document.getElementById('interactPrompt').addEventListener('click', triggerInteract);
 
   let padVisible = false;
   document.getElementById('btnPad').addEventListener('click', () => {
@@ -2012,25 +2112,24 @@
     document.getElementById('btnPad').classList.toggle('active', padVisible);
   });
 
-  // Touch D-Pad bindings
   document.querySelectorAll('.pad-btn').forEach(btn => {
     const k = btn.dataset.key;
     btn.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; });
-    btn.addEventListener('pointerup', () => { keys[k] = false; });
-    btn.addEventListener('pointerleave', () => { keys[k] = false; });
+    ['pointerup','pointerleave','pointercancel'].forEach(ev => btn.addEventListener(ev, () => { keys[k] = false; }));
   });
   const tSprint = document.getElementById('touchSprint');
   tSprint.addEventListener('pointerdown', e => { e.preventDefault(); keys['TouchSprint'] = true; });
-  tSprint.addEventListener('pointerup', () => { keys['TouchSprint'] = false; });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev => tSprint.addEventListener(ev, () => { keys['TouchSprint'] = false; }));
   document.getElementById('touchAction').addEventListener('pointerdown', e => {
-    e.preventDefault();
-    if (gameState === 'PLAYING') triggerInteract();
+    e.preventDefault(); if (gameState === 'PLAYING') triggerInteract();
   });
 
   // Boot
   resize();
   initCampgroundWorld();
   refreshStartScreen();
+  camera.x = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
+  camera.y = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
   requestAnimationFrame(gameLoop);
 })();
 </script>

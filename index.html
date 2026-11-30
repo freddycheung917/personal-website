@@ -30,7 +30,7 @@
       <nav class="nav" aria-label="主要導覽">
         <a class="nav-primary" href="biblestudy/">查經資料</a>
         <a href="#mod-sermons">講道回顧</a>
-        <a href="#mod-ai">AI 資訊</a>
+        <a href="#mod-ai" data-ai-toggle hidden>AI 資訊</a>
         <a class="hide-sm" href="#mod-tools">小工具</a>
         <button id="themeToggle" class="theme-btn" type="button" aria-label="切換深淺模式" title="切換深淺模式"></button>
       </nav>
@@ -44,7 +44,7 @@
         <div class="head-row">
           <div>
             <h1 class="page-title">個人工具與資源頁</h1>
-            <p class="page-sub">集中整理查經資料、講道回顧、AI 資訊同常用小工具。</p>
+            <p class="page-sub">集中整理查經資料、講道回顧同常用小工具。</p>
           </div>
         </div>
 
@@ -52,7 +52,7 @@
           <button type="button" data-filter="all" class="pill-btn active">全部</button>
           <button type="button" data-filter="biblestudy" class="pill-btn">查經資料</button>
           <button type="button" data-filter="sermons" class="pill-btn">講道回顧</button>
-          <button type="button" data-filter="ai" class="pill-btn">AI 資訊</button>
+          <button type="button" data-filter="ai" class="pill-btn" data-ai-toggle hidden>AI 資訊</button>
           <button type="button" data-filter="tools" class="pill-btn">小工具</button>
         </div>
       </section>
@@ -152,10 +152,28 @@
             </div>
           </article>
         </div>
+
+        <div class="card card-hover sermon-slides">
+          <div class="card-pad study-highlight">
+            <div>
+              <div class="study-meta">
+                <span class="badge badge-accent">講道簡報</span>
+                <span>以弗所書 3:20</span>
+              </div>
+              <h3 class="item-title">超過所求所想</h3>
+              <p class="item-desc">講道簡報同完整講稿</p>
+            </div>
+            <div class="sermon-slides-links">
+              <a class="btn-primary" href="sermon/">開啟簡報 →</a>
+              <a class="section-link" href="sermon/script/">閱讀講稿</a>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- Module 3: AI Resources -->
-      <section id="mod-ai" data-cat="ai">
+      <!-- 由 data/ai.json 嘅 "enabled" 控制；false 時保持隱藏 -->
+      <section id="mod-ai" data-cat="ai" data-ai-toggle hidden>
         <div class="section-head">
           <div class="section-title-group">
             <h2 class="section-title">AI 資訊</h2>
@@ -204,6 +222,13 @@
             </div>
             <span class="study-row-link">開啟 →</span>
           </a>
+          <a class="card card-hover tool-card" href="sneaky/">
+            <div>
+              <h3 class="item-title" style="font-size:17px">Campground Sasquatch</h3>
+              <p class="item-desc" style="margin:4px 0 0">露營區潛行小遊戲（英文），附 4 個迷你遊戲</p>
+            </div>
+            <span class="study-row-link">開啟 →</span>
+          </a>
         </div>
       </section>
     </div>
@@ -215,6 +240,7 @@
       <div class="footer-links">
         <a href="biblestudy/">查經目錄</a>
         <a href="mathgame/">數學小遊戲</a>
+        <a href="sneaky/">Campground Sasquatch</a>
       </div>
     </div>
   </footer>
