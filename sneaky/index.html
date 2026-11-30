@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Campground Sasquatch — Expanded Edition</title>
+<style>
+  :root {
+    --bg: #182319;
+    --panel: rgba(24, 34, 26, 0.94);
+    --panel-border: #5b7c58;
+    --accent: #f4b942;
+    --accent-2: #6cd47f;
+    --danger: #e85d5d;
+    --text: #f3f6ee;
+    --muted: #b6c4b2;
+  }
+  * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; background: var(--bg);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: var(--text);
+  }
+  #gameWrap {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden;
+  }
+  canvas#gameCanvas {
+    display: block; width: 100%; height: 100%; outline: none; background: #2d4c2b;
+  }
+
+  /* HUD */
+  #hud {
+    position: absolute; top: 10px; left: 10px; right: 10px;
+    display: none; justify-content: space-between; align-items: flex-start;
+    pointer-events: none; gap: 10px; z-index: 10;
+  }
+  .hud-group {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; pointer-events: auto;
+  }
+  .pill {
+    background: rgba(20, 29, 22, 0.85);
+    border: 1.5px solid rgba(126, 168, 120, 0.55);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+    backdrop-filter: blur(4px);
+  }
+  .hud-btn {
+    background: rgba(28, 42, 31, 0.9);
+    color: var(--text);
+    border: 1.5px solid rgba(145, 192, 138, 0.6);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .hud-btn:hover { background: #35523b; transform: translateY(-1px); }
+  .hud-btn:active { transform: translateY(0); }
+  .hud-btn.active { border-color: var(--accent); color: var(--accent); }
+
+  .bar-wrap {
+    width: 78px; height: 9px; background: #263327;
+    border-radius: 999px; overflow: hidden; border: 1px solid #486148;
+  }
+  .bar-fill { height: 100%; background: var(--accent-2); transition: width 0.2s; }
+
+  /* Prompt & Toast */
+  #interactPrompt {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    background: rgba(18, 26, 20, 0.92);
+    border: 2px solid var(--accent);
+    color: #fff; padding: 9px 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 700;
+    display: none; z-index: 12; pointer-events: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  }
+  #toast {
+    position: absolute; top: 62px; left: 50%; transform: translateX(-50%);
+    background: rgba(20, 30, 22, 0.94);
+    border: 1.5px solid var(--accent-2);
+    color: var(--text); padding: 8px 16px; border-radius: 10px;
+    font-size: 13px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    z-index: 25; text-align: center; max-width: 90vw;
+  }
+  #saveBadge {
+    position: absolute; bottom: 14px; right: 14px;
+    background: rgba(20, 30, 22, 0.9); border: 1px solid var(--accent-2);
+    color: var(--accent-2); padding: 5px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; opacity: 0; transition: opacity 0.3s;
+    pointer-events: none; z-index: 25;
+  }
+  #alertBanner {
+    position: absolute; top: 64px; right: 14px;
+    background: rgba(185, 36, 36, 0.92); border: 2px solid #ffb3b3;
+    color: #fff; padding: 7px 14px; border-radius: 10px;
+    font-size: 13px; font-weight: 800; display: none; z-index: 15;
+    animation: pulse 0.6s infinite alternate;
+  }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.05); } }
+
+  /* Start Screen */
+  #startScreen {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 30%, #2a492e 0%, #142117 75%);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 40; padding: 18px;
+  }
+  .start-card {
+    background: var(--panel);
+    border: 2px solid var(--panel-border);
+    border-radius: 20px;
+    padding: 28px 30px;
+    max-width: 560px; width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.55);
+  }
+  .start-card h1 {
+    margin: 0 0 6px; font-size: 32px; color: var(--accent);
+    letter-spacing: 0.4px;
+  }
+  .start-card p.sub {
+    margin: 0 0 16px; color: var(--muted); font-size: 14px; line-height: 1.5;
+  }
+  .feature-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    margin: 14px 0 18px; text-align: left;
+  }
+  .feat {
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px; padding: 8px 10px; font-size: 12px; color: #dbe6d7;
+  }
+  .feat strong { color: var(--accent-2); display: block; margin-bottom: 2px; }
+  .save-summary {
+    background: rgba(108, 212, 127, 0.12);
+    border: 1px solid rgba(108, 212, 127, 0.45);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 16px;
+    font-size: 13px; color: #dcf7e1; display: none;
+  }
+  .btn-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .primary-btn {
+    background: linear-gradient(180deg, #f8c958, #df9b24);
+    color: #1f1706; border: none; border-radius: 12px;
+    padding: 12px 26px; font-size: 16px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 6px 16px rgba(223,155,36,0.35);
+    transition: transform 0.12s;
+  }
+  .primary-btn:hover { transform: translateY(-2px); }
+  .secondary-btn {
+    background: #2c3e2f; color: var(--text);
+    border: 1.5px solid #587856; border-radius: 12px;
+    padding: 12px 18px; font-size: 14px; font-weight: 700;
+    cursor: pointer;
+  }
+  .secondary-btn:hover { background: #38503c; }
+  .danger-btn {
+    background: #6b2323; color: #fff; border: 1.5px solid #c95656;
+    border-radius: 10px; padding: 9px 16px; font-weight: 700; cursor: pointer;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: absolute; inset: 0; background: rgba(8, 13, 9, 0.72);
+    display: none; align-items: center; justify-content: center;
+    z-index: 35; padding: 14px;
+  }
+  .modal {
+    background: var(--panel); border: 2px solid var(--panel-border);
+    border-radius: 18px; width: 100%; max-width: 540px; max-height: 86vh;
+    display: flex; flex-direction: column; overflow: hidden;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.6);
+  }
+  .modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .modal-header h2 { margin: 0; font-size: 19px; color: var(--accent); }
+  .close-btn {
+    background: rgba(255,255,255,0.08); color: #fff; border: none;
+    border-radius: 8px; width: 32px; height: 32px; font-size: 18px;
+    cursor: pointer; font-weight: 700;
+  }
+  .modal-body { padding: 16px 18px; overflow-y: auto; font-size: 14px; }
+  .item-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .item-row.done { border-color: rgba(108,212,127,0.5); background: rgba(108,212,127,0.08); }
+  .item-info strong { display: block; font-size: 14px; }
+  .item-info span { font-size: 12px; color: var(--muted); }
+  .small-btn {
+    background: var(--accent); color: #1f1706; border: none;
+    border-radius: 8px; padding: 7px 12px; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap;
+  }
+  .small-btn:disabled { background: #465448; color: #9aa99b; cursor: not-allowed; }
+  .small-btn.green { background: var(--accent-2); color: #102414; }
+
+  /* Minigame Overlay */
+  #minigameModal .modal { max-width: 560px; }
+  #mgCanvas {
+    display: block; width: 100%; height: 310px;
+    background: #17271c; border-radius: 12px;
+    border: 1.5px solid #496b4d; cursor: crosshair;
+  }
+  #mgControls {
+    margin-top: 12px; display: flex; justify-content: space-between;
+    align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  #mgHint { font-size: 13px; color: var(--muted); flex: 1; }
+
+  /* Touch Pad */
+  #touchControls {
+    position: absolute; bottom: 18px; left: 18px; right: 18px;
+    display: none; justify-content: space-between; align-items: flex-end;
+    pointer-events: none; z-index: 20;
+  }
+  .dpad {
+    display: grid; grid-template-columns: 50px 50px 50px; grid-template-rows: 50px 50px 50px;
+    gap: 5px; pointer-events: auto;
+  }
+  .pad-btn {
+    background: rgba(24, 38, 28, 0.78); border: 1.5px solid rgba(160, 204, 156, 0.55);
+    color: #fff; border-radius: 12px; font-size: 18px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; touch-action: none;
+  }
+  .pad-btn:active { background: rgba(244, 185, 66, 0.45); }
+  .action-pad { display: flex; gap: 10px; pointer-events: auto; }
+  .act-btn {
+    width: 66px; height: 66px; border-radius: 50%;
+    background: rgba(244, 185, 66, 0.88); color: #1f1706;
+    border: 2px solid #fff; font-weight: 900; font-size: 13px; touch-action: none;
+  }
+  .act-btn.sprint { background: rgba(108, 212, 127, 0.85); width: 56px; height: 56px; }
+</style>
+</head>
+<body>
+<div id="gameWrap">
+  <canvas id="gameCanvas" tabindex="0"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-group">
+      <div class="pill" id="hudDay">☀️ Day 1 · 8:00 AM</div>
+      <div class="pill" id="hudCoins">🪙 20</div>
+      <div class="pill">
+        🍗
+        <div class="bar-wrap"><div class="bar-fill" id="hungerBar" style="width:100%"></div></div>
+      </div>
+      <div class="pill" id="hudDisguise">🐾 Wild</div>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn" id="btnMissions">📋 Missions (Q)</button>
+      <button class="hud-btn" id="btnBag">🎒 Bag (B)</button>
+      <button class="hud-btn" id="btnDisguise">🧢 Disguise (C)</button>
+      <button class="hud-btn" id="btnSave">💾 Save</button>
+      <button class="hud-btn" id="btnPad">🎮 Pad</button>
+      <button class="hud-btn" id="btnMute">🔊</button>
+    </div>
+  </div>
+
+  <div id="alertBanner">🚨 RANGER ALERT! HIDE IN A BUSH!</div>
+  <div id="toast"></div>
+  <div id="interactPrompt">Press E / Space</div>
+  <div id="saveBadge">💾 Saved!</div>
+
+  <!-- Start Screen -->
+  <div id="startScreen">
+    <div class="start-card">
+      <h1>🐾 Campground Sasquatch</h1>
+      <p class="sub">Sneak through Pinewood Campground, raid picnic coolers, dodge patrolling Rangers, complete 10 missions, and master 4 woodland mini-games — completely free.</p>
+      <div class="feature-grid">
+        <div class="feat"><strong>🎣 Pine Pond Fishing</strong>Reel in Bass, Trout, Salmon & Golden Carp.</div>
+        <div class="feat"><strong>⛳ 3-Hole Mini-Golf</strong>Aim, power up & sink under Par 9 in the meadow.</div>
+        <div class="feat"><strong>🔥 Marshmallow Roast</strong>Toast Perfect S'mores at any campfire.</div>
+        <div class="feat"><strong>🔐 Ranger Safe Heist</strong>Crack the 3-tumbler safe without tripping alarms.</div>
+      </div>
+      <div class="save-summary" id="saveSummary"></div>
+      <div class="btn-row">
+        <button class="primary-btn" id="btnPlay">Play Now</button>
+        <button class="secondary-btn" id="btnNewGame" style="display:none;">New Game</button>
+      </div>
+      <p style="margin:14px 0 0; font-size:12px; color:#96a894;">
+        Controls: <b>WASD / Arrows</b> Move · <b>Shift</b> Sprint · <b>E / Space</b> Interact · <b>C</b> Disguise · <b>Q</b> Missions · <b>B</b> Bag
+      </p>
+    </div>
+  </div>
+
+  <!-- Generic Modal (Bag, Shop, Bear, Missions, Duck, Confirm) -->
+  <div class="modal-backdrop" id="uiModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Modal</h2>
+        <button class="close-btn" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Minigame Modal -->
+  <div class="modal-backdrop" id="minigameModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="mgTitle">Mini-Game</h2>
+        <button class="close-btn" id="mgClose">&times;</button>
+      </div>
+      <div class="modal-body">
+        <canvas id="mgCanvas" width="520" height="310"></canvas>
+        <div id="mgControls">
+          <div id="mgHint">Use Space or Click to play!</div>
+          <button class="small-btn" id="mgActionBtn">Action (Space)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Touch Controls -->
+  <div id="touchControls">
+    <div class="dpad">
+      <div></div><button class="pad-btn" data-key="ArrowUp">▲</button><div></div>
+      <button class="pad-btn" data-key="ArrowLeft">◀</button><div></div><button class="pad-btn" data-key="ArrowRight">▶</button>
+      <div></div><button class="pad-btn" data-key="ArrowDown">▼</button><div></div>
+    </div>
+    <div class="action-pad">
+      <button class="act-btn sprint" id="touchSprint">RUN</button>
+      <button class="act-btn" id="touchAction">ACT</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SAVE_KEY = 'campground_sasquatch_expanded_v2';
+  const WORLD_W = 1900;
+  const WORLD_H = 1350;
+
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const mgCanvas = document.getElementById('mgCanvas');
+  const mgCtx = mgCanvas.getContext('2d');
+
+  // --- Cross-browser rounded rect ---
+  function drawRoundRect(c, x, y, w, h, r) {
+    const rad = Math.min(r, w / 2, h / 2);
+    c.beginPath();
+    c.moveTo(x + rad, y);
+    c.arcTo(x + w, y, x + w, y + h, rad);
+    c.arcTo(x + w, y + h, x, y + h, rad);
+    c.arcTo(x, y + h, x, y, rad);
+    c.arcTo(x, y, x + w, y, rad);
+    c.closePath();
+  }
+
+  // --- Audio Synthesizer ---
+  let audioCtx = null;
+  let muted = false;
+  function ensureAudio() {
+    try {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (_) {}
+  }
+  function playTone(freq, dur = 0.12, type = 'sine', vol = 0.08, slideTo = null) {
+    if (muted) return;
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, audioCtx.currentTime + dur);
+      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (_) {}
+  }
+  const sfx = {
+    pickup: () => { playTone(520, 0.09, 'triangle', 0.09, 780); },
+    coin: () => { playTone(880, 0.08, 'sine', 0.08); setTimeout(() => playTone(1175, 0.14, 'sine', 0.08), 65); },
+    alert: () => { playTone(680, 0.12, 'sawtooth', 0.09, 440); setTimeout(() => playTone(760, 0.15, 'sawtooth', 0.09, 480), 130); },
+    win: () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.09), i * 80)); },
+    fail: () => { playTone(260, 0.18, 'sawtooth', 0.08, 140); },
+    hit: () => { playTone(190, 0.07, 'triangle', 0.09, 110); },
+    splash: () => { playTone(320, 0.16, 'sine', 0.07, 180); }
+  };
+
+  // --- Items & Catalog ---
+  const ITEMS = {
+    apple:       { name: 'Crisp Apple',       icon: '🍎', sell: 8,  hunger: 18 },
+    sandwich:    { name: 'Camp Sandwich',     icon: '🥪', sell: 14, hunger: 32 },
+    hotdog:      { name: 'Grilled Hot Dog',   icon: '🌭', sell: 16, hunger: 35 },
+    soda:        { name: 'Root Beer',         icon: '🥤', sell: 10, hunger: 16 },
+    berrypie:    { name: 'Ranger Berry Pie',  icon: '🥧', sell: 35, hunger: 60 },
+    smore_ok:    { name: 'Toasted S\'more',   icon: '🍡', sell: 14, hunger: 28 },
+    smore_perf:  { name: 'Perfect S\'more',   icon: '✨', sell: 28, hunger: 50 },
+    bass:        { name: 'Pine Bass',         icon: '🐟', sell: 18, hunger: 25 },
+    trout:       { name: 'Rainbow Trout',     icon: '🐠', sell: 24, hunger: 30 },
+    salmon:      { name: 'Silver Salmon',     icon: '🍣', sell: 38, hunger: 42 },
+    goldcarp:    { name: 'Golden Carp',       icon: '🐡', sell: 65, hunger: 55 }
+  };
+
+  const SHOP_UPGRADES = [
+    { id: 'disguise', name: 'Camper Disguise', icon: '🧢', price: 40, desc: 'Press C to blend in with campers & Rangers (unless caught stealing!).' },
+    { id: 'rod',      name: 'Fishing Rod',     icon: '🎣', price: 35, desc: 'Unlocks the Pine Pond fishing dock mini-game.' },
+    { id: 'lockpick', name: 'Lockpick Kit',    icon: '🗝️', price: 45, desc: 'Slows the Ranger Safe dial and widens the sweet spot.' },
+    { id: 'shoes',    name: 'Running Shoes',   icon: '👟', price: 50, desc: '+40% faster sprint speed to outrun Rangers.' },
+    { id: 'bag',      name: 'Bigger Backpack', icon: '🎒', price: 60, desc: 'Doubles backpack capacity from 8 to 16 items.' }
+  ];
+
+  const MISSION_DEFS = [
+    { id: 'steal_1',     title: 'First Midnight Snack',  desc: 'Raid any campsite cooler or picnic table.',           reward: 25, check: s => s.stats.stolen >= 1 },
+    { id: 'sell_3',      title: 'Bear\'s Best Customer', desc: 'Sell 3 snacks or fish to the Bear.',                  reward: 30, check: s => s.stats.sold >= 3 },
+    { id: 'disguise',    title: 'Master of Disguise',    desc: 'Buy the Camper Disguise & put it on (C).',            reward: 35, check: s => s.stats.disguisedOnce },
+    { id: 'smore_perf',  title: 'S\'more Perfection',    desc: 'Roast a Perfect S\'more at any lit campfire.',        reward: 45, check: s => s.stats.perfectSmores >= 1 },
+    { id: 'fish_2',      title: 'Gone Fishin\'',         desc: 'Catch 2 fish at the Pine Pond dock.',                 reward: 40, check: s => s.stats.fishCaught >= 2 },
+    { id: 'bush_escape', title: 'Bush Ninja',            desc: 'Escape a Ranger chase by hiding in a bush.',          reward: 50, check: s => s.stats.bushEscapes >= 1 },
+    { id: 'golf_par',    title: 'Par for the Sasquatch', desc: 'Finish 3-hole Mini-Golf at or under Par 9.',          reward: 60, check: s => s.stats.bestGolf !== null && s.stats.bestGolf <= 9 },
+    { id: 'safe_crack',  title: 'The Ranger Heist',      desc: 'Crack the Ranger Station Safe without getting caught.', reward: 80, check: s => s.stats.safesCracked >= 1 },
+    { id: 'rare_fish',   title: 'Golden Catch',          desc: 'Catch a Silver Salmon or Golden Carp.',               reward: 75, check: s => s.stats.rareFish >= 1 },
+    { id: 'legend',      title: 'Campground Legend',     desc: 'Complete 8 missions & own all 5 Raccoon upgrades.',   reward: 150, check: s => countDoneMissions(s, 'legend') >= 8 && Object.values(s.upgrades).every(Boolean) }
+  ];
+
+  const DUCK_CRAVINGS = ['apple', 'sandwich', 'hotdog', 'smore_perf', 'bass', 'trout'];
+
+  // --- Game State ---
+  let gameState = 'START'; // START, PLAYING, MODAL, MINIGAME
+  let state = createDefaultState();
+
+  function createDefaultState() {
+    return {
+      day: 1,
+      timeMin: 8 * 60, // 8:00 AM
+      coins: 25,
+      hunger: 100,
+      bag: ['apple'],
+      disguiseOn: false,
+      upgrades: { disguise: false, rod: false, lockpick: false, shoes: false, bag: false },
+      claimedMissions: {},
+      duckQuest: { item: 'sandwich', completed: false, reward: 35 },
+      safeLootedToday: false,
+      stats: {
+        stolen: 0, sold: 0, disguisedOnce: false, perfectSmores: 0,
+        fishCaught: 0, rareFish: 0, bushEscapes: 0, bestGolf: null,
+        safesCracked: 0, duckDone: 0
+      },
+      lastSaved: null
+    };
+  }
+
+  function countDoneMissions(s, excludeId = null) {
+    return MISSION_DEFS.filter(m => m.id !== excludeId && (s.claimedMissions[m.id] || m.check(s))).length;
+  }
+
+  function maxBagSize() { return state.upgrades.bag ? 16 : 8; }
+
+  // --- World Entities ---
+  const player = { x: 260, y: 690, vx: 0, vy: 0, r: 16, facing: 0, hidden: false, stepTimer: 0 };
+  const camera = { x: 0, y: 0 };
+
+  const buildings = [
+    { id: 'cabin',   x: 110, y: 580, w: 130, h: 100, color: '#6b4423', roof: '#4a2c15', label: 'Sasquatch Cabin', doorX: 175, doorY: 690 },
+    { id: 'ranger',  x: 190, y: 120, w: 170, h: 110, color: '#4c5b43', roof: '#2f3d28', label: 'Ranger Station',  doorX: 275, doorY: 242 },
+    { id: 'golfhut', x: 1470, y: 140, w: 135, h: 90, color: '#396b4d', roof: '#234a32', label: 'Mini-Golf Booth', doorX: 1538, doorY: 242 }
+  ];
+
+  const pond = { x: 760, y: 1030, rx: 220, ry: 125 };
+  const dock = { x: 725, y: 880, w: 70, h: 95 };
+
+  const npcs = [
+    { id: 'raccoon', name: 'Raccoon Shop', x: 315, y: 650, r: 16, color: '#7a7d85', icon: '🦝' },
+    { id: 'bear',    name: 'Bear Den',     x: 245, y: 1100, r: 22, color: '#5c3a21', icon: '🐻' },
+    { id: 'duck',    name: 'Hungry Duck',  x: 655, y: 925, r: 14, color: '#f2c94c', icon: '🦆' },
+    { id: 'golfpro', name: 'Golf Pro Fox', x: 1538, y: 268, r: 16, color: '#d96b27', icon: '🦊' }
+  ];
+
+  const safeSpot = { x: 275, y: 256, r: 22, label: 'Ranger Safe' };
+
+  const bushes = [
+    { x: 430, y: 550, r: 26 }, { x: 520, y: 310, r: 26 }, { x: 380, y: 290, r: 26 },
+    { x: 750, y: 420, r: 26 }, { x: 960, y: 300, r: 26 }, { x: 1120, y: 530, r: 26 },
+    { x: 1380, y: 440, r: 26 }, { x: 1220, y: 840, r: 26 }, { x: 890, y: 740, r: 26 },
+    { x: 540, y: 830, r: 26 }, { x: 1580, y: 710, r: 26 }, { x: 1440, y: 980, r: 26 }
+  ];
+
+  const trees = [];
+  (function generateTrees() {
+    const spots = [
+      [80,90],[140,80],[440,80],[610,90],[820,80],[1080,90],[1290,85],[1740,110],[1820,240],
+      [1810,470],[1820,690],[1800,950],[1780,1180],[1560,1240],[1260,1240],[1020,1250],
+      [480,1230],[110,1210],[80,980],[75,780],[85,430],[80,260],[470,440],[1310,270],
+      [1350,620],[1660,460],[1650,940],[450,980],[1070,1040]
+    ];
+    spots.forEach(([x, y], i) => trees.push({ x, y, r: 26 + (i % 3) * 5 }));
+  })();
+
+  let campsites = [];
+  let campers = [];
+  let rangers = [];
+
+  function initCampgroundWorld() {
+    const siteCoords = [
+      { x: 640, y: 260 }, { x: 1040, y: 250 },
+      { x: 660, y: 590 }, { x: 1090, y: 630 },
+      { x: 1440, y: 610 }, { x: 1350, y: 1010 }
+    ];
+    const lootPool = ['apple', 'sandwich', 'hotdog', 'soda'];
+    campsites = siteCoords.map((c, idx) => ({
+      id: idx,
+      x: c.x, y: c.y,
+      tent: { x: c.x - 58, y: c.y - 42, w: 66, h: 52, color: ['#d9534f','#3b82f6','#e69f00','#8b5cf6','#10b981','#ec4899'][idx] },
+      fire: { x: c.x + 28, y: c.y + 10 },
+      cooler: {
+        x: c.x - 30, y: c.y + 38,
+        loot: [
+          lootPool[(idx + state.day) % lootPool.length],
+          lootPool[(idx * 2 + 1 + state.day) % lootPool.length]
+        ]
+      }
+    }));
+
+    campers = campsites.map((s, idx) => ({
+      siteId: idx,
+      x: s.x + 55, y: s.y - 10,
+      homeX: s.x + 15, homeY: s.y + 5,
+      tx: s.x + 40, ty: s.y + 20,
+      wait: 1 + idx * 0.4,
+      color: ['#f97316','#38bdf8','#a855f7','#22c55e','#f43f5e','#eab308'][idx],
+      panicTimer: 0
+    }));
+
+    rangers = [
+      {
+        x: 420, y: 270, speed: 95, chaseSpeed: 162, angle: 0,
+        waypoints: [{ x: 390, y: 270 }, { x: 900, y: 390 }, { x: 900, y: 740 }, { x: 430, y: 740 }],
+        wpIdx: 0, state: 'PATROL', alertTimer: 0, searchTimer: 0, lastSeenX: 0, lastSeenY: 0
+      },
+      {
+        x: 1260, y: 420, speed: 95, chaseSpeed: 162, angle: Math.PI,
+        waypoints: [{ x: 1260, y: 370 }, { x: 1260, y: 890 }, { x: 870, y: 830 }, { x: 870, y: 410 }],
+        wpIdx: 0, state: 'PATROL', alertTimer: 0, searchTimer: 0, lastSeenX: 0, lastSeenY: 0
+      }
+    ];
+  }
+
+  // --- Save / Load ---
+  function saveGame(showBadge = true) {
+    try {
+      state.lastSaved = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      localStorage.setItem(SAVE_KEY, JSON.stringify(state));
+      if (showBadge) {
+        const badge = document.getElementById('saveBadge');
+        badge.style.opacity = '1';
+        clearTimeout(saveGame._t);
+        saveGame._t = setTimeout(() => { badge.style.opacity = '0'; }, 1800);
+      }
+    } catch (_) {}
+  }
+
+  function loadSavedState() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed.day !== 'number') return null;
+      const base = createDefaultState();
+      return {
+        ...base,
+        ...parsed,
+        upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
+        stats: { ...base.stats, ...(parsed.stats || {}) },
+        duckQuest: { ...base.duckQuest, ...(parsed.duckQuest || {}) },
+        claimedMissions: { ...(parsed.claimedMissions || {}) }
+      };
+    } catch (_) { return null; }
+  }
+
+  function refreshStartScreen() {
+    const saved = loadSavedState();
+    const sum = document.getElementById('saveSummary');
+    const playBtn = document.getElementById('btnPlay');
+    const newBtn = document.getElementById('btnNewGame');
+    if (saved) {
+      const done = countDoneMissions(saved);
+      sum.style.display = 'block';
+      sum.innerHTML = `💾 <b>Saved Adventure Found:</b> Day ${saved.day} · 🪙 ${saved.coins} Coins · 📋 ${done}/${MISSION_DEFS.length} Missions` +
+        (saved.lastSaved ? ` · Last saved ${saved.lastSaved}` : '');
+      playBtn.textContent = 'Continue Adventure';
+      newBtn.style.display = 'inline-block';
+    } else {
+      sum.style.display = 'none';
+      playBtn.textContent = 'Play Now';
+      newBtn.style.display = 'none';
+    }
+  }
+
+  // --- Toast & HUD ---
+  let toastTimer = null;
+  function showToast(msg, dur = 2400) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.style.opacity = '0'; }, dur);
+  }
+
+  function formatTime(mins) {
+    const m = Math.floor(mins) % (24 * 60);
+    let h = Math.floor(m / 60);
+    const mm = String(m % 60).padStart(2, '0');
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return `${h}:${mm} ${ampm}`;
+  }
+
+  function updateHUD() {
+    const isNight = state.timeMin >= 19 * 60 || state.timeMin < 6 * 60;
+    document.getElementById('hudDay').textContent = `${isNight ? '🌙' : '☀️'} Day ${state.day} · ${formatTime(state.timeMin)}`;
+    document.getElementById('hudCoins').textContent = `🪙 ${state.coins}`;
+    const bar = document.getElementById('hungerBar');
+    bar.style.width = `${Math.max(0, Math.min(100, state.hunger))}%`;
+    bar.style.background = state.hunger < 25 ? '#e85d5d' : (state.hunger < 55 ? '#f4b942' : '#6cd47f');
+    document.getElementById('hudDisguise').textContent = player.hidden
+      ? '🌿 Hidden'
+      : (state.disguiseOn ? '🧢 Disguised' : '🐾 Wild');
+    document.getElementById('btnDisguise').classList.toggle('active', state.disguiseOn);
+    const done = countDoneMissions(state);
+    document.getElementById('btnMissions').textContent = `📋 Missions ${done}/${MISSION_DEFS.length} (Q)`;
+    document.getElementById('btnBag').textContent = `🎒 Bag ${state.bag.length}/${maxBagSize()} (B)`;
+    const chasing = rangers.some(r => r.state === 'CHASE');
+    document.getElementById('alertBanner').style.display = chasing ? 'block' : 'none';
+  }
+
+  function checkMissionRewards() {
+    let newlyDone = 0;
+    for (const m of MISSION_DEFS) {
+      if (!state.claimedMissions[m.id] && m.check(state)) {
+        state.claimedMissions[m.id] = true;
+        state.coins += m.reward;
+        newlyDone++;
+        sfx.win();
+        showToast(`🏆 Mission Complete: ${m.title}! (+${m.reward} coins)`, 3200);
+      }
+    }
+    if (newlyDone > 0) {
+      updateHUD();
+      saveGame(true);
+    }
+  }
+
+  function addItemToBag(itemId) {
+    if (state.bag.length >= maxBagSize()) {
+      showToast('🎒 Backpack is full! Eat or sell items to Bear.');
+      return false;
+    }
+    state.bag.push(itemId);
+    updateHUD();
+    return true;
+  }
+
+  // --- Modals ---
+  const uiModal = document.getElementById('uiModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+
+  function openModal(title, html, onBind) {
+    gameState = 'MODAL';
+    clearKeys();
+    modalTitle.textContent = title;
+    modalBody.innerHTML = html;
+    uiModal.style.display = 'flex';
+    if (onBind) onBind(modalBody);
+  }
+
+  function closeModal() {
+    uiModal.style.display = 'none';
+    if (gameState === 'MODAL') {
+      gameState = 'PLAYING';
+      canvas.focus();
+    }
+  }
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  uiModal.addEventListener('click', e => { if (e.target === uiModal) closeModal(); });
+
+  function openBagModal() {
+    const counts = {};
+    state.bag.forEach(id => counts[id] = (counts[id] || 0) + 1);
+    const keys = Object.keys(counts);
+    let html = `<p style="margin-top:0;color:var(--muted);">Capacity: <b>${state.bag.length} / ${maxBagSize()}</b> · Eat snacks to restore hunger, or sell them to Bear!</p>`;
+    if (!keys.length) {
+      html += `<p style="text-align:center;padding:20px;color:var(--muted);">Your backpack is empty. Raid coolers, roast marshmallows, or go fishing!</p>`;
+    } else {
+      keys.forEach(id => {
+        const it = ITEMS[id];
+        html += `<div class="item-row">
+          <div class="item-info">
+            <strong>${it.icon} ${it.name} ×${counts[id]}</strong>
+            <span>Restores +${it.hunger} Hunger · Sells for ${it.sell} coins</span>
+          </div>
+          <button class="small-btn green" data-eat="${id}">Eat</button>
+        </div>`;
+      });
+    }
+    openModal('🎒 Sasquatch Backpack', html, body => {
+      body.querySelectorAll('[data-eat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.eat;
+          const idx = state.bag.indexOf(id);
+          if (idx >= 0) {
+            state.bag.splice(idx, 1);
+            state.hunger = Math.min(100, state.hunger + ITEMS[id].hunger);
+            sfx.pickup();
+            showToast(`Yum! Ate ${ITEMS[id].name} (+${ITEMS[id].hunger} hunger)`);
+            updateHUD();
+            saveGame(false);
+            openBagModal();
+          }
+        });
+      });
+    });
+  }
+
+  function openShopModal() {
+    let html = `<p style="margin-top:0;color:var(--muted);">🦝 Raccoon: "Shiny coins for shiny gear! You have <b>🪙 ${state.coins}</b>."</p>`;
+    SHOP_UPGRADES.forEach(u => {
+      const owned = !!state.upgrades[u.id];
+      const canBuy = !owned && state.coins >= u.price;
+      html += `<div class="item-row ${owned ? 'done' : ''}">
+        <div class="item-info">
+          <strong>${u.icon} ${u.name}</strong>
+          <span>${u.desc}</span>
+        </div>
+        <button class="small-btn" data-buy="${u.id}" ${owned || !canBuy ? 'disabled' : ''}>
+          ${owned ? 'Owned ✓' : `Buy (${u.price}c)`}
+        </button>
+      </div>`;
+    });
+    openModal('🦝 Raccoon\'s Upgrade Shop', html, body => {
+      body.querySelectorAll('[data-buy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = SHOP_UPGRADES.find(x => x.id === btn.dataset.buy);
+          if (!u || state.upgrades[u.id] || state.coins < u.price) return;
+          state.coins -= u.price;
+          state.upgrades[u.id] = true;
+          sfx.coin();
+          showToast(`Bought ${u.name}!`);
+          checkMissionRewards();
+          updateHUD();
+          saveGame(true);
+          openShopModal();
+        });
+      });
+    });
+  }
+
+  function openBearModal() {
+    const counts = {};
+    state.bag.forEach(id => counts[id] = (counts[id] || 0) + 1);
+    const keys = Object.keys(counts);
+    let totalVal = state.bag.reduce((sum, id) => sum + (ITEMS[id]?.sell || 0), 0);
+    let html = `<p style="margin-top:0;color:var(--muted);">🐻 Bear: "Got snacks or fish? I'll pay top coin!" · Your Coins: <b>🪙 ${state.coins}</b></p>`;
+    if (keys.length) {
+      html += `<div style="margin-bottom:12px;"><button class="small-btn green" id="sellAllBtn">Sell Everything (+${totalVal} coins)</button></div>`;
+      keys.forEach(id => {
+        const it = ITEMS[id];
+        html += `<div class="item-row">
+          <div class="item-info">
+            <strong>${it.icon} ${it.name} ×${counts[id]}</strong>
+            <span>${it.sell} coins each</span>
+          </div>
+          <button class="small-btn" data-sell="${id}">Sell 1 (+${it.sell}c)</button>
+        </div>`;
+      });
+    } else {
+      html += `<p style="text-align:center;padding:18px;color:var(--muted);">No snacks or fish to sell right now.</p>`;
+    }
+    openModal('🐻 Bear\'s Snack Den', html, body => {
+      const sellAll = body.querySelector('#sellAllBtn');
+      if (sellAll) {
+        sellAll.addEventListener('click', () => {
+          const n = state.bag.length;
+          state.coins += totalVal;
+          state.stats.sold += n;
+          state.bag = [];
+          sfx.coin();
+          showToast(`Sold ${n} items to Bear for +${totalVal} coins!`);
+          checkMissionRewards();
+          updateHUD();
+          saveGame(true);
+          openBearModal();
+        });
+      }
+      body.querySelectorAll('[data-sell]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.sell;
+          const idx = state.bag.indexOf(id);
+          if (idx >= 0) {
+            state.bag.splice(idx, 1);
+            state.coins += ITEMS[id].sell;
+            state.stats.sold += 1;
+            sfx.coin();
+            checkMissionRewards();
+            updateHUD();
+            saveGame(true);
+            openBearModal();
+          }
+        });
+      });
+    });
+  }
+
+  function openDuckModal() {
+    const dq = state.duckQuest;
+    const item = ITEMS[dq.item];
+    const hasItem = state.bag.includes(dq.item);
+    let html = '';
+    if (dq.completed) {
+      html = `<p>🦆 Hungry Duck: "Quack! That was delicious! Sleep in your cabin and visit me tomorrow for a new request."</p>
+      <p style="color:var(--muted);font-size:13px;">Daily Duck Quests Completed: <b>${state.stats.duckDone}</b></p>`;
+    } else {
+      html = `<p>🦆 Hungry Duck: "Quack! Today I'm really craving a <b>${item.icon} ${item.name}</b>! Bring me one for <b>🪙 ${dq.reward} coins</b>!"</p>
+      <div class="item-row">
+        <div class="item-info">
+          <strong>Daily Craving: ${item.icon} ${item.name}</strong>
+          <span>Reward: +${dq.reward} coins (Sleep to refresh tomorrow)</span>
+        </div>
+        <button class="small-btn green" id="giveDuckBtn" ${hasItem ? '' : 'disabled'}>
+          ${hasItem ? 'Give to Duck' : 'Need Item'}
+        </button>
+      </div>`;
+    }
+    openModal('🦆 Hungry Duck\'s Daily Quest', html, body => {
+      const btn = body.querySelector('#giveDuckBtn');
+      if (btn && hasItem) {
+        btn.addEventListener('click', () => {
+          const idx = state.bag.indexOf(dq.item);
+          if (idx >= 0) {
+            state.bag.splice(idx, 1);
+            state.coins += dq.reward;
+            dq.completed = true;
+            state.stats.duckDone += 1;
+            sfx.win();
+            showToast(`🦆 Duck loved the ${item.name}! (+${dq.reward} coins)`);
+            checkMissionRewards();
+            updateHUD();
+            saveGame(true);
+            openDuckModal();
+          }
+        });
+      }
+    });
+  }
+
+  function openMissionsModal() {
+    const doneCount = countDoneMissions(state);
+    let html = `<p style="margin-top:0;color:var(--muted);">Completed <b>${doneCount} / ${MISSION_DEFS.length}</b> missions · Best Mini-Golf: <b>${state.stats.bestGolf ?? '—'}</b> · Safes Cracked: <b>${state.stats.safesCracked}</b></p>`;
+    MISSION_DEFS.forEach(m => {
+      const done = !!state.claimedMissions[m.id];
+      html += `<div class="item-row ${done ? 'done' : ''}">
+        <div class="item-info">
+          <strong>${done ? '✅' : '⬜'} ${m.title}</strong>
+          <span>${m.desc}</span>
+        </div>
+        <span style="font-weight:800;color:${done ? 'var(--accent-2)' : 'var(--accent)'};white-space:nowrap;">
+          ${done ? 'Done' : `+${m.reward}c`}
+        </span>
+      </div>`;
+    });
+    openModal('📋 Sasquatch Mission Log', html);
+  }
+
+  function sleepInCabin() {
+    state.day += 1;
+    state.timeMin = 7 * 60 + 30;
+    state.hunger = Math.max(state.hunger, 85);
+    state.safeLootedToday = false;
+    const nextItem = DUCK_CRAVINGS[(state.day + Math.floor(Math.random() * DUCK_CRAVINGS.length)) % DUCK_CRAVINGS.length];
+    state.duckQuest = { item: nextItem, completed: false, reward: nextItem === 'smore_perf' ? 50 : 35 };
+    initCampgroundWorld();
+    player.x = 240; player.y = 700;
+    sfx.win();
+    showToast(`🌅 Day ${state.day} begins! Coolers, Ranger Safe & Duck Quest refreshed.`, 3000);
+    updateHUD();
+    saveGame(true);
+  }
+
+  // ==========================================================
+  // MINI-GAMES ENGINE (Fishing, Marshmallow, Mini-Golf, Safe)
+  // ==========================================================
+  const mgModal = document.getElementById('minigameModal');
+  const mgTitle = document.getElementById('mgTitle');
+  const mgHint = document.getElementById('mgHint');
+  const mgActionBtn = document.getElementById('mgActionBtn');
+  let activeMG = null;
+
+  function openMinigame(type) {
+    gameState = 'MINIGAME';
+    clearKeys();
+    mgModal.style.display = 'flex';
+    if (type === 'fishing') startFishingMG();
+    else if (type === 'marshmallow') startMarshmallowMG();
+    else if (type === 'golf') startGolfMG();
+    else if (type === 'safe') startSafeMG();
+  }
+
+  function closeMinigame() {
+    activeMG = null;
+    mgModal.style.display = 'none';
+    if (gameState === 'MINIGAME') {
+      gameState = 'PLAYING';
+      canvas.focus();
+    }
+  }
+  document.getElementById('mgClose').addEventListener('click', closeMinigame);
+
+  // --- 1. PINE POND FISHING ---
+  function startFishingMG() {
+    mgTitle.textContent = '🎣 Pine Pond Fishing';
+    mgHint.textContent = 'Wait for the bobber to dip, then press Space / Click when the slider hits the green zone!';
+    mgActionBtn.textContent = 'Cast / Reel (Space)';
+    const pool = [
+      { id: 'bass', w: 42, speed: 2.3, zoneW: 110 },
+      { id: 'trout', w: 30, speed: 3.1, zoneW: 88 },
+      { id: 'salmon', w: 18, speed: 3.9, zoneW: 72 },
+      { id: 'goldcarp', w: 10, speed: 4.8, zoneW: 56 }
+    ];
+    let r = Math.random() * 100, chosen = pool[0];
+    for (const p of pool) { r -= p.w; if (r <= 0) { chosen = p; break; } }
+
+    activeMG = {
+      type: 'fishing',
+      phase: 'WAIT', // WAIT -> REEL -> DONE
+      waitTimer: 1.0 + Math.random() * 1.4,
+      fish: chosen,
+      cursor: 0, dir: 1,
+      zoneX: 140 + Math.random() * (240 - chosen.zoneW),
+      resultMsg: '',
+      actionDown() {
+        if (this.phase === 'WAIT') {
+          sfx.fail();
+          this.phase = 'DONE';
+          this.resultMsg = 'Too early! Scared the fish away.';
+        } else if (this.phase === 'REEL') {
+          const cx = 60 + this.cursor * 400;
+          if (cx >= this.zoneX && cx <= this.zoneX + this.fish.zoneW) {
+            sfx.win();
+            const it = ITEMS[this.fish.id];
+            addItemToBag(this.fish.id);
+            state.stats.fishCaught += 1;
+            if (this.fish.id === 'salmon' || this.fish.id === 'goldcarp') state.stats.rareFish += 1;
+            this.resultMsg = `Caught ${it.icon} ${it.name}! (Worth ${it.sell}c)`;
+            checkMissionRewards();
+            saveGame(true);
+          } else {
+            sfx.fail();
+            this.resultMsg = 'Missed the hook! Try again.';
+          }
+          this.phase = 'DONE';
+        } else if (this.phase === 'DONE') {
+          startFishingMG();
+        }
+      },
+      update(dt) {
+        if (this.phase === 'WAIT') {
+          this.waitTimer -= dt;
+          if (this.waitTimer <= 0) {
+            this.phase = 'REEL';
+            sfx.splash();
+          }
+        } else if (this.phase === 'REEL') {
+          this.cursor += dt * this.fish.speed * 0.55 * this.dir;
+          if (this.cursor >= 1) { this.cursor = 1; this.dir = -1; }
+          if (this.cursor <= 0) { this.cursor = 0; this.dir = 1; }
+        }
+      },
+      render(c) {
+        c.fillStyle = '#1b5e7a';
+        c.fillRect(0, 0, 520, 310);
+        // Water ripples
+        c.strokeStyle = 'rgba(255,255,255,0.14)';
+        for (let i = 0; i < 4; i++) {
+          c.beginPath();
+          c.ellipse(260, 125, 35 + i * 28, 12 + i * 9, 0, 0, Math.PI * 2);
+          c.stroke();
+        }
+        // Bobber
+        const dip = this.phase === 'REEL' ? 12 + Math.sin(performance.now() * 0.03) * 5 : Math.sin(performance.now() * 0.005) * 3;
+        c.fillStyle = '#ef4444';
+        c.beginPath(); c.arc(260, 118 + dip, 12, Math.PI, 0); c.fill();
+        c.fillStyle = '#fff';
+        c.beginPath(); c.arc(260, 118 + dip, 12, 0, Math.PI); c.fill();
+
+        c.fillStyle = '#fff'; c.font = 'bold 18px sans-serif'; c.textAlign = 'center';
+        if (this.phase === 'WAIT') {
+          c.fillText('Waiting for a bite...', 260, 55);
+        } else if (this.phase === 'REEL') {
+          c.fillStyle = '#fde047';
+          c.fillText('BITE! PRESS SPACE / CLICK IN THE GREEN ZONE!', 260, 55);
+          // Timing bar
+          c.fillStyle = '#10212b';
+          drawRoundRect(c, 60, 215, 400, 32, 10); c.fill();
+          c.fillStyle = '#22c55e';
+          drawRoundRect(c, this.zoneX, 215, this.fish.zoneW, 32, 8); c.fill();
+          const cx = 60 + this.cursor * 400;
+          c.fillStyle = '#fff';
+          c.fillRect(cx - 4, 207, 8, 48);
+        } else {
+          c.fillStyle = '#fde047';
+          c.fillText(this.resultMsg, 260, 225);
+          c.fillStyle = '#cbd5e1'; c.font = '14px sans-serif';
+          c.fillText('Press Space / Click to cast again, or X to exit.', 260, 258);
+        }
+      }
+    };
+  }
+
+  // --- 2. CAMPFIRE MARSHMALLOW ROAST ---
+  function startMarshmallowMG() {
+    mgTitle.textContent = '🔥 Campfire Marshmallow Roast';
+    mgHint.textContent = 'HOLD Space or Mouse/Button to toast near the fire. Release to stop! Aim for 65%–85% Golden Brown.';
+    mgActionBtn.textContent = 'Hold to Roast';
+    activeMG = {
+      type: 'marshmallow',
+      heat: 0, // 0..100
+      holding: false,
+      started: false,
+      done: false,
+      msg: '',
+      actionDown() {
+        if (this.done) { startMarshmallowMG(); return; }
+        this.holding = true;
+        this.started = true;
+      },
+      actionUp() {
+        if (!this.holding || this.done) return;
+        this.holding = false;
+        this.done = true;
+        if (this.heat >= 65 && this.heat <= 85) {
+          sfx.win();
+          addItemToBag('smore_perf');
+          state.stats.perfectSmores += 1;
+          this.msg = '✨ PERFECT GOLDEN S\'MORE! (+28c value / +50 hunger)';
+          checkMissionRewards();
+          saveGame(true);
+        } else if (this.heat >= 35 && this.heat < 65) {
+          sfx.pickup();
+          addItemToBag('smore_ok');
+          this.msg = '🍡 Toasted S\'more! Tasty, but try holding a bit longer.';
+          saveGame(true);
+        } else if (this.heat > 85) {
+          sfx.fail();
+          this.msg = '💨 Burnt to a crisp! Too close to the flames!';
+        } else {
+          sfx.fail();
+          this.msg = '❄️ Still raw! Hold longer next time.';
+        }
+      },
+      update(dt) {
+        if (this.holding && !this.done) {
+          const rate = 34 + (this.heat * 0.35);
+          this.heat = Math.min(100, this.heat + rate * dt);
+          if (this.heat >= 100) this.actionUp();
+        }
+      },
+      render(c) {
+        c.fillStyle = '#1d1410';
+        c.fillRect(0, 0, 520, 310);
+        // Fire glow
+        const g = c.createRadialGradient(260, 240, 10, 260, 240, 140);
+        g.addColorStop(0, 'rgba(255,140,30,0.65)');
+        g.addColorStop(1, 'rgba(255,80,10,0)');
+        c.fillStyle = g; c.fillRect(0, 0, 520, 310);
+        // Logs & flames
+        c.fillStyle = '#5c3317';
+        c.fillRect(215, 255, 90, 16);
+        const flicker = Math.sin(performance.now() * 0.02) * 8;
+        c.fillStyle = '#f97316';
+        c.beginPath(); c.moveTo(225, 258); c.quadraticCurveTo(260, 155 + flicker, 295, 258); c.fill();
+        c.fillStyle = '#fde047';
+        c.beginPath(); c.moveTo(240, 258); c.quadraticCurveTo(260, 190 - flicker, 280, 258); c.fill();
+
+        // Stick & marshmallow
+        const my = this.holding ? 182 : 122;
+        c.strokeStyle = '#9a6b3e'; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(70, my - 10); c.lineTo(255, my); c.stroke();
+        // Color shifts white -> golden -> burnt
+        let mCol = '#fff7ed';
+        if (this.heat > 85) mCol = '#291d18';
+        else if (this.heat >= 65) mCol = '#d98a2b';
+        else if (this.heat >= 35) mCol = '#f3d19c';
+        c.fillStyle = mCol;
+        drawRoundRect(c, 244, my - 15, 32, 30, 8); c.fill();
+
+        // Roast meter
+        c.fillStyle = '#2b2420';
+        drawRoundRect(c, 60, 34, 400, 26, 8); c.fill();
+        // Golden target zone (65..85)
+        c.fillStyle = 'rgba(244, 185, 66, 0.45)';
+        c.fillRect(60 + 400 * 0.65, 34, 400 * 0.20, 26);
+        // Fill
+        c.fillStyle = this.heat > 85 ? '#ef4444' : (this.heat >= 65 ? '#f59e0b' : '#fef3c7');
+        drawRoundRect(c, 60, 34, 400 * (this.heat / 100), 26, 8); c.fill();
+
+        c.fillStyle = '#fff'; c.font = 'bold 14px sans-serif'; c.textAlign = 'center';
+        c.fillText(this.done ? this.msg : (this.holding ? 'Toasting... Release in the Gold Zone!' : 'Hold Space or Button to Roast'), 260, 86);
+        if (this.done) {
+          c.fillStyle = '#cbd5e1'; c.font = '13px sans-serif';
+          c.fillText('Press Space / Click to roast another marshmallow.', 260, 294);
+        }
+      }
+    };
+  }
+
+  // --- 3. PINEWOOD 3-HOLE MINI-GOLF ---
+  const GOLF_HOLES = [
+    { par: 3, start: { x: 80, y: 155 }, cup: { x: 440, y: 155 }, walls: [{ x: 245, y: 85, w: 26, h: 120 }], sand: [{ x: 310, y: 190, r: 34 }] },
+    { par: 3, start: { x: 75, y: 245 }, cup: { x: 445, y: 70 },  walls: [{ x: 185, y: 110, w: 26, h: 165 }, { x: 315, y: 35, w: 26, h: 165 }], sand: [{ x: 255, y: 150, r: 28 }] },
+    { par: 3, start: { x: 75, y: 75 },  cup: { x: 445, y: 235 }, walls: [{ x: 170, y: 30, w: 24, h: 155 }, { x: 280, y: 145, w: 125, h: 24 }], sand: [{ x: 120, y: 215, r: 32 }, { x: 375, y: 95, r: 30 }] }
+  ];
+
+  function startGolfMG() {
+    mgTitle.textContent = '⛳ Pinewood 3-Hole Mini-Golf (Par 9)';
+    mgHint.textContent = 'Move mouse (or Left/Right arrows) to aim. Hold/Release Space or Click to putt!';
+    mgActionBtn.textContent = 'Hold to Putt';
+
+    const g = {
+      type: 'golf',
+      holeIdx: 0,
+      strokes: 0,
+      totalStrokes: 0,
+      ball: { x: 80, y: 155, vx: 0, vy: 0, r: 8 },
+      angle: 0,
+      charging: false,
+      power: 0,
+      pDir: 1,
+      finished: false,
+      msg: '',
+      loadHole(i) {
+        const h = GOLF_HOLES[i];
+        this.holeIdx = i;
+        this.strokes = 0;
+        this.ball = { x: h.start.x, y: h.start.y, vx: 0, vy: 0, r: 8 };
+        this.angle = Math.atan2(h.cup.y - h.start.y, h.cup.x - h.start.x);
+        this.charging = false; this.power = 0;
+      },
+      isMoving() { return Math.hypot(this.ball.vx, this.ball.vy) > 4; },
+      actionDown() {
+        if (this.finished) { startGolfMG(); return; }
+        if (this.isMoving()) return;
+        this.charging = true;
+        this.power = 0.08;
+        this.pDir = 1;
+      },
+      actionUp() {
+        if (!this.charging || this.finished) return;
+        this.charging = false;
+        const spd = 120 + this.power * 430;
+        this.ball.vx = Math.cos(this.angle) * spd;
+        this.ball.vy = Math.sin(this.angle) * spd;
+        this.strokes += 1;
+        this.totalStrokes += 1;
+        sfx.hit();
+      },
+      onMouseMove(mx, my) {
+        if (this.finished || this.isMoving() || this.charging) return;
+        this.angle = Math.atan2(my - this.ball.y, mx - this.ball.x);
+      },
+      update(dt) {
+        if (this.finished) return;
+        if (!this.isMoving() && !this.charging) {
+          if (keys['ArrowLeft'] || keys['KeyA']) this.angle -= 2.2 * dt;
+          if (keys['ArrowRight'] || keys['KeyD']) this.angle += 2.2 * dt;
+        }
+        if (this.charging) {
+          this.power += dt * 1.45 * this.pDir;
+          if (this.power >= 1) { this.power = 1; this.pDir = -1; }
+          if (this.power <= 0.08) { this.power = 0.08; this.pDir = 1; }
+        }
+        const h = GOLF_HOLES[this.holeIdx];
+        const b = this.ball;
+        b.x += b.vx * dt;
+        b.y += b.vy * dt;
+
+        // Border bounce
+        const pad = 26;
+        if (b.x - b.r < pad) { b.x = pad + b.r; b.vx = Math.abs(b.vx) * 0.85; sfx.hit(); }
+        if (b.x + b.r > 520 - pad) { b.x = 520 - pad - b.r; b.vx = -Math.abs(b.vx) * 0.85; sfx.hit(); }
+        if (b.y - b.r < pad) { b.y = pad + b.r; b.vy = Math.abs(b.vy) * 0.85; sfx.hit(); }
+        if (b.y + b.r > 310 - pad) { b.y = 310 - pad - b.r; b.vy = -Math.abs(b.vy) * 0.85; sfx.hit(); }
+
+        // Wall obstacles
+        for (const w of h.walls) {
+          const cx = Math.max(w.x, Math.min(b.x, w.x + w.w));
+          const cy = Math.max(w.y, Math.min(b.y, w.y + w.h));
+          const dx = b.x - cx, dy = b.y - cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist < b.r) {
+            if (Math.abs(dx) > Math.abs(dy)) {
+              b.vx = -b.vx * 0.85;
+              b.x += (dx >= 0 ? 1 : -1) * (b.r - dist + 1);
+            } else {
+              b.vy = -b.vy * 0.85;
+              b.y += (dy >= 0 ? 1 : -1) * (b.r - dist + 1);
+            }
+            sfx.hit();
+          }
+        }
+
+        // Sand drag vs grass drag
+        const inSand = h.sand.some(s => Math.hypot(b.x - s.x, b.y - s.y) < s.r);
+        const drag = Math.pow(inSand ? 0.08 : 0.34, dt);
+        b.vx *= drag; b.vy *= drag;
+        if (Math.hypot(b.vx, b.vy) < 5) { b.vx = 0; b.vy = 0; }
+
+        // Cup check
+        if (Math.hypot(b.x - h.cup.x, b.y - h.cup.y) < 13 && Math.hypot(b.vx, b.vy) < 190) {
+          sfx.win();
+          if (this.holeIdx + 1 < GOLF_HOLES.length) {
+            this.loadHole(this.holeIdx + 1);
+          } else {
+            this.finished = true;
+            const par = 9;
+            const prize = this.totalStrokes <= par ? 45 : 15;
+            state.coins += prize;
+            if (state.stats.bestGolf === null || this.totalStrokes < state.stats.bestGolf) {
+              state.stats.bestGolf = this.totalStrokes;
+            }
+            this.msg = `Round Complete! Score: ${this.totalStrokes} (Par ${par}) · Won +${prize} coins!`;
+            checkMissionRewards();
+            updateHUD();
+            saveGame(true);
+          }
+        }
+      },
+      render(c) {
+        const h = GOLF_HOLES[this.holeIdx];
+        c.fillStyle = '#3b2818';
+        c.fillRect(0, 0, 520, 310);
+        c.fillStyle = '#2d7a47';
+        drawRoundRect(c, 22, 22, 476, 266, 12); c.fill();
+
+        // Sand traps
+        c.fillStyle = '#e2c785';
+        h.sand.forEach(s => { c.beginPath(); c.arc(s.x, s.y, s.r, 0, Math.PI * 2); c.fill(); });
+
+        // Walls
+        c.fillStyle = '#8b5a2b';
+        h.walls.forEach(w => { drawRoundRect(c, w.x, w.y, w.w, w.h, 5); c.fill(); });
+
+        // Cup & flag
+        c.fillStyle = '#111';
+        c.beginPath(); c.arc(h.cup.x, h.cup.y, 11, 0, Math.PI * 2); c.fill();
+        c.strokeStyle = '#fff'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(h.cup.x, h.cup.y); c.lineTo(h.cup.x, h.cup.y - 28); c.stroke();
+        c.fillStyle = '#ef4444';
+        c.beginPath(); c.moveTo(h.cup.x, h.cup.y - 28); c.lineTo(h.cup.x + 16, h.cup.y - 22); c.lineTo(h.cup.x, h.cup.y - 16); c.fill();
+
+        // Aim line
+        const b = this.ball;
+        if (!this.isMoving() && !this.finished) {
+          const len = this.charging ? 24 + this.power * 75 : 42;
+          c.strokeStyle = this.charging ? '#fde047' : 'rgba(255,255,255,0.75)';
+          c.lineWidth = 3; c.setLineDash([5, 5]);
+          c.beginPath();
+          c.moveTo(b.x, b.y);
+          c.lineTo(b.x + Math.cos(this.angle) * len, b.y + Math.sin(this.angle) * len);
+          c.stroke();
+          c.setLineDash([]);
+        }
+
+        // Ball
+        c.fillStyle = '#fff';
+        c.beginPath(); c.arc(b.x, b.y, b.r, 0, Math.PI * 2); c.fill();
+
+        // Top bar
+        c.fillStyle = 'rgba(0,0,0,0.55)';
+        c.fillRect(22, 22, 476, 26);
+        c.fillStyle = '#fff'; c.font = 'bold 13px sans-serif'; c.textAlign = 'left';
+        c.fillText(`Hole ${this.holeIdx + 1}/3 (Par ${h.par}) · Strokes: ${this.strokes} · Total: ${this.totalStrokes}`, 32, 40);
+
+        if (this.finished) {
+          c.fillStyle = 'rgba(12,24,16,0.85)';
+          drawRoundRect(c, 50, 108, 420, 96, 14); c.fill();
+          c.fillStyle = '#fde047'; c.font = 'bold 16px sans-serif'; c.textAlign = 'center';
+          c.fillText(this.msg, 260, 148);
+          c.fillStyle = '#cbd5e1'; c.font = '13px sans-serif';
+          c.fillText('Press Space / Click to play another round, or X to exit.', 260, 178);
+        }
+      }
+    };
+    g.loadHole(0);
+    activeMG = g;
+  }
+
+  // --- 4. RANGER STATION SAFE HEIST ---
+  function startSafeMG() {
+    mgTitle.textContent = '🔐 Ranger Station Safe Heist';
+    mgHint.textContent = state.upgrades.lockpick
+      ? '🗝️ Lockpick Kit active! Press Space / Click when the pin hits the glowing zone (3 tumblers).'
+      : 'Press Space / Click when the pin hits the glowing zone 3 times. Buy Lockpick Kit to make it easier!';
+    mgActionBtn.textContent = 'Crack Tumbler (Space)';
+
+    const easy = !!state.upgrades.lockpick;
+    activeMG = {
+      type: 'safe',
+      stage: 0, // 0, 1, 2
+      angle: 0,
+      dir: 1,
+      speed: easy ? 1.85 : 2.65,
+      target: Math.random() * Math.PI * 2,
+      arcSize: easy ? 0.68 : 0.44,
+      done: false,
+      won: false,
+      msg: '',
+      actionDown() {
+        if (this.done) { closeMinigame(); return; }
+        let diff = Math.abs(Math.atan2(Math.sin(this.angle - this.target), Math.cos(this.angle - this.target)));
+        if (diff <= this.arcSize / 2) {
+          this.stage += 1;
+          sfx.coin();
+          if (this.stage >= 3) {
+            this.done = true; this.won = true;
+            state.safeLootedToday = true;
+            state.coins += 55;
+            addItemToBag('berrypie');
+            state.stats.safesCracked += 1;
+            this.msg = '💰 SAFE CRACKED! +55 coins & Ranger Berry Pie!';
+            sfx.win();
+            checkMissionRewards();
+            updateHUD();
+            saveGame(true);
+          } else {
+            this.dir *= -1;
+            this.speed += 0.42;
+            this.target = Math.random() * Math.PI * 2;
+          }
+        } else {
+          this.done = true; this.won = false;
+          this.msg = '🚨 ALARM TRIPPED! A Ranger heard you—RUN!';
+          sfx.alert();
+          // Alert nearest ranger
+          const r = rangers[0];
+          r.state = 'CHASE'; r.alertTimer = 7;
+          r.lastSeenX = player.x; r.lastSeenY = player.y;
+          updateHUD();
+        }
+      },
+      update(dt) {
+        if (!this.done) {
+          this.angle = (this.angle + dt * this.speed * this.dir + Math.PI * 2) % (Math.PI * 2);
+        }
+      },
+      render(c) {
+        c.fillStyle = '#1b2228';
+        c.fillRect(0, 0, 520, 310);
+        const cx = 260, cy = 155, rad = 88;
+        // Safe body
+        c.fillStyle = '#2d3742';
+        drawRoundRect(c, 130, 32, 260, 246, 20); c.fill();
+        c.strokeStyle = '#64748b'; c.lineWidth = 4;
+        c.stroke();
+
+        // Dial ring
+        c.strokeStyle = '#111827'; c.lineWidth = 18;
+        c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.stroke();
+
+        // Sweet spot arc
+        c.strokeStyle = '#22c55e'; c.lineWidth = 18;
+        c.beginPath();
+        c.arc(cx, cy, rad, this.target - this.arcSize / 2, this.target + this.arcSize / 2);
+        c.stroke();
+
+        // Moving pin
+        const px = cx + Math.cos(this.angle) * rad;
+        const py = cy + Math.sin(this.angle) * rad;
+        c.strokeStyle = '#f8fafc'; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(cx, cy); c.lineTo(px, py); c.stroke();
+        c.fillStyle = '#facc15';
+        c.beginPath(); c.arc(px, py, 9, 0, Math.PI * 2); c.fill();
+
+        // Tumbler dots
+        for (let i = 0; i < 3; i++) {
+          c.fillStyle = i < this.stage ? '#22c55e' : '#475569';
+          c.beginPath(); c.arc(225 + i * 35, 155, 10, 0, Math.PI * 2); c.fill();
+        }
+
+        if (this.done) {
+          c.fillStyle = 'rgba(10,14,18,0.88)';
+          drawRoundRect(c, 45, 226, 430, 68, 12); c.fill();
+          c.fillStyle = this.won ? '#fde047' : '#f87171';
+          c.font = 'bold 15px sans-serif'; c.textAlign = 'center';
+          c.fillText(this.msg, 260, 255);
+          c.fillStyle = '#cbd5e1'; c.font = '12px sans-serif';
+          c.fillText('Press Space / Click to close.', 260, 278);
+        }
+      }
+    };
+  }
+
+  // Minigame input bindings
+  function getMGCoords(e) {
+    const rect = mgCanvas.getBoundingClientRect();
+    const scaleX = mgCanvas.width / rect.width;
+    const scaleY = mgCanvas.height / rect.height;
+    return { x: (e.clientX - rect.left) * scaleX, y: (e.clientY - rect.top) * scaleY };
+  }
+  mgCanvas.addEventListener('mousemove', e => {
+    if (activeMG && activeMG.onMouseMove) {
+      const p = getMGCoords(e);
+      activeMG.onMouseMove(p.x, p.y);
+    }
+  });
+  mgCanvas.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (activeMG && activeMG.actionDown) activeMG.actionDown();
+  });
+  window.addEventListener('pointerup', () => {
+    if (activeMG && activeMG.actionUp) activeMG.actionUp();
+  });
+  mgActionBtn.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (activeMG && activeMG.actionDown) activeMG.actionDown();
+  });
+  mgActionBtn.addEventListener('pointerup', () => {
+    if (activeMG && activeMG.actionUp) activeMG.actionUp();
+  });
+
+  // ==========================================================
+  // INPUT & INTERACTION
+  // ==========================================================
+  const keys = {};
+  function clearKeys() { Object.keys(keys).forEach(k => keys[k] = false); }
+
+  window.addEventListener('keydown', e => {
+    if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
+    if (gameState === 'START') {
+      if (e.code === 'Enter' || e.code === 'Space') startGame(!!loadSavedState());
+      return;
+    }
+    if (gameState === 'MINIGAME') {
+      keys[e.code] = true;
+      if (e.code === 'Escape') { closeMinigame(); return; }
+      if ((e.code === 'Space' || e.code === 'KeyE') && !e.repeat && activeMG && activeMG.actionDown) {
+        activeMG.actionDown();
+      }
+      return;
+    }
+    if (gameState === 'MODAL') {
+      if (e.code === 'Escape' || e.code === 'KeyB' || e.code === 'KeyQ') closeModal();
+      return;
+    }
+    keys[e.code] = true;
+    if (e.repeat) return;
+    if (e.code === 'KeyE' || e.code === 'Space') triggerInteract();
+    else if (e.code === 'KeyB') openBagModal();
+    else if (e.code === 'KeyQ') openMissionsModal();
+    else if (e.code === 'KeyC') toggleDisguise();
+    else if (e.code === 'KeyM') toggleMute();
+  });
+
+  window.addEventListener('keyup', e => {
+    keys[e.code] = false;
+    if (gameState === 'MINIGAME' && (e.code === 'Space' || e.code === 'KeyE') && activeMG && activeMG.actionUp) {
+      activeMG.actionUp();
+    }
+  });
+
+  function toggleDisguise() {
+    if (!state.upgrades.disguise) {
+      showToast('🧢 Buy the Camper Disguise at Raccoon\'s Shop first!');
+      return;
+    }
+    state.disguiseOn = !state.disguiseOn;
+    if (state.disguiseOn) state.stats.disguisedOnce = true;
+    sfx.pickup();
+    checkMissionRewards();
+    updateHUD();
+    saveGame(false);
+  }
+
+  function toggleMute() {
+    muted = !muted;
+    document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊';
+  }
+
+  function getNearestInteractable() {
+    const px = player.x, py = player.y;
+    // Cabin door
+    if (Math.hypot(px - 175, py - 690) < 52) return { label: '🛏️ Sleep in Cabin (Next Day)', run: sleepInCabin };
+    // Raccoon
+    if (Math.hypot(px - npcs[0].x, py - npcs[0].y) < 55) return { label: '🦝 Talk to Raccoon (Shop)', run: openShopModal };
+    // Bear
+    if (Math.hypot(px - npcs[1].x, py - npcs[1].y) < 62) return { label: '🐻 Trade Snacks with Bear', run: openBearModal };
+    // Hungry Duck
+    if (Math.hypot(px - npcs[2].x, py - npcs[2].y) < 55) return { label: '🦆 Talk to Hungry Duck', run: openDuckModal };
+    // Golf Pro
+    if (Math.hypot(px - npcs[3].x, py - npcs[3].y) < 62) return { label: '⛳ Play 3-Hole Mini-Golf', run: () => openMinigame('golf') };
+    // Ranger Safe
+    if (Math.hypot(px - safeSpot.x, py - safeSpot.y) < 54) {
+      return {
+        label: state.safeLootedToday ? '🔐 Ranger Safe (Empty today)' : '🔐 Crack Ranger Station Safe',
+        run: () => {
+          if (state.safeLootedToday) showToast('🔐 Already looted today! Sleep to restock.');
+          else openMinigame('safe');
+        }
+      };
+    }
+    // Fishing Dock
+    if (Math.hypot(px - (dock.x + dock.w / 2), py - (dock.y + dock.h)) < 60) {
+      return {
+        label: '🎣 Go Fishing at Pine Pond',
+        run: () => {
+          if (!state.upgrades.rod) showToast('🎣 Buy the Fishing Rod from Raccoon first (35c)!');
+          else openMinigame('fishing');
+        }
+      };
+    }
+    // Campsite Coolers & Campfires
+    for (const s of campsites) {
+      if (s.cooler.loot.length > 0 && Math.hypot(px - s.cooler.x, py - s.cooler.y) < 46) {
+        return {
+          label: `🧊 Raid Cooler (${s.cooler.loot.length} snack${s.cooler.loot.length > 1 ? 's' : ''})`,
+          run: () => {
+            const itemId = s.cooler.loot[0];
+            if (!addItemToBag(itemId)) return;
+            s.cooler.loot.shift();
+            state.stats.stolen += 1;
+            sfx.pickup();
+            showToast(`Stole ${ITEMS[itemId].icon} ${ITEMS[itemId].name}!`);
+            // Check if a camper or ranger sees the theft
+            alertWitnesses(px, py, true);
+            checkMissionRewards();
+            saveGame(true);
+          }
+        };
+      }
+      if (Math.hypot(px - s.fire.x, py - s.fire.y) < 48) {
+        return { label: '🔥 Roast Marshmallow at Campfire', run: () => openMinigame('marshmallow') };
+      }
+    }
+    return null;
+  }
+
+  function triggerInteract() {
+    const act = getNearestInteractable();
+    if (act) act.run();
+  }
+
+  function alertWitnesses(x, y, caughtStealing = false) {
+    campers.forEach(c => {
+      if (Math.hypot(c.x - x, c.y - y) < 170) {
+        c.panicTimer = 3.5;
+        sfx.alert();
+        showToast(caughtStealing ? '😱 Camper saw you stealing! Ranger alerted!' : '😱 "A SASQUATCH!!"', 2400);
+        // Summon nearest ranger
+        let nearest = rangers[0];
+        if (Math.hypot(rangers[1].x - x, rangers[1].y - y) < Math.hypot(rangers[0].x - x, rangers[0].y - y)) nearest = rangers[1];
+        nearest.state = 'CHASE';
+        nearest.alertTimer = 7;
+        nearest.lastSeenX = x; nearest.lastSeenY = y;
+      }
+    });
+  }
+
+  // --- Collision Helpers ---
+  function isBlocked(x, y, r = 14) {
+    if (x < r + 20 || x > WORLD_W - r - 20 || y < r + 20 || y > WORLD_H - r - 20) return true;
+    for (const b of buildings) {
+      if (x + r > b.x && x - r < b.x + b.w && y + r > b.y && y - r < b.y + b.h) return true;
+    }
+    for (const t of trees) {
+      if (Math.hypot(x - t.x, y - t.y) < t.r * 0.62 + r) return true;
+    }
+    // Pond water (allow walking on dock)
+    const onDock = x > dock.x && x < dock.x + dock.w && y > dock.y - 10 && y < dock.y + dock.h + 6;
+    if (!onDock) {
+      const dx = (x - pond.x) / pond.rx;
+      const dy = (y - pond.y) / pond.ry;
+      if (dx * dx + dy * dy < 0.94) return true;
+    }
+    return false;
+  }
+
+  // --- Update Loop ---
+  let autoSaveTimer = 0;
+
+  function updateWorld(dt) {
+    // Clock & hunger
+    state.timeMin += dt * 4.2;
+    if (state.timeMin >= 24 * 60) {
+      state.timeMin -= 24 * 60;
+      state.day += 1;
+    }
+    state.hunger = Math.max(0, state.hunger - dt * 0.65);
+
+    autoSaveTimer += dt;
+    if (autoSaveTimer >= 30) { autoSaveTimer = 0; saveGame(false); }
+
+    // Player movement
+    let mx = 0, my = 0;
+    if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
+    if (keys['KeyS'] || keys['ArrowDown']) my += 1;
+    if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
+    if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+    if (mx || my) {
+      const len = Math.hypot(mx, my);
+      mx /= len; my /= len;
+      const sprinting = keys['ShiftLeft'] || keys['ShiftRight'] || keys['TouchSprint'];
+      let spd = sprinting ? (state.upgrades.shoes ? 265 : 210) : 145;
+      if (state.hunger < 15) spd *= 0.72;
+      const nx = player.x + mx * spd * dt;
+      const ny = player.y + my * spd * dt;
+      if (!isBlocked(nx, player.y, player.r)) player.x = nx;
+      if (!isBlocked(player.x, ny, player.r)) player.y = ny;
+      player.facing = Math.atan2(my, mx);
+      player.stepTimer += dt * (sprinting ? 10 : 6);
+    }
+
+    // Bush hiding
+    const wasHidden = player.hidden;
+    player.hidden = bushes.some(b => Math.hypot(player.x - b.x, player.y - b.y) < b.r - 3);
+    if (!wasHidden && player.hidden) {
+      const escaping = rangers.some(r => r.state === 'CHASE');
+      if (escaping) showToast('🌿 Hiding in a bush... stay still!');
+    }
+
+    // Campers AI
+    for (const c of campers) {
+      if (c.panicTimer > 0) c.panicTimer -= dt;
+      c.wait -= dt;
+      if (c.wait <= 0) {
+        c.tx = c.homeX + (Math.random() - 0.5) * 95;
+        c.ty = c.homeY + (Math.random() - 0.5) * 85;
+        c.wait = 2 + Math.random() * 2.5;
+      }
+      const dx = c.tx - c.x, dy = c.ty - c.y, d = Math.hypot(dx, dy);
+      if (d > 4) { c.x += (dx / d) * 38 * dt; c.y += (dy / d) * 38 * dt; }
+
+      // Spot undisguised Sasquatch
+      if (!player.hidden && !state.disguiseOn && c.panicTimer <= 0 && Math.hypot(player.x - c.x, player.y - c.y) < 115) {
+        alertWitnesses(player.x, player.y, false);
+      }
+    }
+
+    // Rangers AI
+    for (const r of rangers) {
+      const distP = Math.hypot(player.x - r.x, player.y - r.y);
+      const angleToP = Math.atan2(player.y - r.y, player.x - r.x);
+      const angleDiff = Math.abs(Math.atan2(Math.sin(angleToP - r.angle), Math.cos(angleToP - r.angle)));
+      const canSee = !player.hidden && !state.disguiseOn && distP < 205 && angleDiff < 0.72;
+
+      if (canSee) {
+        if (r.state !== 'CHASE') sfx.alert();
+        r.state = 'CHASE';
+        r.alertTimer = 5.5;
+        r.lastSeenX = player.x; r.lastSeenY = player.y;
+      }
+
+      if (r.state === 'CHASE') {
+        if (!player.hidden && distP < 260) {
+          r.lastSeenX = player.x; r.lastSeenY = player.y;
+          r.alertTimer = Math.max(r.alertTimer, 3.5);
+        } else {
+          r.alertTimer -= dt;
+        }
+        const dx = r.lastSeenX - r.x, dy = r.lastSeenY - r.y, d = Math.hypot(dx, dy);
+        if (d > 8) {
+          r.angle = Math.atan2(dy, dx);
+          const nx = r.x + (dx / d) * r.chaseSpeed * dt;
+          const ny = r.y + (dy / d) * r.chaseSpeed * dt;
+          if (!isBlocked(nx, ny, 15)) { r.x = nx; r.y = ny; }
+        }
+        // Caught!
+        if (!player.hidden && distP < 26) {
+          sfx.fail();
+          const fine = Math.min(state.coins, 12);
+          state.coins -= fine;
+          if (state.bag.length > 0) state.bag.pop();
+          player.x = 240; player.y = 700;
+          r.state = 'PATROL';
+          rangers.forEach(o => { o.state = 'PATROL'; o.alertTimer = 0; });
+          showToast(`🚨 Busted by a Ranger! Sent back to cabin (-${fine} coins).`, 3000);
+          saveGame(false);
+        } else if (r.alertTimer <= 0) {
+          r.state = 'PATROL';
+          if (player.hidden) {
+            state.stats.bushEscapes += 1;
+            showToast('🌿 Ranger lost you! Smooth escape!');
+            checkMissionRewards();
+          }
+        }
+      } else {
+        const wp = r.waypoints[r.wpIdx];
+        const dx = wp.x - r.x, dy = wp.y - r.y, d = Math.hypot(dx, dy);
+        if (d < 10) r.wpIdx = (r.wpIdx + 1) % r.waypoints.length;
+        else {
+          r.angle = Math.atan2(dy, dx);
+          r.x += (dx / d) * r.speed * dt;
+          r.y += (dy / d) * r.speed * dt;
+        }
+      }
+    }
+
+    // Camera follow
+    camera.x = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
+    camera.y = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
+
+    // Interact prompt
+    const act = getNearestInteractable();
+    const promptEl = document.getElementById('interactPrompt');
+    if (act) {
+      promptEl.textContent = `${act.label}  [E / Space]`;
+      promptEl.style.display = 'block';
+    } else {
+      promptEl.style.display = 'none';
+    }
+
+    updateHUD();
+  }
+
+  // --- Rendering ---
+  function renderWorld() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(-camera.x, -camera.y);
+
+    // Grass base
+    ctx.fillStyle = '#3b6b3a';
+    ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+    // Mini-golf meadow patch (NE)
+    ctx.fillStyle = '#478446';
+    drawRoundRect(ctx, 1410, 80, 340, 270, 26); ctx.fill();
+
+    // Dirt roads
+    ctx.strokeStyle = '#9b7b56';
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 44;
+    ctx.beginPath();
+    ctx.moveTo(240, 700); ctx.lineTo(440, 700); ctx.lineTo(440, 270); ctx.lineTo(275, 270);
+    ctx.moveTo(440, 410); ctx.lineTo(1260, 410); ctx.lineTo(1538, 280);
+    ctx.moveTo(870, 410); ctx.lineTo(870, 860); ctx.lineTo(760, 880);
+    ctx.moveTo(440, 700); ctx.lineTo(440, 1080); ctx.lineTo(260, 1100);
+    ctx.moveTo(870, 820); ctx.lineTo(1320, 820); ctx.lineTo(1320, 990);
+    ctx.stroke();
+
+    // Pine Pond
+    ctx.fillStyle = '#257396';
+    ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#c9b37e'; ctx.lineWidth = 8; ctx.stroke();
+
+    // Fishing Dock
+    ctx.fillStyle = '#7c5332';
+    drawRoundRect(ctx, dock.x, dock.y, dock.w, dock.h, 6); ctx.fill();
+    ctx.strokeStyle = '#52341d'; ctx.lineWidth = 2;
+    for (let y = dock.y + 12; y < dock.y + dock.h; y += 14) {
+      ctx.beginPath(); ctx.moveTo(dock.x, y); ctx.lineTo(dock.x + dock.w, y); ctx.stroke();
+    }
+
+    // Campsites
+    for (const s of campsites) {
+      // Dirt clearing
+      ctx.fillStyle = 'rgba(145, 114, 76, 0.45)';
+      ctx.beginPath(); ctx.ellipse(s.x, s.y, 95, 72, 0, 0, Math.PI * 2); ctx.fill();
+      // Tent
+      ctx.fillStyle = s.tent.color;
+      drawRoundRect(ctx, s.tent.x, s.tent.y, s.tent.w, s.tent.h, 8); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.beginPath(); ctx.moveTo(s.tent.x + 22, s.tent.y + s.tent.h); ctx.lineTo(s.tent.x + 33, s.tent.y + 24); ctx.lineTo(s.tent.x + 44, s.tent.y + s.tent.h); ctx.fill();
+      // Cooler
+      ctx.fillStyle = s.cooler.loot.length > 0 ? '#e11d48' : '#64748b';
+      drawRoundRect(ctx, s.cooler.x - 16, s.cooler.y - 11, 32, 22, 4); ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(s.cooler.x - 16, s.cooler.y - 11, 32, 6);
+      // Campfire
+      ctx.fillStyle = '#4b5563';
+      ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y, 14, 0, Math.PI * 2); ctx.fill();
+      const fl = 8 + Math.sin(performance.now() * 0.014 + s.id) * 2.5;
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y, fl, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde047';
+      ctx.beginPath(); ctx.arc(s.fire.x, s.fire.y, fl * 0.55, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Buildings
+    for (const b of buildings) {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      drawRoundRect(ctx, b.x + 6, b.y + 8, b.w, b.h, 8); ctx.fill();
+      ctx.fillStyle = b.color;
+      drawRoundRect(ctx, b.x, b.y, b.w, b.h, 8); ctx.fill();
+      ctx.fillStyle = b.roof;
+      drawRoundRect(ctx, b.x - 6, b.y - 8, b.w + 12, b.h * 0.56, 8); ctx.fill();
+      ctx.fillStyle = '#2b1b0e';
+      ctx.fillRect(b.doorX - 14, b.y + b.h - 24, 28, 24);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(b.label, b.x + b.w / 2, b.y - 14);
+    }
+
+    // Safe icon outside Ranger Station door
+    ctx.fillStyle = state.safeLootedToday ? '#475569' : '#f59e0b';
+    drawRoundRect(ctx, safeSpot.x - 13, safeSpot.y - 11, 26, 22, 4); ctx.fill();
+    ctx.fillStyle = '#111'; ctx.font = '13px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('🔐', safeSpot.x, safeSpot.y + 5);
+
+    // NPCs
+    for (const n of npcs) {
+      ctx.fillStyle = n.color;
+      ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(n.icon, n.x, n.y + 7);
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(n.name, n.x, n.y - n.r - 6);
+    }
+
+    // Campers
+    for (const c of campers) {
+      ctx.fillStyle = c.color;
+      ctx.beginPath(); ctx.arc(c.x, c.y, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.arc(c.x, c.y - 4, 7, 0, Math.PI * 2); ctx.fill();
+      if (c.panicTimer > 0) {
+        ctx.fillStyle = '#ef4444'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('A SASQUATCH!!', c.x, c.y - 20);
+      }
+    }
+
+    // Rangers + Vision Cones
+    for (const r of rangers) {
+      ctx.fillStyle = r.state === 'CHASE' ? 'rgba(239,68,68,0.28)' : 'rgba(253,224,71,0.18)';
+      ctx.beginPath();
+      ctx.moveTo(r.x, r.y);
+      ctx.arc(r.x, r.y, 200, r.angle - 0.65, r.angle + 0.65);
+      ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#365314';
+      ctx.beginPath(); ctx.arc(r.x, r.y, 15, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#a16207';
+      ctx.beginPath(); ctx.arc(r.x, r.y - 3, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(r.state === 'CHASE' ? '🚨 RANGER' : 'Ranger', r.x, r.y - 20);
+    }
+
+    // Player (Sasquatch)
+    ctx.save();
+    ctx.globalAlpha = player.hidden ? 0.45 : 1;
+    const bob = Math.sin(player.stepTimer) * 2;
+    ctx.fillStyle = state.disguiseOn ? '#2563eb' : '#5a361d';
+    ctx.beginPath(); ctx.arc(player.x, player.y + bob, player.r, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = state.disguiseOn ? '#f59e0b' : '#7c4a28';
+    ctx.beginPath(); ctx.arc(player.x, player.y - 5 + bob, 11, 0, Math.PI * 2); ctx.fill();
+    // Eyes
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(player.x - 4, player.y - 6 + bob, 2.3, 0, Math.PI * 2);
+    ctx.arc(player.x + 4, player.y - 6 + bob, 2.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // Bushes (drawn over player for hiding effect)
+    for (const b of bushes) {
+      ctx.fillStyle = '#1f4d28';
+      ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#2d6a39';
+      ctx.beginPath(); ctx.arc(b.x - 6, b.y - 5, b.r * 0.65, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Pine Trees
+    for (const t of trees) {
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.beginPath(); ctx.arc(t.x + 5, t.y + 7, t.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#183c20';
+      ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#24542f';
+      ctx.beginPath(); ctx.arc(t.x - 4, t.y - 4, t.r * 0.68, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.restore();
+
+    // Day / Night Tint
+    const h = state.timeMin / 60;
+    let darkness = 0;
+    if (h >= 18.5 && h < 21) darkness = ((h - 18.5) / 2.5) * 0.48;
+    else if (h >= 21 || h < 5.5) darkness = 0.48;
+    else if (h >= 5.5 && h < 7.5) darkness = (1 - (h - 5.5) / 2) * 0.48;
+    if (darkness > 0.01) {
+      ctx.fillStyle = `rgba(10, 18, 38, ${darkness.toFixed(2)})`;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // Mini-map (bottom-left)
+    const mw = 148, mh = 104, mx = 12, my = canvas.height - mh - 12;
+    ctx.fillStyle = 'rgba(14, 22, 16, 0.78)';
+    drawRoundRect(ctx, mx, my, mw, mh, 10); ctx.fill();
+    ctx.strokeStyle = 'rgba(130, 180, 125, 0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    const sx = mw / WORLD_W, sy = mh / WORLD_H;
+    // Pond
+    ctx.fillStyle = '#38bdf8';
+    ctx.beginPath(); ctx.ellipse(mx + pond.x * sx, my + pond.y * sy, pond.rx * sx, pond.ry * sy, 0, 0, Math.PI * 2); ctx.fill();
+    // Buildings
+    ctx.fillStyle = '#d97706';
+    buildings.forEach(b => ctx.fillRect(mx + b.x * sx, my + b.y * sy, Math.max(5, b.w * sx), Math.max(5, b.h * sy)));
+    // Rangers
+    ctx.fillStyle = '#ef4444';
+    rangers.forEach(r => { ctx.beginPath(); ctx.arc(mx + r.x * sx, my + r.y * sy, 3, 0, Math.PI * 2); ctx.fill(); });
+    // Player
+    ctx.fillStyle = '#fde047';
+    ctx.beginPath(); ctx.arc(mx + player.x * sx, my + player.y * sy, 3.8, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // --- Main Loop ---
+  let lastTs = 0;
+  function gameLoop(ts) {
+    try {
+      const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+      lastTs = ts;
+      if (gameState === 'PLAYING') {
+        updateWorld(dt);
+        renderWorld();
+      } else if (gameState === 'MINIGAME' && activeMG) {
+        activeMG.update(dt);
+        activeMG.render(mgCtx);
+      } else if (gameState === 'MODAL') {
+        renderWorld();
+      }
+    } catch (err) {
+      console.error('Loop error:', err);
+    }
+    requestAnimationFrame(gameLoop);
+  }
+
+  // --- Start / Resize / Buttons ---
+  function resize() {
+    canvas.width = window.innerWidth || 960;
+    canvas.height = window.innerHeight || 600;
+  }
+  window.addEventListener('resize', resize);
+
+  function startGame(loadExisting) {
+    ensureAudio();
+    if (loadExisting) {
+      const saved = loadSavedState();
+      state = saved || createDefaultState();
+    } else {
+      state = createDefaultState();
+      saveGame(false);
+    }
+    initCampgroundWorld();
+    player.x = 260; player.y = 690;
+    const ss = document.getElementById('startScreen');
+    ss.style.display = 'none';
+    ss.style.pointerEvents = 'none';
+    document.getElementById('hud').style.display = 'flex';
+    gameState = 'PLAYING';
+    updateHUD();
+    canvas.focus();
+    showToast(`🐾 Welcome to Day ${state.day}! Check Missions (Q) or explore!`, 3000);
+  }
+
+  document.getElementById('btnPlay').addEventListener('click', () => startGame(!!loadSavedState()));
+  document.getElementById('btnNewGame').addEventListener('click', () => {
+    openModal('Start New Adventure?', '<p>This will overwrite your saved progress. Are you sure?</p><div class="btn-row"><button class="danger-btn" id="confirmReset">Yes, Start Fresh</button><button class="secondary-btn" id="cancelReset">Cancel</button></div>', body => {
+      body.querySelector('#confirmReset').addEventListener('click', () => {
+        closeModal();
+        startGame(false);
+      });
+      body.querySelector('#cancelReset').addEventListener('click', () => {
+        uiModal.style.display = 'none';
+        gameState = 'START';
+      });
+    });
+  });
+
+  document.getElementById('btnMissions').addEventListener('click', openMissionsModal);
+  document.getElementById('btnBag').addEventListener('click', openBagModal);
+  document.getElementById('btnDisguise').addEventListener('click', toggleDisguise);
+  document.getElementById('btnSave').addEventListener('click', () => { saveGame(true); showToast('💾 Progress saved!'); });
+  document.getElementById('btnMute').addEventListener('click', toggleMute);
+
+  let padVisible = false;
+  document.getElementById('btnPad').addEventListener('click', () => {
+    padVisible = !padVisible;
+    document.getElementById('touchControls').style.display = padVisible ? 'flex' : 'none';
+    document.getElementById('btnPad').classList.toggle('active', padVisible);
+  });
+
+  // Touch D-Pad bindings
+  document.querySelectorAll('.pad-btn').forEach(btn => {
+    const k = btn.dataset.key;
+    btn.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; });
+    btn.addEventListener('pointerup', () => { keys[k] = false; });
+    btn.addEventListener('pointerleave', () => { keys[k] = false; });
+  });
+  const tSprint = document.getElementById('touchSprint');
+  tSprint.addEventListener('pointerdown', e => { e.preventDefault(); keys['TouchSprint'] = true; });
+  tSprint.addEventListener('pointerup', () => { keys['TouchSprint'] = false; });
+  document.getElementById('touchAction').addEventListener('pointerdown', e => {
+    e.preventDefault();
+    if (gameState === 'PLAYING') triggerInteract();
+  });
+
+  // Boot
+  resize();
+  initCampgroundWorld();
+  refreshStartScreen();
+  requestAnimationFrame(gameLoop);
+})();
+</script>
+</body>
+</html>
