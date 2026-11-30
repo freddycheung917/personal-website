@@ -154,6 +154,11 @@
 
     /* Render AI Resources */
     loadJSON("data/ai.json").then(function (data) {
+      /* "enabled": true 先顯示 AI 資訊（section、導覽同篩選掣） */
+      if (!data || data.enabled !== true) return;
+      document.querySelectorAll("[data-ai-toggle]").forEach(function (el) {
+        el.hidden = false;
+      });
       var items = data.items || [];
       var grid = document.getElementById("homeAiGrid");
       if (!grid || !items.length) return;
