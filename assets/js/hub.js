@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Personal Hub — Shared Script (Theme Toggle, Filters, Dynamic Content)
+   Personal Hub — Shared Script (Theme Toggle, Scroll Reveal, Dynamic Content)
    ========================================================================== */
 (function () {
   "use strict";
@@ -55,47 +55,51 @@
   var pageType = document.body.getAttribute("data-page");
 
   if (pageType === "home") {
-    /* Category Filter */
-    var filterWrap = document.getElementById("catFilters");
-    if (filterWrap) {
-      filterWrap.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-filter]");
-        if (!btn) return;
-        var cat = btn.getAttribute("data-filter");
-        filterWrap.querySelectorAll("[data-filter]").forEach(function (b) {
-          b.classList.toggle("active", b === btn);
+    /* Scroll reveal：卡片捲入畫面時淡入上升（減少動態效果時唔做） */
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var revealIO = null;
+    if (!reduceMotion && "IntersectionObserver" in window) {
+      root.classList.add("js-reveal");
+      revealIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          revealIO.unobserve(entry.target);
         });
-        document.querySelectorAll("[data-cat]").forEach(function (sec) {
-          var show = cat === "all" || sec.getAttribute("data-cat") === cat;
-          sec.classList.toggle("hidden", !show);
-        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    }
+    function observeReveal(scope) {
+      (scope || document).querySelectorAll(".h-reveal:not(.is-in)").forEach(function (el) {
+        if (revealIO) revealIO.observe(el); else el.classList.add("is-in");
       });
     }
+    observeReveal();
+
+    var playIcon = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
 
     /* Render Bible Study Latest Preview */
     loadJSON("data/biblestudy.json").then(function (data) {
       var studies = data.studies || [];
       var box = document.getElementById("homeBibleStudy");
+      var numEl = document.getElementById("homeStudyNum");
       var countEl = document.getElementById("bibleStudyCount");
       if (countEl) countEl.textContent = studies.length + " 篇已上架";
       if (!box || !studies.length) return;
 
       var latest = studies[0];
+      if (numEl) numEl.textContent = latest.chapter;
+      var tags = (latest.tags || []).map(function (t) {
+        return '<span>' + escapeHTML(t) + '</span>';
+      }).join("");
       box.innerHTML =
-        '<div class="study-highlight">' +
-          '<div>' +
-            '<div class="study-meta">' +
-              '<span class="badge badge-accent">最新整理</span>' +
-              '<span>' + escapeHTML(latest.book) + ' · ' + escapeHTML(latest.bookEn || "") + ' · 第 ' + escapeHTML(latest.chapter) + ' 章</span>' +
-            '</div>' +
-            '<h3 class="item-title">' + escapeHTML(latest.title) + '</h3>' +
-            '<p class="item-desc">' + escapeHTML(latest.subtitle || "") + '</p>' +
-          '</div>' +
-          '<a class="btn-primary" href="biblestudy/' + encodeURIComponent(latest.file) + '">開始閱讀 →</a>' +
-        '</div>';
+        '<p class="h-kicker">查經 · ' + escapeHTML(latest.book) + ' 第 ' + escapeHTML(latest.chapter) + ' 章</p>' +
+        '<h2 class="h-tile-title h-study-title">' + escapeHTML(latest.title) + '</h2>' +
+        (latest.subtitle ? '<p class="h-desc">' + escapeHTML(latest.subtitle) + '</p>' : '') +
+        (tags ? '<div class="h-tags">' + tags + '</div>' : '') +
+        '<a class="h-link" href="biblestudy/' + encodeURIComponent(latest.file) + '">開始閱讀 ›</a>';
     }).catch(function () {});
 
-    /* Click-to-play handler for Sermon Video Cards */
+    /* Click-to-play：撳縮圖就喺原位播放 */
     var sermonGrid = document.getElementById("homeSermonGrid");
     if (sermonGrid) {
       sermonGrid.addEventListener("click", function (e) {
@@ -105,7 +109,7 @@
         var title = playBtn.getAttribute("data-video-title") || "講道影片";
         if (!vid) return;
         var embedWrap = document.createElement("div");
-        embedWrap.className = "video-embed-box";
+        embedWrap.className = "h-embed";
         embedWrap.innerHTML =
           '<iframe src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&rel=0" ' +
           'title="' + escapeHTML(title) + '" ' +
@@ -118,26 +122,22 @@
     function renderSermonVideos(data) {
       var videos = (data && data.videos) ? data.videos.slice(0, 3) : [];
       if (!sermonGrid || !videos.length) return;
-      sermonGrid.innerHTML = videos.map(function (v) {
+      sermonGrid.innerHTML = videos.map(function (v, i) {
         var thumb = v.thumbnail || ("https://i.ytimg.com/vi/" + encodeURIComponent(v.videoId) + "/hqdefault.jpg");
-        var watchUrl = v.url || ("https://www.youtube.com/watch?v=" + encodeURIComponent(v.videoId));
-        return '<article class="card card-hover video-card">' +
-          '<button type="button" class="video-thumb-btn" data-play-video="' + escapeHTML(v.videoId) + '" data-video-title="' + escapeHTML(v.title) + '" aria-label="播放：' + escapeHTML(v.title) + '">' +
-            '<img src="' + escapeHTML(thumb) + '" alt="' + escapeHTML(v.title) + '" loading="lazy" />' +
-            '<span class="video-thumb-overlay" aria-hidden="true">' +
-              '<span class="video-play-badge">' +
-                '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><path d="M8 5v14l11-7z"/></svg>' +
-              '</span>' +
-            '</span>' +
-          '</button>' +
-          '<div class="video-body">' +
-            '<h3 class="video-title" title="' + escapeHTML(v.title) + '">' + escapeHTML(v.title) + '</h3>' +
-            '<div class="video-meta-row">' +
-              '<span>' + escapeHTML(v.date || "") + '</span>' +
-              '<a class="video-yt-link" href="' + escapeHTML(watchUrl) + '" target="_blank" rel="noopener noreferrer">YouTube ↗</a>' +
-            '</div>' +
-          '</div>' +
-        '</article>';
+        var btn =
+          '<button type="button" class="h-thumb" data-play-video="' + escapeHTML(v.videoId) + '" data-video-title="' + escapeHTML(v.title) + '" aria-label="播放：' + escapeHTML(v.title) + '">' +
+            '<img src="' + escapeHTML(thumb) + '" alt="" loading="lazy" />' +
+            '<span class="h-play" aria-hidden="true">' + playIcon + '</span>' +
+          '</button>';
+        if (i === 0) {
+          return '<div class="h-video h-video-main">' + btn +
+            '<h2 class="h-tile-title">' + escapeHTML(v.title) + '</h2>' +
+            '<p class="h-desc">' + escapeHTML(v.date || "") + '</p>' +
+          '</div>';
+        }
+        return '<div class="h-video h-video-small">' + btn +
+          '<p class="h-video-cap">' + escapeHTML(v.title) + '</p>' +
+        '</div>';
       }).join("");
     }
 
@@ -154,7 +154,7 @@
 
     /* Render AI Resources */
     loadJSON("data/ai.json").then(function (data) {
-      /* "enabled": true 先顯示 AI 資訊（section、導覽同篩選掣） */
+      /* "enabled": true 先顯示 AI 資訊（section 同導覽） */
       if (!data || data.enabled !== true) return;
       document.querySelectorAll("[data-ai-toggle]").forEach(function (el) {
         el.hidden = false;
@@ -163,20 +163,16 @@
       var grid = document.getElementById("homeAiGrid");
       if (!grid || !items.length) return;
       grid.innerHTML = items.map(function (item) {
-        var tag = item.url
-          ? '<a class="card card-hover ai-card" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer">'
-          : '<article class="card ai-card">';
-        var endTag = item.url ? '</a>' : '</article>';
-        var right = item.url
-          ? '<span style="font-size:14px;color:var(--link)">↗</span>'
-          : '<span class="badge">' + escapeHTML(item.status || "筆記") + '</span>';
-        return tag +
-          '<div>' +
-            '<div class="ai-card-top"><span class="badge">' + escapeHTML(item.category || "AI") + '</span>' + right + '</div>' +
-            '<h3 class="item-title">' + escapeHTML(item.title) + '</h3>' +
-            '<p class="item-desc">' + escapeHTML(item.summary || "") + '</p>' +
-          '</div>' +
-        endTag;
+        var open = item.url
+          ? '<a class="h-ai-item" href="' + escapeHTML(item.url) + '" target="_blank" rel="noopener noreferrer">'
+          : '<div class="h-ai-item">';
+        var close = item.url ? '</a>' : '</div>';
+        return open +
+          '<p class="h-kicker">' + escapeHTML(item.category || "AI") + (item.status ? ' · ' + escapeHTML(item.status) : '') + '</p>' +
+          '<h3 class="h-tile-title">' + escapeHTML(item.title) + '</h3>' +
+          '<p class="h-desc">' + escapeHTML(item.summary || "") + '</p>' +
+          (item.url ? '<span class="h-link">開啟 ↗</span>' : '') +
+        close;
       }).join("");
     }).catch(function () {});
 
@@ -186,14 +182,18 @@
       var grid = document.getElementById("homeToolsGrid");
       if (!grid || !tools.length) return;
       grid.innerHTML = tools.map(function (t) {
-        return '<a class="card card-hover tool-card" href="' + escapeHTML(t.path) + '">' +
-          '<div>' +
-            '<h3 class="item-title" style="font-size:17px">' + escapeHTML(t.name) + '</h3>' +
-            '<p class="item-desc" style="margin:4px 0 0">' + escapeHTML(t.description || "") + '</p>' +
-          '</div>' +
-          '<span class="study-row-link">開啟 →</span>' +
+        var photo = t.image
+          ? '<span class="h-photo"><img src="' + escapeHTML(t.image) + '" alt="" loading="lazy" /></span>'
+          : '';
+        return '<a class="h-tile h-tile-tool' + (t.image ? ' h-tile-photo' : '') + ' h-reveal" href="' + escapeHTML(t.path) + '">' +
+          '<p class="h-kicker">' + escapeHTML(t.kicker || "小工具") + '</p>' +
+          '<h2 class="h-tile-title">' + escapeHTML(t.name) + '</h2>' +
+          '<p class="h-desc">' + escapeHTML(t.description || "") + '</p>' +
+          '<span class="h-link">開啟 ›</span>' +
+          photo +
         '</a>';
       }).join("");
+      observeReveal(grid);
     }).catch(function () {});
   }
 

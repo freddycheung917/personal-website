@@ -9,6 +9,8 @@
     {
       "name": "Campground Sasquatch",
       "path": "sneaky/",
+      "kicker": "小遊戲",
+      "image": "assets/img/home/sasquatch.webp",
       "badge": "/sneaky",
       "description": "露營區潛行小遊戲（英文），附 4 個迷你遊戲"
     }
