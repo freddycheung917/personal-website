@@ -39,6 +39,7 @@ personal-website/
 - **接上講道 YouTube Playlist**：喺 `data/sermons.json` 填入 `playlistId`（YouTube 清單網址 `list=` 後面嗰串字）同 `url`，主頁會自動嵌入播放器。
 - **更新小工具**：喺 `data/tools.json` 加一條紀錄，再將新頁放入對應資料夾。
 - **AI 資訊**：而家 `data/ai.json` 入面 `"enabled": false`，所以主頁成個 AI 資訊 section、導覽連結同篩選掣都會隱藏。有內容（填好每張卡嘅 `url`）之後，改做 `"enabled": true` 就會自動出返，唔使改 HTML。
+- **新頁面加圖示同分享預覽**：由 `index.html` 嘅 `<head>` 抄 `description`、`icon` 同 `og:` 嗰幾行，改 `og:url`、`og:title` 同 `description` 就得。圖示放喺 `assets/icons/`，分享圖係 `assets/og/default.png`。
 - **新增講道簡報**：而家主頁「講道回顧」下面有一張《超過所求所想》簡報卡，係直接寫喺 `index.html`（`sermon-slides` 嗰段）。有新簡報可以照抄嗰段改連結。
 
 ## 唔想俾搜尋器收錄嘅頁面
