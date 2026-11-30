@@ -94,7 +94,7 @@
     box-shadow: 0 8px 20px rgba(0,0,0,0.42); cursor: pointer;
   }
   #toast {
-    position: absolute; top: 68px; left: 50%; transform: translateX(-50%);
+    position: absolute; top: 118px; left: 50%; transform: translateX(-50%);
     background: #fef3c7; border: 2.5px solid #d97706; color: #78350f;
     padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 800;
     opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 25;
@@ -254,8 +254,48 @@
     background: linear-gradient(180deg, #fbbf24, #d97706); color: #2d1803;
     border-color: #78350f; width: 56px; height: 56px; box-shadow: 0 4px 0 #78350f;
   }
+  /* Bigger, kid-friendly text */
+  .pill { font-size: 15px; }
+  .hud-btn { font-size: 14px; padding: 7px 11px; }
+  #interactPrompt { font-size: 18px; padding: 11px 22px; }
+  #toast { font-size: 16px; padding: 9px 18px; }
+  .modal-body { font-size: 16px; }
+  .pill.warn { background: #fee2e2; border-color: #dc2626; color: #991b1b; animation: pulseWarn 0.6s infinite alternate; }
+
+  /* Reading dialogue */
+  .dlg { display: flex; gap: 14px; align-items: flex-start; }
+  .dlg-face { font-size: 64px; line-height: 1; flex: none; animation: dlgBob 1.6s ease-in-out infinite; }
+  @keyframes dlgBob { 50% { transform: translateY(-5px); } }
+  .dlg-text {
+    flex: 1; min-height: 110px; background: #fffdf7; border: 3px solid #d4bea0; border-radius: 18px;
+    padding: 14px 16px; font-size: clamp(24px, 4.8vw, 32px); line-height: 1.55; font-weight: 800; color: #2c1f14;
+  }
+  .dlg-text .w { display: inline-block; padding: 0 3px; border-radius: 8px; cursor: pointer; transition: opacity 0.15s, background 0.15s; }
+  .dlg-text .w:hover { background: #fef3c7; }
+  .dlg-text .w.hidden { opacity: 0; }
+  .dlg-text .w.said { animation: wordSay 0.6s; }
+  @keyframes wordSay { 0% { background: #fde047; transform: scale(1.15); } 100% { background: transparent; transform: scale(1); } }
+  .dlg-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; }
+  .dlg-count { font-weight: 900; color: var(--muted); }
+  .dlg-tip { margin: 10px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+  .journal-top { font-size: 20px; font-weight: 900; text-align: center; margin-bottom: 12px; color: var(--wood-dark); }
+
+  /* Rest screen */
+  #restScreen {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 30%, rgba(49, 46, 129, 0.92), rgba(15, 23, 42, 0.97));
+    z-index: 60; padding: 16px;
+  }
+  .rest-moon { font-size: 70px; animation: dlgBob 2.4s ease-in-out infinite; }
+  .rest-big { font-size: 20px; font-weight: 800; margin: 6px 0; color: var(--wood-dark); }
+  .rest-count { font-size: 64px; font-weight: 900; color: #4338ca; margin: 10px 0; font-variant-numeric: tabular-nums; }
+  .rest-tips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 12px; }
+  .rest-tips span { background: var(--cream-soft); border: 2px solid #d4bea0; border-radius: 12px; padding: 6px 10px; font-weight: 800; font-size: 15px; }
+  #btnRestDone:disabled { filter: grayscale(0.7); opacity: 0.7; cursor: not-allowed; }
+
   @media (max-width: 640px) {
     .feature-grid { grid-template-columns: 1fr; }
+    .dlg-face { font-size: 44px; }
   }
 </style>
 </head>
@@ -272,9 +312,11 @@
         🍎 <div class="bar-wrap"><div class="bar-fill" id="hungerBar" style="width:100%"></div></div>
       </div>
       <div class="pill" id="hudDisguise">🐒 Wild</div>
+      <div class="pill" id="hudPlay" title="Play time left">⏳ 15 min</div>
     </div>
     <div class="hud-actions">
       <button class="hud-btn" id="btnMissions">📋 Missions (Q)</button>
+      <button class="hud-btn" id="btnJournal">📔 Journal (J)</button>
       <button class="hud-btn" id="btnBag">🎒 Bag (B)</button>
       <button class="hud-btn" id="btnDisguise">🧢 Disguise (C)</button>
       <button class="hud-btn" id="btnSave">💾 Save</button>
@@ -318,12 +360,14 @@
         <path d="M47 57 Q55 63 63 57" stroke="#3b200e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
       </svg>
       <h1>Campground Sasquatch</h1>
-      <p class="sub">Sneak snacks, dodge Park Rangers, master 4 woodland mini-games &amp; complete 10 missions!</p>
+      <p class="sub">Sneak snacks, dodge Park Rangers, make forest friends &amp; find 4 secret places!</p>
       <div class="feature-grid">
         <div class="feat"><strong>🎣 Pine Pond Fishing</strong>Reel in Bass, Trout, Salmon &amp; Golden Carp.</div>
         <div class="feat"><strong>⛳ 3-Hole Mini-Golf</strong>Aim, power up &amp; beat Par 9 in the meadow.</div>
         <div class="feat"><strong>🔥 Marshmallow Roast</strong>Toast Perfect S'mores at any campfire.</div>
         <div class="feat"><strong>🔐 Ranger Safe Heist</strong>Crack the 3-tumbler safe without alarms.</div>
+        <div class="feat"><strong>🗺️ 4 Secret Places</strong>Follow big footprints to hidden levels!</div>
+        <div class="feat"><strong>📖 Forest Friends</strong>Read what the animals say. Tap a word to hear it.</div>
       </div>
       <div class="save-summary" id="saveSummary"></div>
       <div class="btn-row">
@@ -331,8 +375,25 @@
         <button class="secondary-btn" id="btnNewGame" style="display:none;">✨ New Game</button>
       </div>
       <p style="margin:12px 0 0; font-size:12px; color:var(--muted); font-weight:700;">
-        Controls: <b>WASD / Arrows</b> Move · <b>Shift</b> Sprint · <b>E / Space</b> Interact · <b>C</b> Disguise · <b>Q</b> Missions · <b>B</b> Bag
+        Controls: <b>WASD / Arrows</b> Move · <b>Shift</b> Sprint · <b>E / Space</b> Interact · <b>C</b> Disguise · <b>Q</b> Missions · <b>B</b> Bag · <b>J</b> Journal
       </p>
+      <p style="margin:6px 0 0; font-size:12px; color:var(--muted); font-weight:700;">⏳ After 15 minutes of play, take a 5-minute rest.</p>
+    </div>
+  </div>
+
+  <!-- Rest Screen (15 min play / 5 min rest) -->
+  <div id="restScreen">
+    <div class="start-card rest-card">
+      <div class="rest-moon">😴</div>
+      <h1>Rest Time!</h1>
+      <p class="rest-big">You played for 15 minutes. Great job, explorer!</p>
+      <p class="rest-big">Now rest your eyes for 5 minutes.</p>
+      <div class="rest-count" id="restCountdown">5:00</div>
+      <div class="rest-tips">
+        <span>💧 Drink some water</span><span>🪟 Look out the window</span><span>🤸 Stretch your body</span>
+      </div>
+      <p class="sub">Your game is saved.</p>
+      <button class="primary-btn" id="btnRestDone" disabled>😴 Resting...</button>
     </div>
   </div>
 
@@ -382,12 +443,13 @@
 (() => {
   'use strict';
 
-  const SAVE_KEY = 'campground_sasquatch_storybook_v3';
-  const WORLD_W = 1960;
-  const WORLD_H = 1400;
+  const SAVE_KEY = 'campground_sasquatch_storybook_v3'; // kept so old saves still load
+  const WORLD_W = 2600;
+  const WORLD_H = 1900;
 
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
+  let VW = 960, VH = 600, DPR = 1;
   const mgCanvas = document.getElementById('mgCanvas');
   const mgCtx = mgCanvas.getContext('2d');
 
@@ -476,6 +538,8 @@
     { id: 'golf_par',    title: 'Par for the Sasquatch', desc: 'Finish 3-hole Mini-Golf at or under Par 9.',           reward: 60, check: s => s.stats.bestGolf !== null && s.stats.bestGolf <= 9 },
     { id: 'safe_crack',  title: 'The Ranger Heist',      desc: 'Crack the Ranger Station Safe without tripping alarms.', reward: 80, check: s => s.stats.safesCracked >= 1 },
     { id: 'rare_fish',   title: 'Golden Catch',          desc: 'Catch a Silver Salmon or Golden Carp.',                reward: 75, check: s => s.stats.rareFish >= 1 },
+    { id: 'explorer',    title: 'Super Explorer',        desc: 'Find all 4 secret places.',                            reward: 60,  check: s => !!s.explore && Object.values(s.explore.found).every(Boolean) },
+    { id: 'hero',        title: 'Forest Hero',           desc: 'Clear all 4 secret places.',                           reward: 120, check: s => !!s.explore && Object.values(s.explore.cleared).every(Boolean) },
     { id: 'legend',      title: 'Campground Legend',     desc: 'Complete 8 missions & own all 5 Raccoon upgrades.',    reward: 150, check: s => countDoneMissions(s, 'legend') >= 8 && Object.values(s.upgrades).every(Boolean) }
   ];
 
@@ -501,6 +565,13 @@
         stolen: 0, sold: 0, disguisedOnce: false, perfectSmores: 0,
         fishCaught: 0, rareFish: 0, bushEscapes: 0, bestGolf: null,
         safesCracked: 0, duckDone: 0
+      },
+      explore: {
+        found: { owl: false, falls: false, cave: false, peak: false },
+        cleared: { owl: false, falls: false, cave: false, peak: false },
+        acorns: { a1: false, a2: false, a3: false, a4: false },
+        talked: {},
+        fog: ''
       },
       lastSaved: null
     };
@@ -556,7 +627,7 @@
     const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 
     const treeSpots = [
-      [75,85],[140,75],[445,75],[615,85],[825,75],[1095,85],[1310,80],[1785,105],[1870,240],
+      [75,85],[140,75],[445,75],[615,85],[825,75],[1095,85],[1310,80],[1785,105],
       [1860,470],[1870,695],[1845,965],[1825,1215],[1590,1285],[1285,1285],[1045,1295],
       [485,1270],[105,1250],[75,1005],[70,795],[80,435],[75,260],[475,445],[1335,270],
       [1370,625],[1705,465],[1695,955],[455,995],[1095,1075],[1185,165],[860,150]
@@ -660,7 +731,14 @@
         upgrades: { ...base.upgrades, ...(parsed.upgrades || {}) },
         stats: { ...base.stats, ...(parsed.stats || {}) },
         duckQuest: { ...base.duckQuest, ...(parsed.duckQuest || {}) },
-        claimedMissions: { ...(parsed.claimedMissions || {}) }
+        claimedMissions: { ...(parsed.claimedMissions || {}) },
+        explore: {
+          ...base.explore, ...(parsed.explore || {}),
+          found: { ...base.explore.found, ...((parsed.explore || {}).found || {}) },
+          cleared: { ...base.explore.cleared, ...((parsed.explore || {}).cleared || {}) },
+          acorns: { ...base.explore.acorns, ...((parsed.explore || {}).acorns || {}) },
+          talked: { ...((parsed.explore || {}).talked || {}) }
+        }
       };
     } catch (_) { return null; }
   }
@@ -673,7 +751,7 @@
     if (saved) {
       const done = countDoneMissions(saved);
       sum.style.display = 'block';
-      sum.innerHTML = `💾 Saved Adventure: Day ${saved.day} · 🪙 ${saved.coins} Coins · 📋 ${done}/${MISSION_DEFS.length} Missions` +
+      sum.innerHTML = `💾 Saved Adventure: Day ${saved.day} · 🪙 ${saved.coins} Coins · 📋 ${done}/${MISSION_DEFS.length} Missions · 🔎 ${secretsFound(saved)}/${SECRETS_TOTAL} Secrets` +
         (saved.lastSaved ? ` · ${saved.lastSaved}` : '');
       playBtn.textContent = '🌲 Continue Adventure';
       newBtn.style.display = 'inline-block';
@@ -717,7 +795,9 @@
     const done = countDoneMissions(state);
     document.getElementById('btnMissions').textContent = `📋 Missions ${done}/${MISSION_DEFS.length} (Q)`;
     document.getElementById('btnBag').textContent = `🎒 Bag ${state.bag.length}/${maxBagSize()} (B)`;
-    document.getElementById('alertBanner').style.display = rangers.some(r => r.state === 'CHASE') ? 'block' : 'none';
+    document.getElementById('alertBanner').style.display = zone === 'camp' && rangers.some(r => r.state === 'CHASE') ? 'block' : 'none';
+    document.getElementById('btnJournal').textContent = `📔 Journal ${secretsFound()}/${SECRETS_TOTAL} (J)`;
+    updatePlayPill();
   }
 
   function checkMissionRewards() {
@@ -758,6 +838,7 @@
     if (onBind) onBind(modalBody);
   }
   function closeModal() {
+    cleanupDialog();
     uiModal.style.display = 'none';
     if (gameState === 'MODAL') { gameState = 'PLAYING'; canvas.focus(); }
   }
@@ -1277,7 +1358,7 @@
   window.addEventListener('keydown', e => {
     if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
     if (gameState === 'START') {
-      if (e.code === 'Enter' || e.code === 'Space') startGame(!!loadSavedState());
+      if ((e.code === 'Enter' || e.code === 'Space') && uiModal.style.display !== 'flex') startGame(!!loadSavedState());
       return;
     }
     if (gameState === 'MINIGAME') {
@@ -1286,8 +1367,14 @@
       if ((e.code === 'Space' || e.code === 'KeyE') && !e.repeat) activeMG?.actionDown?.();
       return;
     }
+    if (gameState === 'REST') return;
     if (gameState === 'MODAL') {
-      if (e.code === 'Escape' || e.code === 'KeyB' || e.code === 'KeyQ') closeModal();
+      if (dialog) {
+        if ((e.code === 'Space' || e.code === 'Enter' || e.code === 'KeyE') && !e.repeat) { e.preventDefault(); dialogNext(); }
+        else if (e.code === 'Escape') closeModal();
+        return;
+      }
+      if (e.code === 'Escape' || e.code === 'KeyB' || e.code === 'KeyQ' || e.code === 'KeyJ') closeModal();
       return;
     }
     keys[e.code] = true;
@@ -1295,6 +1382,7 @@
     if (e.code === 'KeyE' || e.code === 'Space') triggerInteract();
     else if (e.code === 'KeyB') openBagModal();
     else if (e.code === 'KeyQ') openMissionsModal();
+    else if (e.code === 'KeyJ') openJournalModal();
     else if (e.code === 'KeyC') toggleDisguise();
     else if (e.code === 'KeyM') toggleMute();
   });
@@ -1312,7 +1400,10 @@
   function toggleMute() { muted = !muted; document.getElementById('btnMute').textContent = muted ? '🔇' : '🔊'; }
 
   function getNearestInteractable() {
+    if (zone !== 'camp') return Z().interact();
     const px = player.x, py = player.y;
+    const ex = getExplorerInteractable();
+    if (ex) return ex;
     if (Math.hypot(px - 175, py - 690) < 56) return { label: '🛏️ Sleep in Cabin (Next Day)', run: sleepInCabin };
     if (Math.hypot(px - npcs[0].x, py - npcs[0].y) < 60) return { label: "🦝 Open Raccoon's Shop", run: openShopModal };
     if (Math.hypot(px - npcs[1].x, py - npcs[1].y) < 66) return { label: '🐻 Trade Snacks with Bear', run: openBearModal };
@@ -1367,6 +1458,7 @@
     for (const b of buildings) {
       if (x + r > b.x && x - r < b.x + b.w && y + r > b.y && y - r < b.y + b.h) return true;
     }
+    if (isBlockedExplorer(x, y, r)) return true;
     for (const t of trees) {
       if (Math.hypot(x - t.x, y - t.y) < t.r * 0.56 + r) return true;
     }
@@ -1418,7 +1510,11 @@
     }
 
     // Player movement
+    const inZone = zone !== 'camp';
+    const blockedFn = inZone ? (x, y, r) => Z().blocked(x, y, r) : isBlocked;
     let mx = 0, my = 0;
+    if (inZone && Z().grid) { /* grid zones move themselves */ }
+    else {
     if (keys['KeyW'] || keys['ArrowUp']) my -= 1;
     if (keys['KeyS'] || keys['ArrowDown']) my += 1;
     if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
@@ -1430,8 +1526,8 @@
       let spd = player.sprinting ? (state.upgrades.shoes ? 268 : 212) : 148;
       if (state.hunger < 15) spd *= 0.72;
       const nx = player.x + mx * spd * dt, ny = player.y + my * spd * dt;
-      if (!isBlocked(nx, player.y, player.r)) player.x = nx;
-      if (!isBlocked(player.x, ny, player.r)) player.y = ny;
+      if (!blockedFn(nx, player.y, player.r)) player.x = nx;
+      if (!blockedFn(player.x, ny, player.r)) player.y = ny;
       player.facing = Math.atan2(my, mx);
       player.walkPhase += dt * (player.sprinting ? 16 : 10);
       if (player.sprinting) {
@@ -1443,6 +1539,16 @@
       }
     } else {
       player.walkPhase = 0;
+    }
+    }
+
+    if (inZone) {
+      player.hidden = false;
+      Z().update(dt);
+      clampCamera(Z().w, Z().h);
+      updatePrompt();
+      updateHUD();
+      return;
     }
 
     // Bush hiding
@@ -1515,15 +1621,18 @@
       }
     }
 
-    camera.x = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
-    camera.y = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
+    updateExplorerCamp();
+    camera.x = Math.max(0, Math.min(WORLD_W - VW, player.x - VW / 2));
+    camera.y = Math.max(0, Math.min(WORLD_H - VH, player.y - VH / 2));
 
+    updatePrompt();
+    updateHUD();
+  }
+  function updatePrompt() {
     const act = getNearestInteractable();
     const promptEl = document.getElementById('interactPrompt');
-    if (act) { promptEl.textContent = `${act.label}  [E / Space]`; promptEl.style.display = 'block'; }
+    if (act) { promptEl.textContent = `${act.label}  [E]`; promptEl.style.display = 'block'; }
     else promptEl.style.display = 'none';
-
-    updateHUD();
   }
 
   // ==========================================================
@@ -1789,8 +1898,14 @@
   }
 
   function renderWorld(timeSec) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, VW, VH);
     const isNight = state.timeMin >= 18.5 * 60 || state.timeMin < 6 * 60;
+    if (zone !== 'camp') {
+      Z().render(timeSec);
+      drawScreenEffects(timeSec, false);
+      return;
+    }
 
     ctx.save();
     ctx.translate(-Math.round(camera.x), -Math.round(camera.y));
@@ -1798,6 +1913,10 @@
     // 1. Lush Pacific Northwest Meadow
     ctx.fillStyle = '#5fa84c';
     ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+    for (const m of meadowPatches) {
+      if (m.x + m.rx < camera.x || m.x - m.rx > camera.x + VW || m.y + m.ry < camera.y || m.y - m.ry > camera.y + VH) continue;
+      ctx.fillStyle = m.c; ctx.beginPath(); ctx.ellipse(m.x, m.y, m.rx, m.ry, 0, 0, Math.PI * 2); ctx.fill();
+    }
 
     // Mini-Golf Meadow (NE)
     ctx.fillStyle = '#4e9643';
@@ -1806,11 +1925,12 @@
     // Grass tufts & Wildflowers
     ctx.fillStyle = '#539941';
     for (const g of grassTufts) {
-      if (g.x < camera.x - 30 || g.x > camera.x + canvas.width + 30 || g.y < camera.y - 30 || g.y > camera.y + canvas.height + 30) continue;
-      ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x - 4 * g.s, g.y - 8 * g.s); ctx.lineTo(g.x, g.y - 3 * g.s); ctx.lineTo(g.x + 4 * g.s, g.y - 9 * g.s); ctx.lineTo(g.x + 3 * g.s, g.y); ctx.fill();
+      if (g.x < camera.x - 30 || g.x > camera.x + VW + 30 || g.y < camera.y - 30 || g.y > camera.y + VH + 30) continue;
+      const gw = Math.sin(timeSec * 2 + g.x * 0.03 + g.y * 0.02) * 2.2 * g.s;
+      ctx.beginPath(); ctx.moveTo(g.x, g.y); ctx.lineTo(g.x - 4 * g.s + gw, g.y - 8 * g.s); ctx.lineTo(g.x, g.y - 3 * g.s); ctx.lineTo(g.x + 4 * g.s + gw, g.y - 9 * g.s); ctx.lineTo(g.x + 3 * g.s, g.y); ctx.fill();
     }
     for (const f of wildflowers) {
-      if (f.x < camera.x - 20 || f.x > camera.x + canvas.width + 20 || f.y < camera.y - 20 || f.y > camera.y + canvas.height + 20) continue;
+      if (f.x < camera.x - 20 || f.x > camera.x + VW + 20 || f.y < camera.y - 20 || f.y > camera.y + VH + 20) continue;
       ctx.fillStyle = f.c; ctx.beginPath(); ctx.arc(f.x, f.y, 3, 0, Math.PI * 2); ctx.fill();
     }
 
@@ -1823,11 +1943,18 @@
       ctx.moveTo(885, 415); ctx.lineTo(885, 875); ctx.lineTo(780, 900);
       ctx.moveTo(445, 710); ctx.lineTo(445, 1105); ctx.lineTo(260, 1120);
       ctx.moveTo(885, 835); ctx.lineTo(1355, 835); ctx.lineTo(1355, 1015);
+      ctx.moveTo(1544, 285); ctx.lineTo(2000, 300); ctx.lineTo(2380, 420);
+      ctx.moveTo(2000, 300); ctx.lineTo(2050, 1010); ctx.lineTo(2210, 1010);
+      ctx.moveTo(1355, 1015); ctx.lineTo(1355, 1560); ctx.lineTo(1780, 1700);
+      ctx.moveTo(1355, 1560); ctx.lineTo(700, 1560); ctx.lineTo(560, 1690);
+      ctx.moveTo(2050, 1010); ctx.lineTo(2050, 1540); ctx.lineTo(1355, 1560);
       ctx.stroke();
     };
     drawRoads('#ad8856', 54);
     drawRoads('#d9b882', 44);
     drawRoads('rgba(150, 112, 66, 0.25)', 18);
+    drawExplorerGround(timeSec);
+    drawFootprints(timeSec);
 
     // 3. Pine Pond & Wooden Dock
     ctx.fillStyle = '#e5cf9c';
@@ -1844,6 +1971,18 @@
       ctx.globalAlpha = 1 - rr / 34;
       ctx.beginPath(); ctx.ellipse(pond.x - 75 + i * 55, pond.y - 30 + (i % 2) * 58, rr * 1.4, rr * 0.65, 0, 0, Math.PI * 2); ctx.stroke();
     }
+    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(pond.x, pond.y, pond.rx, pond.ry, 0, 0, Math.PI * 2); ctx.clip();
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    for (let i = 0; i < 12; i++) {
+      const sxp = pond.x - pond.rx + ((i * 67 + timeSec * 18) % (pond.rx * 2));
+      const syp = pond.y - pond.ry + 15 + (i * 41) % (pond.ry * 2 - 20);
+      const a = 0.5 + 0.5 * Math.sin(timeSec * 2 + i);
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.moveTo(sxp, syp); ctx.lineTo(sxp + 16, syp); ctx.stroke();
+    }
+    ctx.restore();
     ctx.globalAlpha = 1;
     pondFish.forEach(f => {
       const fx = pond.x + Math.cos(f.a) * f.rx, fy = pond.y + Math.sin(f.a) * f.ry;
@@ -1919,6 +2058,8 @@
 
     // 6. NPCs
     npcs.forEach(n => drawNPC(n, timeSec));
+    drawFriends(timeSec);
+    drawExplorerSparkles(timeSec);
 
     // 7. Campers
     for (const c of campers) {
@@ -1969,6 +2110,7 @@
 
     // 9. Shaggy Monkey / Sasquatch Protagonist
     if (!player.hidden) drawShaggyMonkey(player.x, player.y, timeSec);
+    drawOakAndFalls(timeSec);
 
     // 10. Hiding Bushes (with Peeking Eyes when Player is Inside!)
     for (const b of bushes) {
@@ -1995,9 +2137,11 @@
 
     // 11. Multi-Tiered Pine Trees
     for (const t of trees) {
-      if (t.x < camera.x - 80 || t.x > camera.x + canvas.width + 80 || t.y < camera.y - 80 || t.y > camera.y + canvas.height + 80) continue;
+      if (t.x < camera.x - 80 || t.x > camera.x + VW + 80 || t.y < camera.y - 80 || t.y > camera.y + VH + 80) continue;
       drawLayeredPine(t, timeSec);
     }
+
+    drawButterflies(timeSec, isNight);
 
     // 12. Particles (Dust Puffs, Embers, Chimney Smoke)
     for (const p of particles) {
@@ -2013,13 +2157,13 @@
     const hr = state.timeMin / 60;
     if (hr >= 16.5 && hr < 19.2) {
       const a = Math.sin(((hr - 16.5) / 2.7) * Math.PI) * 0.24;
-      ctx.fillStyle = `rgba(245, 130, 50, ${a.toFixed(3)})`; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = `rgba(245, 130, 50, ${a.toFixed(3)})`; ctx.fillRect(0, 0, VW, VH);
     } else if (hr >= 19.2 || hr < 6) {
-      ctx.fillStyle = 'rgba(14, 24, 52, 0.48)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(14, 24, 52, 0.48)'; ctx.fillRect(0, 0, VW, VH);
       stars.forEach(s => {
         const tw = 0.45 + 0.55 * Math.sin(timeSec * 2.5 + s.phase);
         ctx.fillStyle = `rgba(255, 253, 230, ${(0.75 * tw).toFixed(2)})`;
-        ctx.beginPath(); ctx.arc(s.x * canvas.width, s.y * canvas.height, s.r, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(s.x * VW, s.y * VH, s.r, 0, Math.PI * 2); ctx.fill();
       });
     }
     if (hr >= 17.5 || hr < 6) {
@@ -2034,7 +2178,7 @@
     }
 
     // 14. Mini-Map (bottom-left)
-    const mw = 152, mh = 108, mx = 12, my = canvas.height - mh - 12;
+    const mw = 182, mh = 133, mx = 12, my = VH - mh - 12;
     ctx.fillStyle = 'rgba(20, 34, 22, 0.84)';
     drawRoundRect(ctx, mx, my, mw, mh, 12); ctx.fill();
     ctx.strokeStyle = '#6c4f33'; ctx.lineWidth = 2.5; ctx.stroke();
@@ -2042,8 +2186,1220 @@
     ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(mx + pond.x * sx, my + pond.y * sy, pond.rx * sx, pond.ry * sy, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#d97706'; buildings.forEach(b => ctx.fillRect(mx + b.x * sx, my + b.y * sy, Math.max(5, b.w * sx), Math.max(5, b.h * sy)));
     ctx.fillStyle = '#ef4444'; rangers.forEach(r => { ctx.beginPath(); ctx.arc(mx + r.x * sx, my + r.y * sy, 3.2, 0, Math.PI * 2); ctx.fill(); });
+    ensureFog();
+    ctx.fillStyle = 'rgba(12, 20, 14, 0.92)';
+    const cw = FOG_CELL * sx, chh = FOG_CELL * sy;
+    for (let fy = 0; fy < FOG_ROWS; fy++) for (let fx = 0; fx < FOG_COLS; fx++) {
+      if (!fogArr[fy * FOG_COLS + fx]) ctx.fillRect(mx + fx * cw - 0.5, my + fy * chh - 0.5, cw + 1, chh + 1);
+    }
+    ctx.font = '11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    SECRET_ORDER.forEach(k => { if (state.explore.found[k]) ctx.fillText(state.explore.cleared[k] ? '⭐' : SECRETS[k].icon, mx + SECRETS[k].x * sx, my + SECRETS[k].y * sy); });
+    ctx.textBaseline = 'alphabetic';
+    ctx.strokeStyle = '#6c4f33'; ctx.lineWidth = 2.5; drawRoundRect(ctx, mx, my, mw, mh, 12); ctx.stroke();
     ctx.fillStyle = '#4ade80'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.arc(mx + player.x * sx, my + player.y * sy, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    drawScreenEffects(timeSec, isNight);
+  }
+
+  // ==========================================================
+  // EXPLORER EXPANSION: Forest Friends, Secret Places & Rest Timer
+  // ==========================================================
+  const OAK = { x: 2380, y: 290, r: 55 };
+  const MOUNTAIN = { x: 2440, y: 1010, rx: 200, ry: 230 };
+  const CLIFF = { x1: 180, x2: 660, y: 1740 };
+  const FALLS_POOL = { x: 420, y: 1620, rx: 140, ry: 45 };
+  const HILL = { x: 1780, y: 1880, r: 105 };
+
+  const SECRETS = {
+    owl:   { name: "Owl's Treehouse",      icon: '🦉', sticker: '🦉', x: 2380, y: 372, trail: [[2010, 300], [2180, 350], [2330, 395]] },
+    falls: { name: 'Behind the Waterfall', icon: '💧', sticker: '🐚', x: 420,  y: 1705, trail: [[700, 1560], [610, 1650], [480, 1712]] },
+    cave:  { name: 'Firefly Cave',         icon: '✨', sticker: '🌟', x: 1780, y: 1752, trail: [[1600, 1640], [1700, 1690], [1770, 1740]] },
+    peak:  { name: 'Snowy Peak',           icon: '❄️', sticker: '👑', x: 2215, y: 1010, trail: [[2060, 1000], [2140, 1012], [2200, 1010]] }
+  };
+  const SECRET_ORDER = ['owl', 'falls', 'cave', 'peak'];
+
+  const ACORNS = [
+    { id: 'a1', x: 2545, y: 75 }, { id: 'a2', x: 60, y: 1860 },
+    { id: 'a3', x: 1090, y: 1870 }, { id: 'a4', x: 2550, y: 1860 }
+  ];
+
+  const piecesCount = (s = state) => ['owl', 'falls', 'cave'].filter(k => s.explore.cleared[k]).length;
+  const countTrue = o => Object.values(o).filter(Boolean).length;
+  function secretsFound(s = state) {
+    const e = s.explore;
+    return countTrue(e.found) + countTrue(e.cleared) + countTrue(e.acorns);
+  }
+  const SECRETS_TOTAL = 12;
+
+  // --- Forest Friends (reading buddies) ---
+  const FRIENDS = [
+    { id: 'hugo', name: 'Hugo the Hedgehog', icon: '🦔', x: 360, y: 840,
+      lines: s => secretsFound(s) >= SECRETS_TOTAL
+        ? ['Wow! You found every secret!', 'You are the best explorer in the forest.', 'I am so proud of you!']
+        : ['Hi! I am Hugo the Hedgehog.', 'This forest has four secret places.', 'Look for big footprints on the ground.', 'My friends can help you. Go and say hi!'] },
+    { id: 'sunny', name: 'Sunny the Squirrel', icon: '🐿️', x: 2160, y: 560,
+      lines: s => s.explore.cleared.owl
+        ? ['You met Ollie the Owl!', 'He loves to read. Just like you!']
+        : ['Hello! I am Sunny. I love nuts!', 'There is a very big old tree up the road.', 'I saw a little door in the tree.', 'An owl lives inside. Go and see!'] },
+    { id: 'tommy', name: 'Tommy the Turtle', icon: '🐢', x: 720, y: 1700,
+      lines: s => s.explore.cleared.falls
+        ? ['You went behind the waterfall!', 'That was very brave.']
+        : ['Hi. I am Tommy. I am slow, but I see a lot.', 'Can you hear the water? Splash, splash!', 'There is a secret path behind the waterfall.', 'Walk on the rocks next to the pool.'] },
+    { id: 'fred', name: 'Fred the Frog', icon: '🐸', x: 1500, y: 1700,
+      lines: s => s.explore.cleared.cave
+        ? ['Ribbit! You woke up the crystal!', 'The fireflies like you.']
+        : ['Ribbit! I am Fred the Frog.', 'There is a dark cave near here.', 'Two bushes hide the door.', 'Find the fireflies. They give you light!', 'Watch out for the bats!'] },
+    { id: 'daisy', name: 'Daisy the Deer', icon: '🦌', x: 2140, y: 1110,
+      lines: s => piecesCount(s) >= 3
+        ? ['You have three map pieces!', 'The big rock can move now.', 'Go up the snowy mountain!']
+        : ['Hello, I am Daisy the Deer.', 'Look at the big snowy mountain!', 'A big rock is on the path.', `Find three map pieces. You have ${piecesCount(s)}.`, 'Then the rock will move.'] },
+    { id: 'rosie', name: 'Rosie the Rabbit', icon: '🐰', x: 1960, y: 1640,
+      lines: s => countTrue(s.explore.acorns) >= 4
+        ? ['Hop hop! You found all my acorns!', 'You have sharp eyes!']
+        : ['Hop hop! I am Rosie the Rabbit.', 'I hid four golden acorns.', 'They are in the corners of the park.', 'Look for a sparkle!', `You found ${countTrue(s.explore.acorns)} so far.`] }
+  ];
+
+  // --- Extra camp scenery ---
+  bushes.push({ x: 1735, y: 1722, r: 30 }, { x: 1828, y: 1722, r: 30 });
+  const meadowPatches = [];
+  const butterflies = [];
+  (function buildExplorerDecor() {
+    let seed = 4242;
+    const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const roadSegs = [
+      [[1544, 285], [2000, 300]], [[2000, 300], [2380, 420]], [[2000, 300], [2050, 1010]], [[2050, 1010], [2210, 1010]],
+      [[1355, 1015], [1355, 1560]], [[1355, 1560], [1780, 1700]], [[1355, 1560], [700, 1560]], [[700, 1560], [560, 1690]],
+      [[2050, 1010], [2050, 1540]], [[2050, 1540], [1355, 1560]]
+    ];
+    const distSeg = (px, py, [[ax, ay], [bx, by]]) => {
+      const dx = bx - ax, dy = by - ay, l = dx * dx + dy * dy;
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l));
+      return Math.hypot(px - ax - t * dx, py - ay - t * dy);
+    };
+    const keep = [
+      ...FRIENDS.map(f => [f.x, f.y]), ...ACORNS.map(a => [a.x, a.y]),
+      ...SECRET_ORDER.map(k => [SECRETS[k].x, SECRETS[k].y]),
+      [OAK.x, OAK.y], [HILL.x, HILL.y - 40], [FALLS_POOL.x, FALLS_POOL.y]
+    ];
+    let tries = 0;
+    while (tries++ < 900 && trees.length < 105) {
+      const x = 50 + rand() * (WORLD_W - 100), y = 50 + rand() * (WORLD_H - 100);
+      if (x < 1940 && y < 1390) continue;
+      if (keep.some(([kx, ky]) => Math.hypot(x - kx, y - ky) < 140)) continue;
+      if (roadSegs.some(sg => distSeg(x, y, sg) < 72)) continue;
+      if (bushes.some(b => Math.hypot(x - b.x, y - b.y) < 80)) continue;
+      const mdx = (x - MOUNTAIN.x) / (MOUNTAIN.rx + 70), mdy = (y - MOUNTAIN.y) / (MOUNTAIN.ry + 70);
+      if (mdx * mdx + mdy * mdy < 1) continue;
+      if (x > CLIFF.x1 - 60 && x < CLIFF.x2 + 60 && y > FALLS_POOL.y - 90) continue;
+      if (Math.hypot(x - HILL.x, y - HILL.y) < HILL.r + 90) continue;
+      if (x > 1880 && x < 2120 && y > 1560 && y < 1720) continue; // Rosie's garden
+      if (trees.some(t => Math.hypot(x - t.x, y - t.y) < 70)) continue;
+      trees.push({ x, y, r: 28 + Math.floor(rand() * 3) * 6, shade: Math.floor(rand() * 2), phase: rand() * Math.PI * 2 });
+    }
+    const cols = ['rgba(120, 190, 90, 0.35)', 'rgba(70, 140, 60, 0.30)', 'rgba(150, 200, 100, 0.25)'];
+    for (let i = 0; i < 70; i++) {
+      meadowPatches.push({ x: rand() * WORLD_W, y: rand() * WORLD_H, rx: 80 + rand() * 180, ry: 50 + rand() * 110, c: cols[i % 3] });
+    }
+    for (let i = 0; i < 260; i++) grassTufts.push({ x: 40 + rand() * (WORLD_W - 80), y: 40 + rand() * (WORLD_H - 80), s: 0.75 + rand() * 0.6 });
+    const fCols = ['#fef08a', '#fda4af', '#bae6fd', '#ffffff', '#fbcfe8', '#c4b5fd'];
+    for (let i = 0; i < 130; i++) wildflowers.push({ x: 50 + rand() * (WORLD_W - 100), y: 50 + rand() * (WORLD_H - 100), c: fCols[Math.floor(rand() * fCols.length)] });
+    const bCols = ['#f472b6', '#facc15', '#60a5fa', '#fb923c', '#a78bfa'];
+    for (let i = 0; i < 14; i++) butterflies.push({ x: 150 + rand() * (WORLD_W - 300), y: 150 + rand() * (WORLD_H - 300), ph: rand() * 10, c: bCols[i % bCols.length] });
+  })();
+
+  function isBlockedExplorer(x, y, r) {
+    if (Math.hypot(x - OAK.x, y - OAK.y) < OAK.r + r) return true;
+    const mdx = (x - MOUNTAIN.x) / (MOUNTAIN.rx + r), mdy = (y - MOUNTAIN.y) / (MOUNTAIN.ry + r);
+    if (mdx * mdx + mdy * mdy < 1) return true;
+    if (x > CLIFF.x1 && x < CLIFF.x2 && y > CLIFF.y - r) return true;
+    const pdx = (x - FALLS_POOL.x) / (FALLS_POOL.rx + r * 0.6), pdy = (y - FALLS_POOL.y) / (FALLS_POOL.ry + r * 0.6);
+    if (pdx * pdx + pdy * pdy < 1) return true;
+    if (Math.hypot(x - HILL.x, y - HILL.y) < HILL.r + r) return true;
+    return false;
+  }
+
+  // --- Speech (browser voice) ---
+  function speakText(t) {
+    if (muted) return;
+    try {
+      if (!window.speechSynthesis) return;
+      const u = new SpeechSynthesisUtterance(String(t).replace(/[^A-Za-z0-9\s'!?.,]/g, ' '));
+      u.lang = 'en-US'; u.rate = 0.82; u.pitch = 1.1;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  // --- Reading Dialogue Box ---
+  let dialog = null;
+  function openDialog(name, icon, lines, onDone) {
+    openModal(`${icon} ${name}`, `
+      <div class="dlg">
+        <div class="dlg-face">${icon}</div>
+        <div class="dlg-text" id="dlgText"></div>
+      </div>
+      <div class="dlg-row">
+        <button class="secondary-btn" id="dlgSay">🔊 Read to me</button>
+        <span class="dlg-count" id="dlgCount"></span>
+        <button class="primary-btn" id="dlgNext">Next ▶</button>
+      </div>
+      <p class="dlg-tip">Tip: tap a word to hear it.</p>`, body => {
+      dialog = { lines, idx: 0, shown: 0, words: [], timer: null, onDone };
+      body.querySelector('#dlgSay').addEventListener('click', e => { e.currentTarget.blur(); speakText(dialog?.lines[dialog.idx] || ''); });
+      body.querySelector('#dlgNext').addEventListener('click', e => { e.currentTarget.blur(); dialogNext(); });
+      showDialogLine();
+    });
+  }
+  function showDialogLine() {
+    if (!dialog) return;
+    const el = document.getElementById('dlgText');
+    clearInterval(dialog.timer);
+    el.innerHTML = '';
+    dialog.words = dialog.lines[dialog.idx].split(' ').map(w => {
+      const sp = document.createElement('span');
+      sp.className = 'w hidden';
+      sp.textContent = w;
+      sp.addEventListener('click', () => {
+        speakText(w.replace(/[^A-Za-z0-9']/g, ''));
+        sp.classList.remove('said'); void sp.offsetWidth; sp.classList.add('said');
+      });
+      el.appendChild(sp);
+      el.appendChild(document.createTextNode(' '));
+      return sp;
+    });
+    dialog.shown = 0;
+    dialog.timer = setInterval(() => {
+      if (!dialog) return;
+      const sp = dialog.words[dialog.shown++];
+      if (sp) { sp.classList.remove('hidden'); playTone(660 + (dialog.shown % 4) * 60, 0.03, 'sine', 0.025); }
+      if (dialog.shown >= dialog.words.length) clearInterval(dialog.timer);
+    }, 170);
+    const last = dialog.idx === dialog.lines.length - 1;
+    document.getElementById('dlgNext').textContent = last ? 'Bye! 👋' : 'Next ▶';
+    document.getElementById('dlgCount').textContent = `${dialog.idx + 1} / ${dialog.lines.length}`;
+  }
+  function dialogNext() {
+    if (!dialog) return;
+    if (dialog.shown < dialog.words.length) {
+      clearInterval(dialog.timer);
+      dialog.words.forEach(sp => sp.classList.remove('hidden'));
+      dialog.shown = dialog.words.length;
+      return;
+    }
+    dialog.idx++;
+    if (dialog.idx >= dialog.lines.length) {
+      const done = dialog.onDone;
+      closeModal();
+      if (done) done();
+      return;
+    }
+    showDialogLine();
+  }
+  function cleanupDialog() {
+    if (dialog) clearInterval(dialog.timer);
+    dialog = null;
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (_) {}
+  }
+
+  function talkToFriend(f) {
+    const first = !state.explore.talked[f.id];
+    state.explore.talked[f.id] = true;
+    openDialog(f.name, f.icon, f.lines(state), () => {
+      if (first) { state.coins += 5; sfx.coin(); showToast(`📖 Great reading! +5 coins from ${f.name.split(' ')[0]}!`); }
+      updateHUD(); saveGame(false);
+    });
+  }
+
+  // --- Journal ---
+  function openJournalModal() {
+    const e = state.explore;
+    const rows = SECRET_ORDER.map(k => {
+      const sc = SECRETS[k];
+      const status = e.cleared[k] ? '⭐ Cleared!' : (e.found[k] ? '🚪 Found, not cleared' : '❓ Not found yet');
+      return `<div class="item-row ${e.cleared[k] ? 'done' : ''}">
+        <div class="item-info"><strong>${e.found[k] ? sc.icon + ' ' + sc.name : '❓ ??? Secret Place'}</strong><span>${status}</span></div>
+        <div style="font-size:30px;">${e.cleared[k] ? sc.sticker : '▫️'}</div></div>`;
+    }).join('');
+    const acorns = ACORNS.map(a => e.acorns[a.id] ? '🌰' : '▫️').join(' ');
+    const pieces = ['owl', 'falls', 'cave'].map(k => e.cleared[k] ? '🧩' : '▫️').join(' ');
+    const friends = FRIENDS.map(f => `<span title="${f.name}" style="font-size:28px;opacity:${e.talked[f.id] ? 1 : 0.25}">${f.icon}</span>`).join(' ');
+    openModal('📔 Explorer Journal', `
+      <div class="journal-top">🔎 Secrets found: <b>${secretsFound()} / ${SECRETS_TOTAL}</b></div>
+      ${rows}
+      <div class="item-row"><div class="item-info"><strong>🧩 Map pieces</strong><span>Find 3 to open the mountain path.</span></div><div style="font-size:24px;">${pieces}</div></div>
+      <div class="item-row"><div class="item-info"><strong>🌰 Golden acorns</strong><span>Hidden in the corners of the park.</span></div><div style="font-size:24px;">${acorns}</div></div>
+      <div class="item-row"><div class="item-info"><strong>📖 Forest friends</strong><span>Talk to everyone!</span></div><div>${friends}</div></div>`);
+  }
+
+  // --- Fog of War (mini-map) ---
+  const FOG_CELL = 100;
+  const FOG_COLS = Math.ceil(WORLD_W / FOG_CELL), FOG_ROWS = Math.ceil(WORLD_H / FOG_CELL);
+  let fogArr = null;
+  function ensureFog() {
+    if (fogArr && fogArr.length === FOG_COLS * FOG_ROWS) return;
+    const src = state.explore.fog || '';
+    fogArr = new Uint8Array(FOG_COLS * FOG_ROWS);
+    for (let i = 0; i < fogArr.length; i++) fogArr[i] = src[i] === '1' ? 1 : 0;
+  }
+  function revealFog() {
+    ensureFog();
+    const cx = Math.floor(player.x / FOG_CELL), cy = Math.floor(player.y / FOG_CELL);
+    let changed = false;
+    for (let y = cy - 4; y <= cy + 4; y++) for (let x = cx - 5; x <= cx + 5; x++) {
+      if (x < 0 || y < 0 || x >= FOG_COLS || y >= FOG_ROWS) continue;
+      if (Math.hypot((x - cx) * 0.85, y - cy) > 4.2) continue;
+      const i = y * FOG_COLS + x;
+      if (!fogArr[i]) { fogArr[i] = 1; changed = true; }
+    }
+    if (changed) state.explore.fog = Array.from(fogArr).join('');
+  }
+
+  // --- Discovery & camp interactions ---
+  function discoverSecret(k) {
+    if (state.explore.found[k]) return;
+    state.explore.found[k] = true;
+    sfx.win();
+    showToast(`🔎 You found a secret place: ${SECRETS[k].icon} ${SECRETS[k].name}!`, 3400);
+    checkMissionRewards(); saveGame(false);
+  }
+  function updateExplorerCamp() {
+    for (const k of SECRET_ORDER) {
+      if (!state.explore.found[k] && Math.hypot(player.x - SECRETS[k].x, player.y - SECRETS[k].y) < 120) discoverSecret(k);
+    }
+    revealFog();
+  }
+  function getExplorerInteractable() {
+    const px = player.x, py = player.y;
+    for (const f of FRIENDS) {
+      if (Math.hypot(px - f.x, py - f.y) < 62) return { label: `💬 Talk to ${f.name}`, run: () => talkToFriend(f) };
+    }
+    for (const a of ACORNS) {
+      if (!state.explore.acorns[a.id] && Math.hypot(px - a.x, py - a.y) < 55) {
+        return { label: '🌰 Pick up the Golden Acorn!', run: () => {
+          state.explore.acorns[a.id] = true; state.coins += 20; sfx.coin();
+          showToast(`🌰 Golden acorn! (${countTrue(state.explore.acorns)}/4) +20 coins`, 2800);
+          checkMissionRewards(); updateHUD(); saveGame(true);
+        } };
+      }
+    }
+    for (const k of SECRET_ORDER) {
+      const sc = SECRETS[k];
+      if (Math.hypot(px - sc.x, py - sc.y) < 60) {
+        if (k === 'peak' && piecesCount() < 3) {
+          return { label: `🪨 A big rock blocks the path (🧩 ${piecesCount()}/3)`, run: () => showToast('🪨 Bring 3 map pieces 🧩 to move the rock! Ask Daisy the Deer.', 3200) };
+        }
+        return { label: `🚪 Go into ${sc.icon} ${sc.name}`, run: () => enterZone(k) };
+      }
+    }
+    return null;
+  }
+
+  // ==========================================================
+  // SECRET ZONES
+  // ==========================================================
+  let zone = 'camp';
+  const Z = () => ZONES[zone];
+
+  function enterZone(k) {
+    zone = k;
+    const z = ZONES[k];
+    z.reset();
+    player.x = z.spawn.x; player.y = z.spawn.y; player.hidden = false;
+    rangers.forEach(r => { r.state = 'PATROL'; r.alertTimer = 0; });
+    clearKeys();
+    sfx.win();
+    showToast(`${z.title}`, 2600);
+    if (z.intro) setTimeout(() => { if (zone === k && gameState === 'PLAYING') showToast(z.intro, 4200); }, 1500);
+  }
+  function exitZone() {
+    const back = Z().back;
+    zone = 'camp';
+    player.x = back.x; player.y = back.y;
+    clearKeys();
+    sfx.pickup();
+    showToast('🌲 Back to the campground!');
+    saveGame(false);
+  }
+  function clearZone(k) {
+    const sc = SECRETS[k];
+    if (state.explore.cleared[k]) {
+      state.coins += 10; sfx.coin(); updateHUD(); saveGame(false);
+      openDialog('Well done!', '🎉', ['You did it again!', 'Here are 10 coins for playing.']);
+      return;
+    }
+    state.explore.cleared[k] = true;
+    const reward = k === 'peak' ? 100 : 40;
+    state.coins += reward;
+    sfx.win();
+    checkMissionRewards(); updateHUD(); saveGame(true);
+    const lines = k === 'peak'
+      ? ['You reached the top of Snowy Peak!', 'You got the Crystal Crown sticker!', `You also got ${reward} coins.`, 'You are a true forest explorer!']
+      : ['You did it!', `You got a sticker and ${reward} coins.`, `You also got a map piece. You have ${piecesCount()} of 3.`,
+         piecesCount() >= 3 ? 'Now go to the snowy mountain!' : 'Find more secret places!'];
+    openDialog('Hooray!', sc.sticker, lines);
+  }
+
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function drawBubble(c, x, y, text, size = 22, bg = '#fffdf7') {
+    c.font = `900 ${size}px "Fredoka", "Nunito", sans-serif`;
+    const w = c.measureText(text).width + 34, h = size + 22;
+    c.fillStyle = 'rgba(0,0,0,0.22)'; drawRoundRect(c, x - w / 2 + 3, y - h + 4, w, h, 16); c.fill();
+    c.fillStyle = bg; c.strokeStyle = '#452c17'; c.lineWidth = 3;
+    drawRoundRect(c, x - w / 2, y - h, w, h, 16); c.fill(); c.stroke();
+    c.beginPath(); c.moveTo(x - 10, y - 1); c.lineTo(x, y + 12); c.lineTo(x + 10, y - 1); c.fill();
+    c.fillStyle = '#2c1f14'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(text, x, y - h / 2 + 1);
+    c.textBaseline = 'alphabetic';
+  }
+  function drawEmoji(c, e, x, y, size) {
+    c.font = `${size}px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillStyle = '#000';
+    c.fillText(e, x, y);
+    c.textBaseline = 'alphabetic';
+  }
+  function drawExitDoor(c, x, y, t, label) {
+    const g = 0.5 + 0.5 * Math.sin(t * 3);
+    c.fillStyle = `rgba(253, 224, 71, ${0.25 + g * 0.25})`;
+    c.beginPath(); c.arc(x, y, 34, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#fffbeb'; c.strokeStyle = '#452c17'; c.lineWidth = 2.5;
+    drawRoundRect(c, x - 44, y + 22, 88, 22, 8); c.fill(); c.stroke();
+    c.fillStyle = '#452c17'; c.font = '900 12px sans-serif'; c.textAlign = 'center';
+    c.fillText(label, x, y + 37);
+    drawEmoji(c, '🚪', x, y - 2, 30);
+  }
+
+  // ---------- 1. Owl's Treehouse: word & picture reading game ----------
+  const WORDS_EASY = [['CAT', '🐱'], ['DOG', '🐶'], ['SUN', '☀️'], ['BUS', '🚌'], ['PIG', '🐷'], ['HAT', '🎩'], ['BEE', '🐝'], ['EGG', '🥚'], ['BED', '🛏️'], ['KEY', '🔑'], ['CUP', '🥤'], ['BOX', '📦']];
+  const WORDS_MID = [['FISH', '🐟'], ['TREE', '🌳'], ['MOON', '🌙'], ['STAR', '⭐'], ['FROG', '🐸'], ['CAKE', '🎂'], ['DUCK', '🦆'], ['BEAR', '🐻'], ['BALL', '⚽'], ['BOAT', '⛵'], ['BOOK', '📖'], ['MILK', '🥛']];
+  const WORDS_HARD = [['APPLE', '🍎'], ['HOUSE', '🏠'], ['TRAIN', '🚂'], ['SNAKE', '🐍'], ['HORSE', '🐴'], ['FLOWER', '🌸'], ['RAINBOW', '🌈'], ['PIZZA', '🍕'], ['ROCKET', '🚀'], ['BANANA', '🍌'], ['TURTLE', '🐢'], ['CASTLE', '🏰']];
+  const OWL_ROUNDS = 6;
+
+  const owlZone = {
+    title: "🦉 Owl's Treehouse", intro: '💬 Talk to Ollie the Owl!', w: 1000, h: 720,
+    spawn: { x: 500, y: 600 }, back: { x: 2380, y: 410 }, exit: { x: 500, y: 668 },
+    owl: { x: 500, y: 190 },
+    cardPos: [[180, 430], [393, 470], [607, 470], [820, 430]],
+    reset() { this.started = false; this.round = 0; this.cards = []; this.target = null; this.msg = ''; this.wrong = 0; this.pending = 0; this.stars = []; },
+    blocked(x, y, r) {
+      if (x < 60 + r || x > this.w - 60 + -r || y < 250 || y > this.h - 40 - r) return true;
+      return false;
+    },
+    newRound() {
+      const pool = this.round < 2 ? WORDS_EASY : (this.round < 4 ? WORDS_MID : WORDS_HARD);
+      const pick = shuffle(pool.slice()).slice(0, 4);
+      this.target = pick[0];
+      this.cards = shuffle(pick.slice()).map((wd, i) => ({ word: wd[0], pic: wd[1], x: this.cardPos[i][0], y: this.cardPos[i][1], shake: 0, ok: false }));
+      this.msg = `Find the ${this.target[0]}!`;
+      this.wrong = 0;
+    },
+    update(dt) {
+      this.cards.forEach(c => { c.shake = Math.max(0, c.shake - dt); });
+      this.stars.forEach(s => { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt; s.life -= dt; });
+      this.stars = this.stars.filter(s => s.life > 0);
+      if (this.pending > 0) {
+        this.pending -= dt;
+        if (this.pending <= 0) {
+          if (this.round >= OWL_ROUNDS) { this.started = false; this.cards = []; this.msg = 'You can read so well! Hoo hoo!'; clearZone('owl'); }
+          else this.newRound();
+        }
+      }
+    },
+    interact() {
+      const px = player.x, py = player.y;
+      if (Math.hypot(px - this.exit.x, py - this.exit.y) < 60) return { label: '🚪 Leave the Treehouse', run: exitZone };
+      if (Math.hypot(px - this.owl.x, py - (this.owl.y + 80)) < 80) {
+        return { label: '💬 Talk to Ollie the Owl', run: () => {
+          const lines = this.started
+            ? [`Find the ${this.target[0]}.`, 'Walk to the picture. Then press E.']
+            : (state.explore.cleared.owl
+              ? ['Hoo hoo! Hello again, reader!', 'Do you want to play the word game again?', 'Here we go!']
+              : ['Hoo hoo! I am Ollie the Owl.', 'I love to read. Do you?', 'I will show you a word.', 'Walk to the right picture.', 'Then press E or ACT. Ready?']);
+          openDialog('Ollie the Owl', '🦉', lines, () => { if (!this.started) { this.started = true; this.round = 0; this.newRound(); } });
+        } };
+      }
+      if (this.started && this.pending <= 0) {
+        for (const c of this.cards) {
+          if (Math.hypot(px - c.x, py - c.y) < 62) {
+            return { label: `👆 Pick this picture`, run: () => this.pickCard(c) };
+          }
+        }
+      }
+      return null;
+    },
+    pickCard(c) {
+      if (c.word === this.target[0]) {
+        c.ok = true; sfx.win(); this.round++;
+        this.msg = `Yes! That is a ${c.word}! ⭐`;
+        for (let i = 0; i < 16; i++) this.stars.push({ x: c.x, y: c.y - 30, vx: (Math.random() - 0.5) * 300, vy: -150 - Math.random() * 200, life: 1 });
+        this.pending = 1.3;
+      } else {
+        c.shake = 0.4; sfx.hit(); this.wrong++;
+        this.msg = `That is a ${c.word}. Find the ${this.target[0]}!`;
+        if (this.wrong >= 2) speakText(this.target[0]);
+      }
+    },
+    render(t) {
+      const c = ctx;
+      c.fillStyle = '#3b2412'; c.fillRect(0, 0, VW, VH);
+      c.save(); c.translate(-Math.round(camera.x), -Math.round(camera.y));
+      // Back wall with bookshelves
+      c.fillStyle = '#8a5a32'; c.fillRect(0, 0, this.w, 250);
+      for (let sx = 70; sx < this.w - 60; sx += 150) {
+        if (sx > 380 && sx < 560) continue;
+        c.fillStyle = '#5b3a1e'; c.fillRect(sx, 40, 120, 180);
+        const bookCols = ['#ef4444', '#3b82f6', '#22c55e', '#eab308', '#a855f7', '#f97316'];
+        for (let shelf = 0; shelf < 3; shelf++) {
+          c.fillStyle = '#3e2713'; c.fillRect(sx, 98 + shelf * 58, 120, 6);
+          for (let b = 0; b < 7; b++) {
+            c.fillStyle = bookCols[(b + shelf + sx) % bookCols.length];
+            const bh = 34 + ((b * 7 + shelf) % 3) * 6;
+            c.fillRect(sx + 6 + b * 16, 98 + shelf * 58 - bh, 13, bh);
+          }
+        }
+      }
+      // Round window with moon/sun
+      c.fillStyle = '#bae6fd'; c.strokeStyle = '#3e2713'; c.lineWidth = 8;
+      c.beginPath(); c.arc(500, 85, 52, 0, Math.PI * 2); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(448, 85); c.lineTo(552, 85); c.moveTo(500, 33); c.lineTo(500, 137); c.lineWidth = 5; c.stroke();
+      // Floor planks
+      c.fillStyle = '#c58a52'; c.fillRect(0, 250, this.w, this.h - 250);
+      c.strokeStyle = 'rgba(80, 45, 20, 0.35)'; c.lineWidth = 2;
+      for (let fy = 280; fy < this.h; fy += 34) { c.beginPath(); c.moveTo(0, fy); c.lineTo(this.w, fy); c.stroke(); }
+      // Walls
+      c.fillStyle = '#6b4423'; c.fillRect(0, 0, 50, this.h); c.fillRect(this.w - 50, 0, 50, this.h);
+      // Cozy rug
+      c.fillStyle = '#b91c1c'; c.beginPath(); c.ellipse(500, 450, 380, 120, 0, 0, Math.PI * 2); c.fill();
+      c.strokeStyle = '#fde68a'; c.lineWidth = 6; c.beginPath(); c.ellipse(500, 450, 350, 100, 0, 0, Math.PI * 2); c.stroke();
+      // Owl perch
+      c.fillStyle = '#5b3a1e'; c.fillRect(440, 238, 120, 16);
+      const ob = Math.sin(t * 2.2) * 3;
+      c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(500, 262, 50, 10, 0, 0, Math.PI * 2); c.fill();
+      drawEmoji(c, '🦉', 500, 200 + ob, 64);
+      if (!this.started) drawBubble(c, 500, 150 + ob, 'Talk to me! 💬', 22);
+      // Cards
+      for (const cd of this.cards) {
+        const sh = cd.shake > 0 ? Math.sin(cd.shake * 60) * 6 : 0;
+        const bob = Math.sin(t * 2 + cd.x) * 2;
+        c.fillStyle = 'rgba(0,0,0,0.25)'; drawRoundRect(c, cd.x - 52 + sh + 5, cd.y - 62 + 6, 104, 112, 16); c.fill();
+        c.fillStyle = cd.ok ? '#bbf7d0' : '#fffdf7'; c.strokeStyle = cd.ok ? '#16a34a' : '#452c17'; c.lineWidth = 4;
+        drawRoundRect(c, cd.x - 52 + sh, cd.y - 62 + bob, 104, 112, 16); c.fill(); c.stroke();
+        drawEmoji(c, cd.pic, cd.x + sh, cd.y - 6 + bob, 58);
+        const near = Math.hypot(player.x - cd.x, player.y - cd.y) < 62;
+        if (near) { c.strokeStyle = '#f59e0b'; c.lineWidth = 5; drawRoundRect(c, cd.x - 58 + sh, cd.y - 68 + bob, 116, 124, 20); c.stroke(); }
+      }
+      drawExitDoor(c, this.exit.x, this.exit.y + 10, t, 'Exit');
+      drawShaggyMonkey(player.x, player.y, t);
+      this.stars.forEach(s => { c.globalAlpha = Math.max(0, s.life); drawEmoji(c, '⭐', s.x, s.y, 20); });
+      c.globalAlpha = 1;
+      // Big reading banner (screen space, always visible)
+      if (this.started && this.msg) {
+        c.save(); c.translate(Math.round(camera.x), Math.round(camera.y));
+        drawBubble(c, VW / 2, VH - 92, this.msg, Math.min(34, VW / 18), '#fef9c3');
+        c.restore();
+      }
+      // Round dots
+      if (this.started || this.round > 0) {
+        for (let i = 0; i < OWL_ROUNDS; i++) {
+          c.fillStyle = i < this.round ? '#facc15' : 'rgba(255,255,255,0.35)';
+          c.strokeStyle = '#452c17'; c.lineWidth = 2;
+          c.beginPath(); c.arc(500 - (OWL_ROUNDS - 1) * 14 + i * 28, 300, 9, 0, Math.PI * 2); c.fill(); c.stroke();
+        }
+      }
+      c.restore();
+    }
+  };
+
+  // ---------- 2. Firefly Cave: find light, dodge bats ----------
+  let darkCanvas = null, darkCtx = null;
+  const caveZone = {
+    title: '✨ Firefly Cave', intro: '✨ Find all 8 fireflies. Watch out for bats!', w: 1600, h: 1100,
+    spawn: { x: 130, y: 540 }, back: { x: 1780, y: 1700 }, exit: { x: 80, y: 540 },
+    crystal: { x: 1490, y: 560 },
+    rocks: [],
+    reset() {
+      this.light = 100; this.hitT = 0;
+      this.flies = [[250, 230], [300, 920], [650, 960], [640, 320], [1030, 190], [1040, 820], [1400, 960], [1400, 220]].map(([x, y]) => ({ x, y, got: false, ph: Math.random() * 6 }));
+      this.bats = [
+        { x1: 200, y1: 640, x2: 390, y2: 640, per: 4.2 },
+        { x1: 520, y1: 660, x2: 790, y2: 660, per: 4.6 },
+        { x1: 920, y1: 480, x2: 1160, y2: 480, per: 4.0 },
+        { x1: 1290, y1: 820, x2: 1550, y2: 820, per: 4.4 }
+      ].map(b => ({ ...b, t: Math.random() * b.per, x: b.x1, y: b.y1 }));
+      if (!this.rocks.length) {
+        for (let y = 60; y <= 680; y += 82) this.rocks.push({ x: 450, y, r: 52 });
+        for (let y = 430; y <= 1080; y += 82) this.rocks.push({ x: 850, y, r: 52 });
+        for (let y = 60; y <= 680; y += 82) this.rocks.push({ x: 1230, y, r: 52 });
+        [[200, 400, 30], [300, 780, 34], [650, 180, 30], [1040, 640, 28], [1420, 400, 30]].forEach(([x, y, r]) => this.rocks.push({ x, y, r }));
+      }
+    },
+    blocked(x, y, r) {
+      if (x < 40 + r || x > this.w - 40 - r || y < 40 + r || y > this.h - 40 - r) return true;
+      return this.rocks.some(k => Math.hypot(x - k.x, y - k.y) < k.r + r - 4);
+    },
+    allFlies() { return this.flies.every(f => f.got); },
+    update(dt) {
+      this.hitT = Math.max(0, this.hitT - dt);
+      for (const b of this.bats) {
+        b.t += dt;
+        const k = 0.5 - 0.5 * Math.cos((b.t / b.per) * Math.PI * 2);
+        b.x = b.x1 + (b.x2 - b.x1) * k; b.y = b.y1 + (b.y2 - b.y1) * k + Math.sin(b.t * 5) * 10;
+        if (this.hitT <= 0 && Math.hypot(player.x - b.x, player.y - b.y) < 30) {
+          sfx.hit(); this.hitT = 1.2;
+          player.x = this.spawn.x; player.y = this.spawn.y;
+          showToast('🦇 Eek! A bat! Back to the start. Your fireflies are safe.', 3000);
+        }
+      }
+      for (const f of this.flies) {
+        if (!f.got && Math.hypot(player.x - f.x, player.y - f.y) < 34) {
+          f.got = true; this.light += 17; sfx.pickup();
+          const n = this.flies.filter(q => q.got).length;
+          showToast(n === 8 ? '✨ All 8 fireflies! Go to the crystal!' : `✨ Firefly ${n} of 8! More light!`);
+        }
+      }
+    },
+    interact() {
+      if (Math.hypot(player.x - this.exit.x, player.y - this.exit.y) < 60) return { label: '🚪 Leave the Cave', run: exitZone };
+      if (Math.hypot(player.x - this.crystal.x, player.y - this.crystal.y) < 70) {
+        return this.allFlies()
+          ? { label: '💎 Wake up the Crystal!', run: () => clearZone('cave') }
+          : { label: `💎 The crystal is asleep (✨ ${this.flies.filter(f => f.got).length}/8)`, run: () => showToast('💎 Find all 8 fireflies to wake the crystal!') };
+      }
+      return null;
+    },
+    render(t) {
+      const c = ctx;
+      c.fillStyle = '#0b0a12'; c.fillRect(0, 0, VW, VH);
+      c.save(); c.translate(-Math.round(camera.x), -Math.round(camera.y));
+      const fg = c.createLinearGradient(0, 0, this.w, this.h);
+      fg.addColorStop(0, '#3b3446'); fg.addColorStop(1, '#2b2a3c');
+      c.fillStyle = fg; c.fillRect(0, 0, this.w, this.h);
+      c.fillStyle = 'rgba(255,255,255,0.04)';
+      for (let i = 0; i < 90; i++) { c.beginPath(); c.arc((i * 173) % this.w, (i * 97) % this.h, 6 + (i % 5) * 4, 0, Math.PI * 2); c.fill(); }
+      c.strokeStyle = '#1a1722'; c.lineWidth = 80; c.strokeRect(0, 0, this.w, this.h);
+      for (const k of this.rocks) {
+        c.fillStyle = 'rgba(0,0,0,0.35)'; c.beginPath(); c.ellipse(k.x + 6, k.y + 10, k.r, k.r * 0.8, 0, 0, Math.PI * 2); c.fill();
+        const rg = c.createRadialGradient(k.x - k.r * 0.3, k.y - k.r * 0.4, 4, k.x, k.y, k.r);
+        rg.addColorStop(0, '#7b7290'); rg.addColorStop(1, '#433b55');
+        c.fillStyle = rg; c.beginPath(); c.arc(k.x, k.y, k.r, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#a78bfa'; c.beginPath(); c.moveTo(k.x - 8, k.y - k.r * 0.2); c.lineTo(k.x - 2, k.y - k.r * 0.6); c.lineTo(k.x + 4, k.y - k.r * 0.2); c.fill();
+      }
+      // Crystal
+      const awake = this.allFlies();
+      const cg = c.createRadialGradient(this.crystal.x, this.crystal.y, 5, this.crystal.x, this.crystal.y, awake ? 120 : 60);
+      cg.addColorStop(0, awake ? 'rgba(196, 181, 253, 0.9)' : 'rgba(120, 110, 160, 0.5)'); cg.addColorStop(1, 'rgba(120,110,160,0)');
+      c.fillStyle = cg; c.beginPath(); c.arc(this.crystal.x, this.crystal.y, 120, 0, Math.PI * 2); c.fill();
+      drawEmoji(c, '💎', this.crystal.x, this.crystal.y + Math.sin(t * 2) * 4, awake ? 62 : 48);
+      drawExitDoor(c, this.exit.x, this.exit.y, t, 'Exit');
+      drawShaggyMonkey(player.x, player.y, t);
+      c.restore();
+
+      // Darkness with a light circle around the player and soft glows at fireflies
+      const W2 = canvas.width, H2 = canvas.height;
+      if (!darkCanvas) { darkCanvas = document.createElement('canvas'); darkCtx = darkCanvas.getContext('2d'); }
+      if (darkCanvas.width !== W2 || darkCanvas.height !== H2) { darkCanvas.width = W2; darkCanvas.height = H2; }
+      const d = darkCtx;
+      d.setTransform(1, 0, 0, 1, 0, 0);
+      d.globalCompositeOperation = 'source-over';
+      d.clearRect(0, 0, W2, H2);
+      d.fillStyle = 'rgba(4, 3, 12, 0.95)'; d.fillRect(0, 0, W2, H2);
+      d.setTransform(DPR, 0, 0, DPR, 0, 0);
+      d.globalCompositeOperation = 'destination-out';
+      const hole = (x, y, r) => {
+        const g = d.createRadialGradient(x, y, r * 0.35, x, y, r);
+        g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+        d.fillStyle = g; d.beginPath(); d.arc(x, y, r, 0, Math.PI * 2); d.fill();
+      };
+      const flick = Math.sin(t * 9) * 3;
+      hole(player.x - camera.x, player.y - camera.y, this.light + flick);
+      this.flies.forEach(f => { if (!f.got) hole(f.x - camera.x, f.y - camera.y, 46); });
+      if (awake) hole(this.crystal.x - camera.x, this.crystal.y - camera.y, 150);
+      hole(this.exit.x - camera.x, this.exit.y - camera.y, 60);
+      d.globalCompositeOperation = 'source-over';
+      c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(darkCanvas, 0, 0); c.restore();
+
+      // Glowing things drawn on top of the darkness
+      c.save(); c.translate(-Math.round(camera.x), -Math.round(camera.y));
+      c.globalCompositeOperation = 'lighter';
+      this.flies.forEach(f => {
+        if (f.got) return;
+        const fx = f.x + Math.sin(t * 1.7 + f.ph) * 12, fy = f.y + Math.cos(t * 2.3 + f.ph) * 9;
+        const pulse = 0.6 + 0.4 * Math.sin(t * 5 + f.ph);
+        const g = c.createRadialGradient(fx, fy, 1, fx, fy, 24);
+        g.addColorStop(0, `rgba(254, 249, 160, ${pulse})`); g.addColorStop(1, 'rgba(190, 242, 100, 0)');
+        c.fillStyle = g; c.beginPath(); c.arc(fx, fy, 24, 0, Math.PI * 2); c.fill();
+      });
+      c.globalCompositeOperation = 'source-over';
+      // Following fireflies (collected) orbiting the player
+      const got = this.flies.filter(f => f.got).length;
+      for (let i = 0; i < got; i++) {
+        const a = t * 1.8 + (i / Math.max(1, got)) * Math.PI * 2;
+        c.fillStyle = '#fef9c3';
+        c.beginPath(); c.arc(player.x + Math.cos(a) * 34, player.y - 6 + Math.sin(a) * 18, 3.2, 0, Math.PI * 2); c.fill();
+      }
+      // Bats (always visible, so it is fair)
+      for (const b of this.bats) {
+        const flap = Math.sin(t * 18 + b.x1) * 8;
+        c.fillStyle = '#1e1b2e'; c.strokeStyle = '#7c3aed'; c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(b.x, b.y);
+        c.quadraticCurveTo(b.x - 18, b.y - 14 - flap, b.x - 30, b.y - 2 + flap * 0.4);
+        c.quadraticCurveTo(b.x - 16, b.y + 2, b.x, b.y + 6);
+        c.quadraticCurveTo(b.x + 16, b.y + 2, b.x + 30, b.y - 2 + flap * 0.4);
+        c.quadraticCurveTo(b.x + 18, b.y - 14 - flap, b.x, b.y);
+        c.fill(); c.stroke();
+        c.beginPath(); c.arc(b.x, b.y, 8, 0, Math.PI * 2); c.fill();
+        c.fillStyle = '#f87171';
+        c.beginPath(); c.arc(b.x - 3, b.y - 1, 2, 0, Math.PI * 2); c.arc(b.x + 3, b.y - 1, 2, 0, Math.PI * 2); c.fill();
+      }
+      c.restore();
+    }
+  };
+
+  // ---------- 3. Behind the Waterfall: hop across the river ----------
+  const fallsZone = {
+    title: '💧 Behind the Waterfall', intro: '🪵 Ride the logs and lily pads to the treasure!', w: 1100, h: 1300,
+    spawn: { x: 550, y: 1170 }, back: { x: 470, y: 1700 }, exit: { x: 550, y: 1240 },
+    chest: { x: 550, y: 270 },
+    waterTop: 412, waterBot: 988,
+    reset() {
+      this.time = 0; this.splashT = 0; this.ripples = [];
+      const L = [{ y: 930, spd: 48, type: 'log' }, { y: 815, spd: -62, type: 'pad' }, { y: 700, spd: 56, type: 'log' }, { y: 585, spd: -70, type: 'pad' }, { y: 470, spd: 60, type: 'log' }];
+      this.lanes = L.map((ln, li) => ({ ...ln, plats: [0, 1, 2].map(i => ({ x0: i * ((this.w + 300) / 3) + li * 90, w: ln.type === 'log' ? 210 : 150, x: 0 })) }));
+      this.placePlats();
+    },
+    placePlats() {
+      const Lc = this.w + 300;
+      this.lanes.forEach(ln => ln.plats.forEach(p => { p.x = (((p.x0 + ln.spd * this.time) % Lc) + Lc) % Lc - 150; }));
+    },
+    blocked(x, y, r) { return x < 30 + r || x > this.w - 30 - r || y < 150 + r || y > this.h - 20 - r; },
+    update(dt) {
+      this.time += dt;
+      this.placePlats();
+      this.splashT = Math.max(0, this.splashT - dt);
+      this.ripples.forEach(rp => rp.life -= dt);
+      this.ripples = this.ripples.filter(rp => rp.life > 0);
+      if (player.y > this.waterTop && player.y < this.waterBot && this.splashT <= 0) {
+        const ln = this.lanes.find(l => Math.abs(player.y - l.y) <= 58);
+        if (!ln) return;
+        const on = ln.plats.find(p => Math.abs(player.x - p.x) < p.w / 2 - 4);
+        if (on) {
+          const nx = player.x + ln.spd * dt;
+          if (nx < 40 || nx > this.w - 40) this.splash();
+          else player.x = nx;
+        } else this.splash();
+      }
+    },
+    splash() {
+      sfx.splash(); this.splashT = 0.6;
+      this.ripples.push({ x: player.x, y: player.y, life: 0.8 });
+      player.x = this.spawn.x; player.y = this.spawn.y - 40;
+      showToast('💦 Splash! Try again. Jump on a log or lily pad!', 2600);
+    },
+    interact() {
+      if (Math.hypot(player.x - this.exit.x, player.y - this.exit.y) < 70) return { label: '🚪 Go back outside', run: exitZone };
+      if (Math.hypot(player.x - this.chest.x, player.y - this.chest.y) < 70) return { label: '🎁 Open the Treasure Chest!', run: () => { clearZone('falls'); player.y = this.chest.y + 80; } };
+      if (player.y < 360 && Math.hypot(player.x - 900, player.y - 230) < 70) return { label: '🌀 Magic door back to the bank', run: () => { player.x = this.spawn.x; player.y = this.spawn.y; } };
+      return null;
+    },
+    render(t) {
+      const c = ctx;
+      c.fillStyle = '#14532d'; c.fillRect(0, 0, VW, VH);
+      c.save(); c.translate(-Math.round(camera.x), -Math.round(camera.y));
+      // Cave wall + waterfall back
+      c.fillStyle = '#475569'; c.fillRect(0, 0, this.w, 160);
+      for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? '#3f4b5e' : '#526177'; c.beginPath(); c.arc(60 + i * 125, 140, 70, Math.PI, 0); c.fill(); }
+      // Top bank (garden)
+      c.fillStyle = '#4ade80'; c.fillRect(0, 150, this.w, this.waterTop - 150);
+      for (let i = 0; i < 40; i++) { c.fillStyle = ['#f472b6', '#facc15', '#fff', '#a78bfa'][i % 4]; c.beginPath(); c.arc(40 + (i * 211) % (this.w - 80), 180 + (i * 67) % 200, 4, 0, Math.PI * 2); c.fill(); }
+      // Rainbow over the chest
+      ['#ef4444', '#f97316', '#facc15', '#22c55e', '#3b82f6', '#8b5cf6'].forEach((col, i) => {
+        c.strokeStyle = col; c.globalAlpha = 0.55; c.lineWidth = 8;
+        c.beginPath(); c.arc(this.chest.x, this.chest.y + 30, 150 - i * 8, Math.PI, 0); c.stroke();
+      });
+      c.globalAlpha = 1;
+      // Water
+      const wg = c.createLinearGradient(0, this.waterTop, 0, this.waterBot);
+      wg.addColorStop(0, '#38bdf8'); wg.addColorStop(1, '#0369a1');
+      c.fillStyle = wg; c.fillRect(0, this.waterTop, this.w, this.waterBot - this.waterTop);
+      this.lanes.forEach(ln => {
+        c.strokeStyle = 'rgba(255,255,255,0.25)'; c.lineWidth = 3;
+        for (let i = 0; i < 8; i++) {
+          const x = ((i * 160 + ln.spd * t * 0.8) % (this.w + 120) + this.w + 120) % (this.w + 120) - 60;
+          c.beginPath(); c.moveTo(x, ln.y + 30); c.quadraticCurveTo(x + 20, ln.y + 24, x + 40, ln.y + 30); c.stroke();
+        }
+        ln.plats.forEach(p => {
+          if (ln.type === 'log') {
+            c.fillStyle = 'rgba(0,0,0,0.2)'; drawRoundRect(c, p.x - p.w / 2 + 4, ln.y - 18, p.w, 44, 22); c.fill();
+            c.fillStyle = '#92400e'; c.strokeStyle = '#451a03'; c.lineWidth = 3;
+            drawRoundRect(c, p.x - p.w / 2, ln.y - 24, p.w, 44, 22); c.fill(); c.stroke();
+            c.strokeStyle = 'rgba(69, 26, 3, 0.4)'; c.lineWidth = 2;
+            c.beginPath(); c.moveTo(p.x - p.w / 2 + 20, ln.y - 8); c.lineTo(p.x + p.w / 2 - 30, ln.y - 8); c.moveTo(p.x - p.w / 2 + 40, ln.y + 6); c.lineTo(p.x + p.w / 2 - 20, ln.y + 6); c.stroke();
+            c.fillStyle = '#d97706'; c.beginPath(); c.ellipse(p.x + p.w / 2 - 10, ln.y - 2, 9, 19, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+          } else {
+            [-38, 38].forEach(o => {
+              c.fillStyle = '#16a34a'; c.strokeStyle = '#14532d'; c.lineWidth = 3;
+              c.beginPath(); c.arc(p.x + o, ln.y, 36, 0.3, Math.PI * 2 - 0.3); c.lineTo(p.x + o, ln.y); c.closePath(); c.fill(); c.stroke();
+            });
+            drawEmoji(c, '🌸', p.x + 38, ln.y - 6, 16);
+          }
+        });
+      });
+      this.ripples.forEach(rp => {
+        c.strokeStyle = `rgba(255,255,255,${rp.life})`; c.lineWidth = 3;
+        c.beginPath(); c.ellipse(rp.x, rp.y, 50 * (1 - rp.life) + 10, 20 * (1 - rp.life) + 5, 0, 0, Math.PI * 2); c.stroke();
+      });
+      // Bottom bank
+      c.fillStyle = '#a3a3a3'; c.fillRect(0, this.waterBot, this.w, this.h - this.waterBot);
+      for (let i = 0; i < 30; i++) { c.fillStyle = i % 2 ? '#8b8b8b' : '#b5b5b5'; c.beginPath(); c.arc((i * 137) % this.w, this.waterBot + 30 + (i * 53) % 260, 18, 0, Math.PI * 2); c.fill(); }
+      // Chest
+      const opened = state.explore.cleared.falls;
+      c.fillStyle = 'rgba(0,0,0,0.25)'; c.beginPath(); c.ellipse(this.chest.x, this.chest.y + 30, 46, 12, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#b45309'; c.strokeStyle = '#451a03'; c.lineWidth = 3;
+      drawRoundRect(c, this.chest.x - 40, this.chest.y - 10, 80, 42, 6); c.fill(); c.stroke();
+      c.fillStyle = '#facc15'; c.fillRect(this.chest.x - 6, this.chest.y - 2, 12, 14);
+      c.fillStyle = '#92400e';
+      if (opened) { drawRoundRect(c, this.chest.x - 40, this.chest.y - 46, 80, 22, 8); c.fill(); c.stroke(); drawEmoji(c, '🐚', this.chest.x, this.chest.y - 16, 28); }
+      else { drawRoundRect(c, this.chest.x - 42, this.chest.y - 28, 84, 24, 10); c.fill(); c.stroke(); }
+      const sp = 0.5 + 0.5 * Math.sin(t * 4);
+      drawEmoji(c, '✨', this.chest.x + 46, this.chest.y - 30 - sp * 6, 20);
+      drawExitDoor(c, this.exit.x, this.exit.y - 20, t, 'Exit');
+      // Little portal back down
+      c.fillStyle = `rgba(167, 139, 250, ${0.4 + sp * 0.3})`; c.beginPath(); c.arc(900, 230, 30, 0, Math.PI * 2); c.fill();
+      drawEmoji(c, '🌀', 900, 230, 30);
+      drawShaggyMonkey(player.x, player.y, t);
+      // Waterfall mist at the top
+      for (let i = 0; i < 10; i++) {
+        c.fillStyle = 'rgba(255,255,255,0.18)';
+        c.fillRect(100 + i * 92, 0, 40, 150 + Math.sin(t * 3 + i) * 6);
+      }
+      c.restore();
+    }
+  };
+
+  // ---------- 4. Snowy Peak: ice sliding puzzle ----------
+  const PEAK_TILE = 60;
+  const PEAK_MAPS = [
+    ['###########',
+     '#..##.....#',
+     '#....##...#',
+     '#....#.##.#',
+     '#.P.#.....#',
+     '#......S..#',
+     '#..#..#S.G#',
+     '#......#.##',
+     '###########'],
+    ['###########',
+     '#.#...#...#',
+     '#......##.#',
+     '#...##....#',
+     '#.....S...#',
+     '#P.##.....#',
+     '#.S#.#...##',
+     '#.#.#.#..G#',
+     '###########']
+  ];
+  const peakZone = {
+    title: '❄️ Snowy Peak', intro: '🧊 Slide on the ice to the crystal. Snow ⬜ stops you!', grid: true,
+    w: 11 * PEAK_TILE, h: 9 * PEAK_TILE,
+    spawn: { x: 0, y: 0 }, back: { x: 2190, y: 1010 },
+    reset() { this.stage = 0; this.flakes = this.flakes || Array.from({ length: 60 }, (_, i) => ({ x: Math.random(), y: Math.random(), s: 1 + Math.random() * 2.5 })); this.load(); },
+    load() {
+      this.map = PEAK_MAPS[this.stage];
+      this.map.forEach((row, y) => [...row].forEach((ch, x) => { if (ch === 'P') { this.gx = x; this.gy = y; } }));
+      this.sx = this.gx; this.sy = this.gy;
+      this.slide = null; this.moves = 0; this.done = false;
+      player.x = (this.gx + 0.5) * PEAK_TILE; player.y = (this.gy + 0.5) * PEAK_TILE;
+      this.spawn = { x: player.x, y: player.y };
+    },
+    tile(x, y) { return (this.map[y] || '')[x] || '#'; },
+    blocked() { return true; },
+    update(dt) {
+      if (this.done) return;
+      if (this.slide) {
+        const tx = (this.slide.gx + 0.5) * PEAK_TILE, ty = (this.slide.gy + 0.5) * PEAK_TILE;
+        const dx = tx - player.x, dy = ty - player.y, d = Math.hypot(dx, dy), step = 560 * dt;
+        player.walkPhase += dt * 14; player.moving = true;
+        if (d <= step) {
+          player.x = tx; player.y = ty; this.gx = this.slide.gx; this.gy = this.slide.gy; this.slide = null; player.moving = false;
+          playTone(420, 0.06, 'triangle', 0.06);
+          if (this.tile(this.gx, this.gy) === 'G') {
+            this.done = true; sfx.win();
+            if (this.stage + 1 < PEAK_MAPS.length) {
+              showToast(`💎 Great! Puzzle ${this.stage + 1} done! Here is the next one.`, 2800);
+              setTimeout(() => { if (zone === 'peak') { this.stage++; this.load(); } }, 1200);
+            } else {
+              setTimeout(() => { if (zone === 'peak') clearZone('peak'); }, 600);
+            }
+          }
+        } else { player.x += (dx / d) * step; player.y += (dy / d) * step; }
+        return;
+      }
+      player.moving = false;
+      let dx = 0, dy = 0;
+      if (keys['KeyW'] || keys['ArrowUp']) dy = -1;
+      else if (keys['KeyS'] || keys['ArrowDown']) dy = 1;
+      else if (keys['KeyA'] || keys['ArrowLeft']) dx = -1;
+      else if (keys['KeyD'] || keys['ArrowRight']) dx = 1;
+      if (!dx && !dy) return;
+      let cx = this.gx, cy = this.gy;
+      while (true) {
+        const nx = cx + dx, ny = cy + dy, ch = this.tile(nx, ny);
+        if (ch === '#') break;
+        cx = nx; cy = ny;
+        if (ch === 'S' || ch === 'G') break;
+      }
+      player.facing = Math.atan2(dy, dx);
+      if (cx === this.gx && cy === this.gy) return;
+      this.moves++;
+      this.slide = { gx: cx, gy: cy };
+      playTone(880, 0.12, 'sine', 0.04, 1300);
+    },
+    interact() {
+      return { label: `❄️ Puzzle ${this.stage + 1}/${PEAK_MAPS.length} · Moves ${this.moves} · Try again / Leave`, run: () => {
+        openModal('❄️ Snowy Peak', `<p style="font-size:20px;font-weight:800;">Stuck? You can try again.</p>
+          <div class="btn-row"><button class="primary-btn" id="pkRetry">🔄 Try again</button><button class="secondary-btn" id="pkLeave">🌲 Leave the mountain</button></div>`, body => {
+          body.querySelector('#pkRetry').addEventListener('click', () => { closeModal(); this.load(); });
+          body.querySelector('#pkLeave').addEventListener('click', () => { closeModal(); exitZone(); });
+        });
+      } };
+    },
+    render(t) {
+      const c = ctx, T = PEAK_TILE;
+      const sky = c.createLinearGradient(0, 0, 0, VH);
+      sky.addColorStop(0, '#bfdbfe'); sky.addColorStop(1, '#e0f2fe');
+      c.fillStyle = sky; c.fillRect(0, 0, VW, VH);
+      c.save(); c.translate(-Math.round(camera.x), -Math.round(camera.y));
+      for (let y = 0; y < this.map.length; y++) for (let x = 0; x < this.map[y].length; x++) {
+        const ch = this.map[y][x], px = x * T, py = y * T;
+        if (ch === '#') {
+          c.fillStyle = '#e2e8f0'; c.fillRect(px, py, T, T);
+          c.fillStyle = 'rgba(0,0,0,0.15)'; c.beginPath(); c.ellipse(px + T / 2 + 4, py + T - 10, T * 0.42, 10, 0, 0, Math.PI * 2); c.fill();
+          c.fillStyle = '#64748b'; c.strokeStyle = '#334155'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(px + 8, py + T - 10); c.lineTo(px + T * 0.35, py + 12); c.lineTo(px + T * 0.6, py + 24); c.lineTo(px + T - 8, py + T - 10); c.closePath(); c.fill(); c.stroke();
+          c.fillStyle = '#fff'; c.beginPath(); c.moveTo(px + T * 0.24, py + 32); c.lineTo(px + T * 0.35, py + 12); c.lineTo(px + T * 0.6, py + 24); c.lineTo(px + T * 0.5, py + 32); c.closePath(); c.fill();
+        } else if (ch === 'S') {
+          c.fillStyle = '#f8fafc'; c.fillRect(px, py, T, T);
+          c.fillStyle = '#e2e8f0'; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(px + 12 + (i * 23) % 52, py + 14 + (i * 31) % 48, 6, 0, Math.PI * 2); c.fill(); }
+          c.strokeStyle = '#cbd5e1'; c.lineWidth = 2; c.strokeRect(px + 1, py + 1, T - 2, T - 2);
+        } else {
+          const ig = c.createLinearGradient(px, py, px + T, py + T);
+          ig.addColorStop(0, '#a5f3fc'); ig.addColorStop(1, '#7dd3fc');
+          c.fillStyle = ig; c.fillRect(px, py, T, T);
+          c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2; c.strokeRect(px + 1, py + 1, T - 2, T - 2);
+          c.strokeStyle = 'rgba(255,255,255,0.75)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(px + 12, py + 22); c.lineTo(px + 26, py + 10); c.moveTo(px + 40, py + 56); c.lineTo(px + 58, py + 40); c.stroke();
+          if (ch === 'G') {
+            const g = c.createRadialGradient(px + T / 2, py + T / 2, 4, px + T / 2, py + T / 2, T * 0.7);
+            g.addColorStop(0, 'rgba(216, 180, 254, 0.9)'); g.addColorStop(1, 'rgba(216,180,254,0)');
+            c.fillStyle = g; c.fillRect(px - 10, py - 10, T + 20, T + 20);
+            drawEmoji(c, '💎', px + T / 2, py + T / 2 + Math.sin(t * 3) * 3, 44);
+          }
+        }
+      }
+      drawShaggyMonkey(player.x, player.y, t);
+      c.restore();
+      // Falling snow
+      c.fillStyle = 'rgba(255,255,255,0.9)';
+      this.flakes.forEach(f => {
+        const fx = ((f.x * VW + Math.sin(t + f.y * 10) * 20) % VW + VW) % VW;
+        const fy = ((f.y * VH + t * 30 * f.s) % VH);
+        c.beginPath(); c.arc(fx, fy, f.s, 0, Math.PI * 2); c.fill();
+      });
+    }
+  };
+
+  const ZONES = { owl: owlZone, cave: caveZone, falls: fallsZone, peak: peakZone };
+
+  function clampCamera(W, H) {
+    // Leave room at the top so the HUD never covers the level
+    const TOP = Math.min(130, VH * 0.2), usable = VH - TOP;
+    camera.x = W <= VW ? (W - VW) / 2 : Math.max(0, Math.min(W - VW, player.x - VW / 2));
+    camera.y = H <= usable ? -(TOP + (usable - H) / 2) : Math.max(-TOP, Math.min(H - VH, player.y - TOP - usable / 2));
+  }
+
+  // ==========================================================
+  // CAMP RENDER ADD-ONS (scenery for the secret places)
+  // ==========================================================
+  function drawFootprints(timeSec) {
+    for (const k of SECRET_ORDER) {
+      const sc = SECRETS[k];
+      const alpha = state.explore.found[k] ? 0.18 : 0.42;
+      const pts = sc.trail;
+      let n = 0;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+        const len = Math.hypot(bx - ax, by - ay), ang = Math.atan2(by - ay, bx - ax);
+        for (let d = 0; d < len; d += 30) {
+          const side = (n++ % 2 ? 1 : -1) * 8;
+          const x = ax + Math.cos(ang) * d + Math.cos(ang + Math.PI / 2) * side;
+          const y = ay + Math.sin(ang) * d + Math.sin(ang + Math.PI / 2) * side;
+          ctx.save(); ctx.translate(x, y); ctx.rotate(ang + Math.PI / 2);
+          ctx.fillStyle = `rgba(70, 40, 20, ${alpha})`;
+          ctx.beginPath(); ctx.ellipse(0, 0, 5, 8, 0, 0, Math.PI * 2); ctx.fill();
+          [-4, 0, 4].forEach(tx => { ctx.beginPath(); ctx.arc(tx, -11, 2, 0, Math.PI * 2); ctx.fill(); });
+          ctx.restore();
+        }
+      }
+    }
+  }
+
+  function drawExplorerGround(timeSec) {
+    // Waterfall cliff, pool & ledge
+    const cy = CLIFF.y;
+    ctx.fillStyle = '#9ca3af'; ctx.beginPath(); ctx.ellipse(FALLS_POOL.x, cy - 30, 290, 50, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6b7280'; drawRoundRect(ctx, CLIFF.x1 - 30, cy - 10, CLIFF.x2 - CLIFF.x1 + 60, WORLD_H - cy + 40, 30); ctx.fill();
+    ctx.fillStyle = '#4b5563';
+    for (let i = 0; i < 14; i++) { ctx.beginPath(); ctx.arc(CLIFF.x1 + i * 36, cy + 30 + (i % 3) * 40, 22, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#3f8f3f'; drawRoundRect(ctx, CLIFF.x1 - 30, cy - 18, CLIFF.x2 - CLIFF.x1 + 60, 16, 8); ctx.fill();
+    const pg = ctx.createRadialGradient(FALLS_POOL.x, FALLS_POOL.y, 10, FALLS_POOL.x, FALLS_POOL.y, FALLS_POOL.rx);
+    pg.addColorStop(0, '#7dd3fc'); pg.addColorStop(1, '#0284c7');
+    ctx.fillStyle = '#d6c08f'; ctx.beginPath(); ctx.ellipse(FALLS_POOL.x, FALLS_POOL.y, FALLS_POOL.rx + 14, FALLS_POOL.ry + 12, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.ellipse(FALLS_POOL.x, FALLS_POOL.y, FALLS_POOL.rx, FALLS_POOL.ry, 0, 0, Math.PI * 2); ctx.fill();
+    // Stepping stones on the ledge
+    ctx.fillStyle = '#d1d5db'; ctx.strokeStyle = '#6b7280'; ctx.lineWidth = 2;
+    [[300, 1702], [350, 1712], [420, 1716], [490, 1712], [540, 1702]].forEach(([x, y]) => { ctx.beginPath(); ctx.ellipse(x, y, 20, 11, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    // Secret cave behind falls
+    ctx.fillStyle = '#111827'; ctx.beginPath(); ctx.ellipse(420, cy + 4, 34, 28, 0, Math.PI, 0); ctx.fill();
+
+    // Firefly cave hill
+    const hg = ctx.createRadialGradient(HILL.x - 30, HILL.y - 60, 10, HILL.x, HILL.y, HILL.r + 30);
+    hg.addColorStop(0, '#9ca3af'); hg.addColorStop(1, '#57534e');
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.arc(HILL.x + 10, HILL.y + 10, HILL.r + 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(HILL.x, HILL.y, HILL.r + 22, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3f8f3f'; ctx.beginPath(); ctx.arc(HILL.x - 40, HILL.y - 70, 26, 0, Math.PI * 2); ctx.arc(HILL.x + 50, HILL.y - 60, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#0f0f17'; ctx.beginPath(); ctx.ellipse(HILL.x, HILL.y - HILL.r + 12, 34, 30, 0, Math.PI, 0); ctx.lineTo(HILL.x + 34, HILL.y - HILL.r + 18); ctx.lineTo(HILL.x - 34, HILL.y - HILL.r + 18); ctx.fill();
+    for (let i = 0; i < 3; i++) {
+      const a = timeSec * 1.3 + i * 2;
+      ctx.fillStyle = `rgba(254, 249, 160, ${0.5 + 0.5 * Math.sin(timeSec * 4 + i)})`;
+      ctx.beginPath(); ctx.arc(HILL.x + Math.cos(a) * 26, HILL.y - HILL.r - 6 + Math.sin(a * 1.4) * 12, 2.6, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Snowy mountain
+    const M = MOUNTAIN;
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.beginPath(); ctx.ellipse(M.x + 14, M.y + 20, M.rx + 20, M.ry + 10, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#78716c'; ctx.beginPath(); ctx.ellipse(M.x, M.y, M.rx + 16, M.ry + 10, 0, 0, Math.PI * 2); ctx.fill();
+    [[M.x - 60, M.y + 40, 190, '#8b8580'], [M.x + 70, M.y - 30, 230, '#a8a29e'], [M.x - 10, M.y - 80, 200, '#97918c']].forEach(([px, py, s, col]) => {
+      ctx.fillStyle = col; ctx.strokeStyle = '#44403c'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(px - s * 0.6, py + s * 0.5); ctx.lineTo(px, py - s * 0.6); ctx.lineTo(px + s * 0.6, py + s * 0.5); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#f8fafc';
+      ctx.beginPath(); ctx.moveTo(px - s * 0.22, py - s * 0.18); ctx.lineTo(px, py - s * 0.6); ctx.lineTo(px + s * 0.22, py - s * 0.18);
+      ctx.lineTo(px + s * 0.1, py - s * 0.24); ctx.lineTo(px, py - s * 0.14); ctx.lineTo(px - s * 0.1, py - s * 0.24); ctx.closePath(); ctx.fill();
+    });
+    // Mountain path & boulder
+    ctx.fillStyle = '#d9b882'; ctx.beginPath(); ctx.ellipse(M.x - M.rx + 18, M.y, 34, 22, 0, 0, Math.PI * 2); ctx.fill();
+    if (piecesCount() < 3) {
+      ctx.fillStyle = '#57534e'; ctx.strokeStyle = '#292524'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(M.x - M.rx + 18, M.y - 8, 28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#fff'; ctx.font = '900 13px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(`🧩 ${piecesCount()}/3`, M.x - M.rx + 18, M.y - 3);
+    } else {
+      const g = 0.5 + 0.5 * Math.sin(timeSec * 3);
+      ctx.fillStyle = `rgba(253, 224, 71, ${0.3 + 0.3 * g})`; ctx.beginPath(); ctx.arc(M.x - M.rx + 18, M.y, 30, 0, Math.PI * 2); ctx.fill();
+    }
+
+    // Rosie's carrot garden
+    ctx.fillStyle = '#7c4a24'; drawRoundRect(ctx, 1900, 1580, 200, 110, 14); ctx.fill();
+    for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) {
+      const x = 1920 + i * 30, y = 1605 + r * 32;
+      ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.lineTo(x, y + 12); ctx.fill();
+      ctx.fillStyle = '#22c55e'; ctx.beginPath(); ctx.ellipse(x, y - 4, 3, 7, Math.sin(timeSec * 2 + i) * 0.3, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function drawExplorerSparkles(timeSec) {
+    // Golden acorns
+    for (const a of ACORNS) {
+      if (state.explore.acorns[a.id]) continue;
+      const tw = 0.5 + 0.5 * Math.sin(timeSec * 4 + a.x);
+      ctx.fillStyle = `rgba(253, 224, 71, ${0.25 + tw * 0.35})`;
+      ctx.beginPath(); ctx.arc(a.x, a.y, 16 + tw * 6, 0, Math.PI * 2); ctx.fill();
+      drawEmoji(ctx, '🌰', a.x, a.y, 20);
+      drawEmoji(ctx, '✨', a.x + 12, a.y - 14 - tw * 4, 12);
+    }
+    // Entrance glow once found (or when close)
+    for (const k of SECRET_ORDER) {
+      const sc = SECRETS[k];
+      const near = Math.hypot(player.x - sc.x, player.y - sc.y) < 220;
+      if (!state.explore.found[k] && !near) continue;
+      const g = 0.5 + 0.5 * Math.sin(timeSec * 3 + sc.x);
+      ctx.fillStyle = `rgba(255, 245, 180, ${0.15 + g * 0.2})`;
+      ctx.beginPath(); ctx.arc(sc.x, sc.y, 26 + g * 6, 0, Math.PI * 2); ctx.fill();
+      if (state.explore.cleared[k]) drawEmoji(ctx, '⭐', sc.x + 22, sc.y - 30, 18);
+    }
+  }
+
+  function drawFriends(timeSec) {
+    for (const f of FRIENDS) {
+      if (f.x < camera.x - 80 || f.x > camera.x + VW + 80 || f.y < camera.y - 80 || f.y > camera.y + VH + 80) continue;
+      const bob = Math.sin(timeSec * 3 + f.x) * 2.5;
+      ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(f.x, f.y + 16, 20, 7, 0, 0, Math.PI * 2); ctx.fill();
+      drawEmoji(ctx, f.icon, f.x, f.y - 2 + bob, 38);
+      if (!state.explore.talked[f.id]) {
+        const b2 = Math.abs(Math.sin(timeSec * 4 + f.y)) * 5;
+        drawEmoji(ctx, '💬', f.x + 20, f.y - 34 - b2, 22);
+      }
+      ctx.fillStyle = '#fff9ec'; ctx.font = '800 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.strokeStyle = 'rgba(28, 18, 10, 0.85)'; ctx.lineWidth = 3;
+      const nm = f.name.split(' ')[0];
+      ctx.strokeText(nm, f.x, f.y + 34); ctx.fillText(nm, f.x, f.y + 34);
+    }
+  }
+
+  function drawOakAndFalls(timeSec) {
+    // Waterfall curtain (drawn after the player so they look hidden behind it)
+    const x0 = 382, x1 = 458, top = CLIFF.y + 30, bot = FALLS_POOL.y + 20;
+    const wg = ctx.createLinearGradient(0, bot, 0, top);
+    wg.addColorStop(0, 'rgba(186, 230, 253, 0.85)'); wg.addColorStop(1, 'rgba(125, 211, 252, 0.8)');
+    ctx.fillStyle = wg; ctx.fillRect(x0, bot, x1 - x0, top - bot + 120);
+    ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 3;
+    for (let i = 0; i < 6; i++) {
+      const xx = x0 + 8 + i * 12;
+      const off = (timeSec * 160 + i * 37) % 60;
+      for (let y = bot - 60 + off; y < top + 120; y += 60) { ctx.beginPath(); ctx.moveTo(xx, y); ctx.lineTo(xx, y + 26); ctx.stroke(); }
+    }
+    ctx.fillStyle = 'rgba(255,255,255,0.8)';
+    for (let i = 0; i < 7; i++) { ctx.beginPath(); ctx.arc(x0 + i * 13, bot + Math.sin(timeSec * 6 + i) * 3, 9, 0, Math.PI * 2); ctx.fill(); }
+
+    // Giant old oak with a secret door
+    const o = OAK;
+    ctx.fillStyle = 'rgba(15, 34, 18, 0.25)'; ctx.beginPath(); ctx.ellipse(o.x + 14, o.y + 50, 120, 40, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#6b3f1d'; ctx.strokeStyle = '#3b210d'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(o.x - 50, o.y + 60); ctx.quadraticCurveTo(o.x - 30, o.y - 10, o.x - 34, o.y - 60); ctx.lineTo(o.x + 34, o.y - 60); ctx.quadraticCurveTo(o.x + 30, o.y - 10, o.x + 50, o.y + 60); ctx.closePath(); ctx.fill(); ctx.stroke();
+    // Door
+    const found = state.explore.found.owl;
+    ctx.fillStyle = found ? '#451a03' : '#5a3417';
+    ctx.beginPath(); ctx.moveTo(o.x - 15, o.y + 60); ctx.lineTo(o.x - 15, o.y + 28); ctx.arc(o.x, o.y + 28, 15, Math.PI, 0); ctx.lineTo(o.x + 15, o.y + 60); ctx.closePath(); ctx.fill();
+    if (found) { ctx.fillStyle = '#facc15'; ctx.beginPath(); ctx.arc(o.x + 8, o.y + 46, 2.5, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#fde047'; ctx.beginPath(); ctx.arc(o.x, o.y - 24, 8, 0, Math.PI * 2); ctx.fill();
+    // Canopy
+    const sway = Math.sin(timeSec * 1.2) * 3;
+    [[-70, -90, 62, '#1f5728'], [70, -95, 62, '#1f5728'], [0, -130, 72, '#276830'], [-40, -150, 50, '#3a8a43'], [45, -150, 50, '#3a8a43'], [0, -175, 42, '#44994d']].forEach(([dx, dy, r, col]) => {
+      ctx.fillStyle = col; ctx.strokeStyle = '#133619'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(o.x + dx + sway * (r / 70), o.y + dy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    });
+    ctx.fillStyle = '#ef4444';
+    [[-60, -100], [50, -120], [10, -160], [-20, -120], [80, -80]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(o.x + dx + sway, o.y + dy, 5, 0, Math.PI * 2); ctx.fill(); });
+  }
+
+  function drawButterflies(timeSec, isNight) {
+    if (isNight) return;
+    for (const b of butterflies) {
+      const x = b.x + Math.sin(timeSec * 0.6 + b.ph) * 60 + Math.sin(timeSec * 1.7 + b.ph * 2) * 20;
+      const y = b.y + Math.cos(timeSec * 0.5 + b.ph) * 40;
+      if (x < camera.x - 20 || x > camera.x + VW + 20 || y < camera.y - 20 || y > camera.y + VH + 20) continue;
+      const flap = Math.abs(Math.sin(timeSec * 14 + b.ph)) * 7 + 2;
+      ctx.fillStyle = b.c;
+      ctx.beginPath(); ctx.ellipse(x - flap * 0.6, y, flap, 5, -0.4, 0, Math.PI * 2); ctx.ellipse(x + flap * 0.6, y, flap, 5, 0.4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1f2937'; ctx.fillRect(x - 1, y - 4, 2, 8);
+    }
+  }
+
+  // Screen-space weather, fireflies and vignette
+  function isRaining() {
+    const hr = state.timeMin / 60;
+    return state.day % 3 === 2 && hr >= 13 && hr < 15.5;
+  }
+  function drawScreenEffects(timeSec, isNight) {
+    if (zone === 'camp' && isNight) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (let i = 0; i < 26; i++) {
+        const wx = (i * 397) % WORLD_W, wy = (i * 263) % WORLD_H;
+        const x = ((wx + Math.sin(timeSec * 0.7 + i) * 40 - camera.x) % VW + VW) % VW;
+        const y = ((wy + Math.cos(timeSec * 0.5 + i * 2) * 30 - camera.y) % VH + VH) % VH;
+        const p = 0.5 + 0.5 * Math.sin(timeSec * 3 + i * 1.3);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, 10);
+        g.addColorStop(0, `rgba(254, 249, 160, ${0.85 * p})`); g.addColorStop(1, 'rgba(190, 242, 100, 0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 10, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (zone === 'camp' && isRaining()) {
+      ctx.fillStyle = 'rgba(40, 60, 90, 0.18)'; ctx.fillRect(0, 0, VW, VH);
+      ctx.strokeStyle = 'rgba(200, 225, 255, 0.55)'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      for (let i = 0; i < 140; i++) {
+        const x = ((i * 131 + timeSec * 120) % (VW + 40)) - 20;
+        const y = ((i * 89 + timeSec * 700) % (VH + 40)) - 20;
+        ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 16);
+      }
+      ctx.stroke();
+    }
+    const vg = ctx.createRadialGradient(VW / 2, VH / 2, Math.min(VW, VH) * 0.45, VW / 2, VH / 2, Math.max(VW, VH) * 0.75);
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10, 18, 10, 0.32)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, VW, VH);
+  }
+
+  // ==========================================================
+  // 15-MINUTE PLAY / 5-MINUTE REST TIMER
+  // ==========================================================
+  const PLAY_KEY = 'campground_sasquatch_playclock_v1';
+  const PLAY_LIMIT = 15 * 60;
+  const REST_MS = 5 * 60 * 1000;
+  let playClock = { played: 0, restUntil: 0, lastActive: 0 };
+  try { playClock = { ...playClock, ...(JSON.parse(localStorage.getItem(PLAY_KEY) || '{}') || {}) }; } catch (_) {}
+  if (playClock.lastActive && Date.now() - playClock.lastActive > REST_MS && Date.now() > playClock.restUntil) playClock.played = 0;
+  let playSaveTimer = 0, warnedOneMin = false, restTicker = null;
+  function savePlayClock() { try { localStorage.setItem(PLAY_KEY, JSON.stringify(playClock)); } catch (_) {} }
+
+  function tickPlayClock(dt) {
+    if (gameState === 'START' || gameState === 'REST' || document.hidden) return;
+    playClock.played += dt;
+    playClock.lastActive = Date.now();
+    playSaveTimer += dt;
+    if (playSaveTimer > 5) { playSaveTimer = 0; savePlayClock(); }
+    const left = PLAY_LIMIT - playClock.played;
+    if (left <= 60 && !warnedOneMin) { warnedOneMin = true; showToast('⏳ One more minute! Then it is rest time.', 4000); }
+    if (left <= 0) startRest();
+  }
+  function updatePlayPill() {
+    const el = document.getElementById('hudPlay');
+    if (!el) return;
+    const left = Math.max(0, PLAY_LIMIT - playClock.played);
+    el.textContent = `⏳ ${Math.ceil(left / 60)} min`;
+    el.classList.toggle('warn', left <= 60);
+  }
+  function startRest() {
+    if (gameState === 'MINIGAME') closeMinigame();
+    if (gameState === 'MODAL') closeModal();
+    cleanupDialog();
+    if (zone !== 'camp') { zone = 'camp'; player.x = 265; player.y = 715; }
+    saveGame(false);
+    playClock.played = 0; playClock.restUntil = Date.now() + REST_MS; warnedOneMin = false;
+    savePlayClock();
+    showRestScreen();
+  }
+  function showRestScreen() {
+    gameState = 'REST';
+    clearKeys();
+    const el = document.getElementById('restScreen');
+    el.style.display = 'flex';
+    const btn = document.getElementById('btnRestDone');
+    const cd = document.getElementById('restCountdown');
+    clearInterval(restTicker);
+    const tick = () => {
+      const ms = playClock.restUntil - Date.now();
+      if (ms <= 0) {
+        cd.textContent = '0:00';
+        btn.disabled = false; btn.textContent = '🌲 Play again!';
+        clearInterval(restTicker);
+        return;
+      }
+      const s = Math.ceil(ms / 1000);
+      cd.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      btn.disabled = true; btn.textContent = '😴 Resting...';
+    };
+    tick();
+    restTicker = setInterval(tick, 500);
+  }
+  function endRest() {
+    if (Date.now() < playClock.restUntil) return;
+    document.getElementById('restScreen').style.display = 'none';
+    playClock.played = 0; playClock.lastActive = Date.now(); savePlayClock();
+    const ss = document.getElementById('startScreen');
+    if (ss.style.display !== 'none') { gameState = 'START'; refreshStartScreen(); }
+    else { gameState = 'PLAYING'; canvas.focus(); showToast('🌞 Welcome back, explorer!'); }
   }
 
   // --- Main Loop ---
@@ -2052,13 +3408,14 @@
     try {
       const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
       lastTs = ts;
+      tickPlayClock(dt);
       if (gameState === 'PLAYING' || gameState === 'START') {
         updateWorld(dt);
         renderWorld(ts / 1000);
       } else if (gameState === 'MINIGAME' && activeMG) {
         activeMG.update(dt);
         activeMG.render(mgCtx);
-      } else if (gameState === 'MODAL') {
+      } else if (gameState === 'MODAL' || gameState === 'REST') {
         renderWorld(ts / 1000);
       }
     } catch (err) {
@@ -2069,8 +3426,11 @@
 
   // --- Start / Resize / UI Bindings ---
   function resize() {
-    canvas.width = Math.max(320, window.innerWidth || 960);
-    canvas.height = Math.max(240, window.innerHeight || 600);
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    VW = Math.max(320, window.innerWidth || 960);
+    VH = Math.max(240, window.innerHeight || 600);
+    canvas.width = Math.round(VW * DPR);
+    canvas.height = Math.round(VH * DPR);
   }
   window.addEventListener('resize', resize);
 
@@ -2079,6 +3439,7 @@
     state = loadExisting ? (loadSavedState() || createDefaultState()) : createDefaultState();
     if (!loadExisting) saveGame(false);
     initCampgroundWorld();
+    zone = 'camp'; fogArr = null;
     player.x = 265; player.y = 715; player.hidden = false;
     const ss = document.getElementById('startScreen');
     ss.style.display = 'none';
@@ -2087,7 +3448,7 @@
     gameState = 'PLAYING';
     updateHUD();
     canvas.focus();
-    showToast(`🐒 Welcome to Day ${state.day}! Check Missions (Q) or explore!`, 3000);
+    showToast(`🐒 Welcome to Day ${state.day}! Talk to Hugo the Hedgehog to start exploring!`, 3600);
   }
 
   document.getElementById('btnPlay').addEventListener('click', () => startGame(!!loadSavedState()));
@@ -2100,6 +3461,8 @@
 
   document.getElementById('btnMissions').addEventListener('click', openMissionsModal);
   document.getElementById('btnBag').addEventListener('click', openBagModal);
+  document.getElementById('btnJournal').addEventListener('click', openJournalModal);
+  document.getElementById('btnRestDone').addEventListener('click', endRest);
   document.getElementById('btnDisguise').addEventListener('click', toggleDisguise);
   document.getElementById('btnSave').addEventListener('click', () => { saveGame(true); showToast('💾 Progress saved!'); });
   document.getElementById('btnMute').addEventListener('click', toggleMute);
@@ -2121,15 +3484,18 @@
   tSprint.addEventListener('pointerdown', e => { e.preventDefault(); keys['TouchSprint'] = true; });
   ['pointerup','pointerleave','pointercancel'].forEach(ev => tSprint.addEventListener(ev, () => { keys['TouchSprint'] = false; }));
   document.getElementById('touchAction').addEventListener('pointerdown', e => {
-    e.preventDefault(); if (gameState === 'PLAYING') triggerInteract();
+    e.preventDefault();
+    if (gameState === 'PLAYING') triggerInteract();
+    else if (gameState === 'MODAL' && dialog) dialogNext();
   });
 
   // Boot
   resize();
   initCampgroundWorld();
   refreshStartScreen();
-  camera.x = Math.max(0, Math.min(WORLD_W - canvas.width, player.x - canvas.width / 2));
-  camera.y = Math.max(0, Math.min(WORLD_H - canvas.height, player.y - canvas.height / 2));
+  if (Date.now() < playClock.restUntil) showRestScreen();
+  camera.x = Math.max(0, Math.min(WORLD_W - VW, player.x - VW / 2));
+  camera.y = Math.max(0, Math.min(WORLD_H - VH, player.y - VH / 2));
   requestAnimationFrame(gameLoop);
 })();
 </script>
