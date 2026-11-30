@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>Campground Sasquatch — Storybook Edition</title>
 <meta name="description" content="A sneaky campground game: forage, fish and snack your way through the campsite.">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
@@ -226,34 +226,51 @@
   }
   #mgHint { font-size: 13px; font-weight: 700; color: var(--muted); flex: 1; }
 
-  /* Touch Pad */
+  /* Touch controls: floating joystick (left half) + RUN / ACT (right) */
   #touchControls {
-    position: absolute; bottom: 18px; left: 18px; right: 18px;
-    display: none; justify-content: space-between; align-items: flex-end;
-    pointer-events: none; z-index: 20;
+    position: absolute; inset: 0; display: none;
+    pointer-events: none; z-index: 11;
   }
-  .dpad {
-    display: grid; grid-template-columns: 50px 50px 50px; grid-template-rows: 50px 50px 50px;
-    gap: 5px; pointer-events: auto;
+  #joyZone {
+    position: absolute; left: 0; top: 120px; bottom: 0; width: 50%;
+    pointer-events: auto; touch-action: none;
   }
-  .pad-btn {
-    background: rgba(252, 247, 234, 0.86); border: 2.5px solid var(--wood-dark);
-    color: var(--wood-dark); border-radius: 13px; font-size: 18px; font-weight: 900;
-    display: flex; align-items: center; justify-content: center; touch-action: none;
-    box-shadow: 0 3px 0 var(--wood-dark);
+  #joyBase {
+    position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px;
+    border-radius: 50%; background: rgba(252, 247, 234, 0.22);
+    border: 4px solid rgba(252, 247, 234, 0.75);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25), inset 0 0 18px rgba(255,255,255,0.25);
+    opacity: 0.55; transition: opacity 0.15s;
+    pointer-events: none;
   }
-  .pad-btn:active { background: #f5c26b; }
-  .action-pad { display: flex; gap: 10px; pointer-events: auto; align-items: flex-end; }
+  #joyBase.active { opacity: 1; transition: none; }
+  #joyKnob {
+    position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+    border-radius: 50%; background: linear-gradient(180deg, #fffdf7 0%, #e7d8bc 100%);
+    border: 4px solid var(--wood-dark); box-shadow: 0 4px 0 var(--wood-dark);
+  }
+  #joyHint {
+    position: absolute; left: 50%; top: 100%; transform: translate(-50%, 8px);
+    white-space: nowrap; font-size: 13px; font-weight: 900; color: #fff9ec;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  #joyBase.active #joyHint { display: none; }
+  .action-pad {
+    position: absolute; right: calc(28px + env(safe-area-inset-right));
+    bottom: calc(60px + env(safe-area-inset-bottom));
+    display: flex; gap: 14px; pointer-events: auto; align-items: flex-end;
+  }
   .act-btn {
-    width: 66px; height: 66px; border-radius: 50%;
+    width: 84px; height: 84px; border-radius: 50%;
     background: linear-gradient(180deg, #62c458, #3a9635); color: #fff;
-    border: 3px solid #1f5e20; font-weight: 900; font-size: 13px; touch-action: none;
-    box-shadow: 0 4px 0 #1f5e20;
+    border: 3px solid #1f5e20; font-weight: 900; font-size: 17px; touch-action: none;
+    box-shadow: 0 5px 0 #1f5e20; font-family: inherit;
   }
   .act-btn.sprint {
     background: linear-gradient(180deg, #fbbf24, #d97706); color: #2d1803;
-    border-color: #78350f; width: 56px; height: 56px; box-shadow: 0 4px 0 #78350f;
+    border-color: #78350f; width: 70px; height: 70px; box-shadow: 0 5px 0 #78350f;
   }
+  .act-btn:active { transform: translateY(3px); }
   /* Bigger, kid-friendly text */
   .pill { font-size: 15px; }
   .hud-btn { font-size: 14px; padding: 7px 11px; }
@@ -427,10 +444,8 @@
 
   <!-- Touch Controls -->
   <div id="touchControls">
-    <div class="dpad">
-      <div></div><button class="pad-btn" data-key="ArrowUp">▲</button><div></div>
-      <button class="pad-btn" data-key="ArrowLeft">◀</button><div></div><button class="pad-btn" data-key="ArrowRight">▶</button>
-      <div></div><button class="pad-btn" data-key="ArrowDown">▼</button><div></div>
+    <div id="joyZone">
+      <div id="joyBase"><div id="joyKnob"></div><div id="joyHint">Drag to move</div></div>
     </div>
     <div class="action-pad">
       <button class="act-btn sprint" id="touchSprint">RUN</button>
@@ -1353,7 +1368,8 @@
 
   // --- Input & Interactions ---
   const keys = {};
-  function clearKeys() { Object.keys(keys).forEach(k => keys[k] = false); }
+  const joy = { active: false, x: 0, y: 0 };
+  function clearKeys() { Object.keys(keys).forEach(k => keys[k] = false); if (joy.active) resetJoy(); }
 
   window.addEventListener('keydown', e => {
     if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)) e.preventDefault();
@@ -1519,12 +1535,16 @@
     if (keys['KeyS'] || keys['ArrowDown']) my += 1;
     if (keys['KeyA'] || keys['ArrowLeft']) mx -= 1;
     if (keys['KeyD'] || keys['ArrowRight']) mx += 1;
+    let analog = 1;
+    const joyMag = Math.hypot(joy.x, joy.y);
+    if (!mx && !my && joy.active && joyMag > 0.18) { mx = joy.x; my = joy.y; analog = Math.max(0.45, Math.min(1, joyMag)); }
     player.moving = !!(mx || my);
     player.sprinting = player.moving && !!(keys['ShiftLeft'] || keys['ShiftRight'] || keys['TouchSprint']);
     if (player.moving) {
       const len = Math.hypot(mx, my); mx /= len; my /= len;
       let spd = player.sprinting ? (state.upgrades.shoes ? 268 : 212) : 148;
       if (state.hunger < 15) spd *= 0.72;
+      spd *= analog;
       const nx = player.x + mx * spd * dt, ny = player.y + my * spd * dt;
       if (!blockedFn(nx, player.y, player.r)) player.x = nx;
       if (!blockedFn(player.x, ny, player.r)) player.y = ny;
@@ -3042,6 +3062,9 @@
       else if (keys['KeyS'] || keys['ArrowDown']) dy = 1;
       else if (keys['KeyA'] || keys['ArrowLeft']) dx = -1;
       else if (keys['KeyD'] || keys['ArrowRight']) dx = 1;
+      if (!dx && !dy && joy.active && Math.hypot(joy.x, joy.y) > 0.55) {
+        if (Math.abs(joy.x) > Math.abs(joy.y)) dx = Math.sign(joy.x); else dy = Math.sign(joy.y);
+      }
       if (!dx && !dy) return;
       let cx = this.gx, cy = this.gy;
       while (true) {
@@ -3469,17 +3492,57 @@
   document.getElementById('interactPrompt').addEventListener('click', triggerInteract);
 
   let padVisible = false;
-  document.getElementById('btnPad').addEventListener('click', () => {
-    padVisible = !padVisible;
-    document.getElementById('touchControls').style.display = padVisible ? 'flex' : 'none';
+  function setPadVisible(v) {
+    padVisible = v;
+    document.getElementById('touchControls').style.display = padVisible ? 'block' : 'none';
     document.getElementById('btnPad').classList.toggle('active', padVisible);
-  });
+    resetJoy();
+  }
+  document.getElementById('btnPad').addEventListener('click', () => setPadVisible(!padVisible));
 
-  document.querySelectorAll('.pad-btn').forEach(btn => {
-    const k = btn.dataset.key;
-    btn.addEventListener('pointerdown', e => { e.preventDefault(); keys[k] = true; });
-    ['pointerup','pointerleave','pointercancel'].forEach(ev => btn.addEventListener(ev, () => { keys[k] = false; }));
+  // Floating joystick: touch anywhere on the left half, drag to move
+  const joyZone = document.getElementById('joyZone');
+  const joyBase = document.getElementById('joyBase');
+  const joyKnob = document.getElementById('joyKnob');
+  const JOY_R = 56;
+  let joyPointer = null, joyOX = 0, joyOY = 0;
+  function placeJoyIdle() {
+    const zr = joyZone.getBoundingClientRect();
+    // Rest above the mini-map, well clear of the iPad home bar
+    joyBase.style.left = '120px';
+    joyBase.style.top = Math.max(90, zr.height - 250) + 'px';
+  }
+  function resetJoy() {
+    joyPointer = null; joy.active = false; joy.x = 0; joy.y = 0;
+    joyBase.classList.remove('active');
+    joyKnob.style.transform = 'translate(0px, 0px)';
+    placeJoyIdle();
+  }
+  joyZone.addEventListener('pointerdown', e => {
+    if (joyPointer !== null) return;
+    e.preventDefault();
+    joyPointer = e.pointerId;
+    try { joyZone.setPointerCapture(e.pointerId); } catch (_) {}
+    const zr = joyZone.getBoundingClientRect();
+    joyOX = e.clientX; joyOY = e.clientY;
+    joyBase.style.left = (e.clientX - zr.left) + 'px';
+    joyBase.style.top = (e.clientY - zr.top) + 'px';
+    joyBase.classList.add('active');
+    joy.active = true; joy.x = 0; joy.y = 0;
   });
+  joyZone.addEventListener('pointermove', e => {
+    if (e.pointerId !== joyPointer) return;
+    e.preventDefault();
+    let dx = e.clientX - joyOX, dy = e.clientY - joyOY;
+    const d = Math.hypot(dx, dy);
+    if (d > JOY_R) { dx *= JOY_R / d; dy *= JOY_R / d; }
+    joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+    joy.x = dx / JOY_R; joy.y = dy / JOY_R;
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => joyZone.addEventListener(ev, e => {
+    if (e.pointerId === joyPointer) resetJoy();
+  }));
+  window.addEventListener('resize', () => { if (!joy.active) placeJoyIdle(); });
   const tSprint = document.getElementById('touchSprint');
   tSprint.addEventListener('pointerdown', e => { e.preventDefault(); keys['TouchSprint'] = true; });
   ['pointerup','pointerleave','pointercancel'].forEach(ev => tSprint.addEventListener(ev, () => { keys['TouchSprint'] = false; }));
@@ -3491,6 +3554,10 @@
 
   // Boot
   resize();
+  // iPad / phone: show the touch controls automatically
+  try {
+    if ((window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || navigator.maxTouchPoints > 0) setPadVisible(true);
+  } catch (_) {}
   initCampgroundWorld();
   refreshStartScreen();
   if (Date.now() < playClock.restUntil) showRestScreen();
