@@ -1,7 +1,7 @@
 // Sneaky Monkey offline support.
 // Online: always fetch the page fresh (so the password check and updates work).
 // Offline: use the last copy that loaded fine.
-const CACHE = 'sneaky-monkey-v2';
+const CACHE = 'sneaky-monkey-v3';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

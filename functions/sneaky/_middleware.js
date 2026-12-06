@@ -55,7 +55,7 @@ ${error ? `<p class="err">${error}</p>` : ''}<button type="submit">🌲 Play</bu
 export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
-  const base = '/' + url.pathname.split('/')[1] + '/';          // e.g. /sneaky-new/
+  const base = '/' + url.pathname.split('/')[1] + '/';          // e.g. /sneaky/
 
   if (PUBLIC.test(url.pathname)) return next();
   const password = env.SNEAKY_PASSWORD;
