@@ -301,12 +301,13 @@ const ITEMS = {   // every food fills 1 hunger bar; "sell" is what the Otter pay
   goldcarp:   { name: 'Golden Carp',    icon: '🐡', sell: 55, fish: true },
 };
 const MAX_BARS = 5;          // hunger bars
-const BAG_MAX = 10;
+const BAG_SMALL = 8, BAG_BIG = 16;   // you can carry 8 things, or 16 with the Backpack
 
 const UPGRADES = [
   { id: 'disguise', name: 'Camper Disguise', icon: '🧢', price: 40,  desc: 'Cap, shirt and sunglasses. Campers think you are a person!' },
   { id: 'rod',      name: 'Fishing Rod',     icon: '🎣', price: 35,  desc: 'Fish at the end of the dock.' },
   { id: 'bike',     name: 'Bicycle',         icon: '🚲', price: 80,  desc: 'Ride fast! Press V or the 🚲 button.' },
+  { id: 'bag',      name: 'Backpack',        icon: '🎒', price: 60,  desc: 'Carry up to 16 foods (not 8).' },
   { id: 'car',      name: 'Car',             icon: '🚗', price: 250, desc: 'The fastest way around. Campers see you in it!' },
 ];
 
@@ -514,7 +515,7 @@ function buzz(ms = 15) { try { navigator.vibrate && navigator.vibrate(ms); } cat
 function newState() {
   return {
     v: 4, day: 1, timeMin: 8 * 60, coins: 25, hunger: MAX_BARS, bag: ['apple'], disguiseOn: false, vehicle: 'walk',
-    upgrades: { disguise: false, rod: false, bike: false, car: false },
+    upgrades: { disguise: false, rod: false, bike: false, bag: false, car: false },
     taskIndex: 0,                  // which Fox task is next
     otterWant: 'trout',
     policeClosedUntil: 0,          // day number when the police house opens again
@@ -541,7 +542,7 @@ function mergeSave(raw) {
     ...b,
     day: raw.day, timeMin: typeof raw.timeMin === 'number' ? raw.timeMin : b.timeMin, coins: Math.max(0, raw.coins | 0),
     hunger: old ? clamp(Math.ceil((raw.hunger ?? 100) / 20), 1, MAX_BARS) : clamp(raw.hunger ?? MAX_BARS, 0, MAX_BARS),
-    bag: Array.isArray(raw.bag) ? raw.bag.filter(id => ITEMS[id]).slice(0, BAG_MAX) : b.bag,
+    bag: Array.isArray(raw.bag) ? raw.bag.filter(id => ITEMS[id]).slice(0, BAG_BIG) : b.bag,
     disguiseOn: !!raw.disguiseOn && up.disguise, vehicle: 'walk', upgrades: up,
     taskIndex: old ? 0 : (raw.taskIndex | 0), otterWant: ITEMS[raw.otterWant] ? raw.otterWant : b.otterWant,
     policeClosedUntil: raw.policeClosedUntil | 0, trashEmpty: old ? {} : { ...(raw.trashEmpty || {}) },
@@ -570,6 +571,7 @@ function save(flash = false) {
     if (flash) { $('saved').style.opacity = 1; clearTimeout(savedFlashT); savedFlashT = setTimeout(() => $('saved').style.opacity = 0, 1500); }
   } catch (_) {}
 }
+const bagMax = () => state.upgrades.bag ? BAG_BIG : BAG_SMALL;
 const currentTask = (s = state) => TASKS[s.taskIndex] || null;
 const policeClosed = () => state.day < state.policeClosedUntil;
 
@@ -713,7 +715,7 @@ function puff(x, y, color, n = 8, speed = 60, size = 4, life = 0.7, up = 0) {
 /* ---------- coins, food, tasks ---------- */
 function addCoins(n, x = player.x, y = player.y - 40) { state.coins += n; if (n > 0) { sfx.coin(); floatText(x, y, `+${n} 🪙`, '#ffe066'); } }
 function addItem(id) {
-  if (state.bag.length >= BAG_MAX) { toast('🎒 Your bag is full! Sit on a bench and eat something.'); sfx.fail(); return false; }
+  if (state.bag.length >= bagMax()) { toast(state.upgrades.bag ? '🎒 Your backpack is full! Sit on a bench and eat something.' : '🎒 Your bag is full! Buy the Backpack from the Raccoon to carry 16.'); sfx.fail(); return false; }
   state.bag.push(id); floatText(player.x, player.y - 46, ITEMS[id].icon, '#fff'); return true;
 }
 function takeItem(id) { const i = state.bag.indexOf(id); if (i < 0) return false; state.bag.splice(i, 1); return true; }
@@ -1064,6 +1066,7 @@ function drawMonkey(c, x, y, t, o = {}) {
   // tail
   c.strokeStyle = FUR_DARK; c.lineWidth = 5; c.lineCap = 'round';
   c.beginPath(); c.moveTo(-dir * 12, 6); c.quadraticCurveTo(-dir * 26, 0 + Math.sin(t * 3) * 3, -dir * 22, -10); c.stroke();
+  if (o.backpack) { c.fillStyle = '#e8504a'; c.strokeStyle = INK; c.lineWidth = 2.5; rrect(c, -dir * 20 - 7, -8, 14, 20, 5); c.fill(); c.stroke(); c.fillStyle = '#ffd23f'; c.fillRect(-dir * 20 - 4, 0, 8, 3); }
   // body
   furBlob(c, 0, 2, 15, 14, 11, 0.16, FUR);
   if (o.disguise) {   // plaid shirt
@@ -1472,7 +1475,7 @@ function renderCamp(t) {
   }]);
   if (!player.hidden) list.push([player.y, () => {
     if (player.safeT > 0 && Math.floor(t * 8) % 2) c.globalAlpha = 0.45;
-    const o = { walk: player.walk, moving: player.moving, dirX: player.dirX, disguise: state.disguiseOn, blink: player.blink, sitting: player.sitting };
+    const o = { walk: player.walk, moving: player.moving, dirX: player.dirX, disguise: state.disguiseOn, blink: player.blink, sitting: player.sitting, backpack: state.upgrades.bag };
     if (state.vehicle === 'car') drawCar(c, player.x, player.y, t, o);
     else if (state.vehicle === 'bike') drawBike(c, player.x, player.y, t, o);
     else drawMonkey(c, player.x, player.y, t, o);
@@ -1714,7 +1717,7 @@ const row = (icon, title, sub, right = '', done = false) =>
 /* ---------- Bag (you can only eat while sitting on a bench) ---------- */
 function openBag(sitting = player.sitting) {
   const counts = {}; state.bag.forEach(id => counts[id] = (counts[id] || 0) + 1);
-  let html = `<p class="note">${state.bag.length}/${BAG_MAX} things · Hunger ${state.hunger}/${MAX_BARS} bars</p>`;
+  let html = `<p class="note">${state.bag.length}/${bagMax()} things · Hunger ${state.hunger}/${MAX_BARS} bars</p>`;
   if (!sitting) html += `<p class="note" style="color:#b4472f">🪑 To eat, sit on one of the 2 benches at the picnic campsite.</p>`;
   if (!state.bag.length) html += `<p class="note" style="text-align:center;padding:16px">Your bag is empty. Look in trash cans and camper food boxes!</p>`;
   for (const id of Object.keys(counts)) {
