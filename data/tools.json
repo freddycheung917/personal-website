@@ -7,12 +7,12 @@
       "description": "Grade 3–6 生活情景數學互動練習"
     },
     {
-      "name": "Campground Sasquatch",
+      "name": "Sneaky Monkey",
       "path": "sneaky/",
       "kicker": "小遊戲",
-      "image": "assets/img/home/sasquatch.webp",
+      "image": "assets/img/home/sneaky-monkey.webp",
       "badge": "/sneaky",
-      "description": "露營區潛行小遊戲（英文），附 4 個迷你遊戲"
+      "description": "露營區潛行小遊戲（英文），要密碼先玩到"
     }
   ]
 }

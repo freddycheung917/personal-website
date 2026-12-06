@@ -13,7 +13,7 @@ personal-website/
 ├── mathgame/
 │   └── index.html               /mathgame 數學小遊戲
 ├── sneaky/
-│   └── index.html               /sneaky Campground Sasquatch 潛行小遊戲（主頁「小工具」有連結）
+│   └── index.html               /sneaky Sneaky Monkey 潛行小遊戲（要密碼，主頁「小工具」有連結）
 ├── sermon/
 │   ├── index.html               /sermon 《超過所求所想》講道簡報（主頁「講道回顧」有連結）
 │   └── script/index.html        /sermon/script 對應講稿
