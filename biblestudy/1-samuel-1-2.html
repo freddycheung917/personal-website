@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="zh-HK" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>撒母耳記上1-2章互動查經：哈拿</title>
+    <meta name="description" content="撒母耳記上 1–2 章和修本互動查經：哈拿的委屈、傾心吐意的禱告，與哈拿之歌的神主權翻轉。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#faf6ee; --bg-soft:#f3ecdc; --surface:#fffdf8; --surface-2:#f7f1e3;
+        --ink:#2b2118; --ink-soft:#5c4f3d; --muted:#857761;
+        --line:#e2d7bf; --line-strong:#cdbd97;
+        --accent:#0e6b5c; --accent-deep:#0a4f43; --accent-soft:#dcefe9;
+        --gold:#b8860b; --gold-soft:#f7ead0; --gold-ink:#7a5a06;
+        --danger:#9c3d2e; --danger-soft:#f9e8e2;
+        --hl-bg:#fde68a; --hl-ink:#713f12; --hl-line:#d97706;
+        --shadow:0 4px 20px -2px rgba(74,55,20,.10),0 2px 6px -1px rgba(74,55,20,.06);
+        --radius:14px;
+      }
+      html[data-theme="dark"]{
+        --bg:#171310; --bg-soft:#1f1a15; --surface:#221c16; --surface-2:#2a231b;
+        --ink:#f0e7d7; --ink-soft:#cfc2ab; --muted:#a08e72;
+        --line:#3d342a; --line-strong:#574a38;
+        --accent:#4cc2ab; --accent-deep:#7fd8c4; --accent-soft:#173f37;
+        --gold:#e3b341; --gold-soft:#3a2f14; --gold-ink:#f0cd7e;
+        --danger:#e08a76; --danger-soft:#3d211b;
+        --hl-bg:#854d0e; --hl-ink:#fef9c3; --hl-line:#ca8a04;
+        --shadow:0 4px 20px -2px rgba(0,0,0,.45),0 2px 6px -1px rgba(0,0,0,.35);
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Noto Sans TC","PingFang TC","PingFang HK","Microsoft JhengHei",system-ui,sans-serif;
+        line-height:1.75;-webkit-font-smoothing:antialiased}
+      .serif{font-family:"Noto Serif TC","Songti TC",Georgia,serif}
+      button{font:inherit;cursor:pointer;color:inherit}
+      button,[role="button"],summary,select{min-height:2.25rem}
+      a{color:var(--accent-deep)}
+      html[data-theme="dark"] a{color:var(--accent)}
+
+      /* ---------- control bar ---------- */
+      .topbar{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--surface) 94%,transparent);
+        backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+      .topbar-in{max-width:1080px;margin:0 auto;padding:.5rem 1rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+      .topbar .passage{font-size:.78rem;font-weight:700;padding:.3rem .6rem;border-radius:999px;
+        background:var(--accent-soft);color:var(--accent-deep);white-space:nowrap}
+      html[data-theme="dark"] .topbar .passage{color:var(--accent)}
+      .topbar .sess{font-size:.8rem;color:var(--muted);white-space:nowrap}
+      .spacer{flex:1}
+      .timer{display:flex;align-items:center;gap:.3rem;background:var(--surface-2);border:1px solid var(--line);
+        border-radius:10px;padding:.2rem .4rem}
+      .timer .t{font-variant-numeric:tabular-nums;font-weight:700;font-size:.95rem;min-width:3.2rem;text-align:center}
+      .timer button,.ctl-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;
+        padding:.35rem .65rem;font-size:.82rem;font-weight:600;display:inline-flex;align-items:center;gap:.35rem;min-height:2.25rem}
+      .timer button{border:none;background:transparent;padding:.3rem .45rem;min-width:2.25rem;justify-content:center}
+      .timer button:hover,.ctl-btn:hover{border-color:var(--line-strong)}
+      .ctl-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      html[data-theme="dark"] .ctl-btn[aria-pressed="true"]{color:#0d2b25}
+      .ctl-btn .dot{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;opacity:.45}
+      .ctl-btn[aria-pressed="true"] .dot{opacity:1}
+
+      /* ---------- layout ---------- */
+      .wrap{max-width:1080px;margin:0 auto;padding:1.1rem 1rem 2.5rem}
+      .page-title{border-bottom:2px solid var(--line-strong);padding:.4rem 0 1rem;margin-bottom:1.1rem}
+      .pt-kicker{font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--accent-deep);margin:0 0 .3rem}
+      html[data-theme="dark"] .pt-kicker{color:var(--accent)}
+      .pt-h{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.3;margin:0 0 .4rem}
+      .pt-sub{color:var(--ink-soft);margin:0;max-width:46rem}
+      .leader-banner{display:none;border:1px solid var(--gold);background:var(--gold-soft);color:var(--gold-ink);
+        border-radius:var(--radius);padding:.7rem 1rem;font-size:.9rem;margin-bottom:1rem}
+      body.leader-on .leader-banner{display:block}
+      .facilitator-tip{display:none}
+      body.leader-on .facilitator-tip{display:block}
+
+      /* stage tabs */
+      .tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.1rem}
+      .tab{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.45rem .8rem;
+        font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;gap:.45rem;min-height:2.5rem}
+      .tab .n{font-size:.72rem;font-weight:700;background:var(--surface-2);border:1px solid var(--line);
+        border-radius:999px;padding:.05rem .45rem;color:var(--muted)}
+      .tab[aria-current="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      html[data-theme="dark"] .tab[aria-current="true"]{color:#0d2b25}
+      .tab[aria-current="true"] .n{background:rgba(255,255,255,.22);border-color:transparent;color:inherit}
+      .tab.bonus{border-style:dashed}
+
+      /* stage head */
+      .stage-head{margin:.2rem 0 1rem}
+      .badge{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.04em;padding:.25rem .65rem;
+        border-radius:999px;background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--line)}
+      .stage-head h1{font-family:"Noto Serif TC",serif;font-size:clamp(1.55rem,4.5vw,2.3rem);line-height:1.3;
+        margin:.55rem 0 .3rem;font-weight:900}
+      .tagline{color:var(--ink-soft);font-size:1rem;margin:0}
+      .stage-meta{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:.6rem;font-size:.85rem;color:var(--muted)}
+
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        box-shadow:var(--shadow);padding:1.1rem 1.2rem;margin-bottom:1rem}
+      .card h2{font-family:"Noto Serif TC",serif;font-size:1.18rem;margin:.1rem 0 .6rem;font-weight:700}
+      .card h3{font-size:1rem;margin:.9rem 0 .35rem;font-weight:700}
+      .card p{margin:.35rem 0}
+      .small{font-size:.88rem;color:var(--ink-soft)}
+      .muted{color:var(--muted)}
+
+      /* analogy */
+      .versus{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+      @media (max-width:680px){.versus{grid-template-columns:1fr}}
+      .vs-box{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:var(--surface-2)}
+      .vs-box .who{font-weight:700;font-family:"Noto Serif TC",serif;margin-bottom:.3rem}
+      .vs-box.accented{background:var(--accent-soft);border-color:var(--accent)}
+      .icebox{border:1px dashed var(--gold);background:var(--gold-soft);border-radius:12px;padding:.9rem 1rem}
+      .icebox .q{font-family:"Noto Serif TC",serif;font-size:1.08rem;font-weight:700;color:var(--ink)}
+      html[data-theme="dark"] .icebox .q{color:var(--ink)}
+
+      .facilitator-tip{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:0 12px 12px 0;
+        padding:.7rem 1rem;font-size:.9rem;margin-top:.9rem;color:var(--ink)}
+      .facilitator-tip b{color:var(--gold-ink)}
+      html[data-theme="dark"] .facilitator-tip b{color:var(--gold)}
+
+      /* scripture */
+      .scripture{border-left:4px solid var(--accent);background:linear-gradient(to right,var(--accent-soft),transparent 65%);
+        border-radius:0 var(--radius) var(--radius) 0;padding:1rem 1.15rem;margin-bottom:1rem}
+      .scripture .ref{font-size:.8rem;font-weight:700;color:var(--accent-deep);letter-spacing:.03em;margin-bottom:.5rem}
+      html[data-theme="dark"] .scripture .ref{color:var(--accent)}
+      .verse{font-family:"Noto Serif TC",serif;font-size:1.06rem;line-height:2;margin:.15rem 0}
+      .vnum{font-size:.72rem;font-weight:700;color:var(--gold);vertical-align:super;margin-right:.3rem;font-family:"Noto Sans TC",sans-serif}
+      body.hl-on .verse-hl{background:var(--hl-bg);color:var(--hl-ink);padding:.08rem .25rem;border-radius:.3rem;
+        font-weight:700;border-bottom:2px solid var(--hl-line);box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:help}
+      .hl-note{font-size:.82rem;color:var(--muted);margin-top:.4rem}
+
+      /* insights & questions */
+      .insight{display:flex;gap:.7rem;padding:.65rem 0;border-bottom:1px solid var(--line)}
+      .insight:last-child{border-bottom:none}
+      .insight .mark{flex:0 0 auto;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--accent-soft);
+        color:var(--accent-deep);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;margin-top:.2rem}
+      html[data-theme="dark"] .insight .mark{color:var(--accent)}
+      .insight b.t{display:block;font-family:"Noto Serif TC",serif}
+      ol.qs,ul.plain{margin:.3rem 0 .3rem 1.2rem;padding:0}
+      ol.qs li,ul.plain li{margin:.45rem 0}
+      .q-note{font-size:.85rem;color:var(--muted)}
+
+      /* poll */
+      .poll-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.7rem 0}
+      .poll-btn{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:.7rem .8rem;
+        text-align:left;font-weight:600;font-size:.95rem;min-height:3rem}
+      .poll-btn:hover{border-color:var(--accent)}
+      .poll-btn[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+      html[data-theme="dark"] .poll-btn[aria-pressed="true"]{color:#0d2b25}
+      .poll-out{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;background:var(--surface-2);font-size:.95rem}
+      .poll-out:empty{display:none}
+
+      /* reversal explorer */
+      .rev-grid{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+      .rev-btn{border:1px solid var(--line);background:var(--surface-2);border-radius:999px;padding:.5rem .9rem;font-weight:700;font-size:.92rem}
+      .rev-btn[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+      html[data-theme="dark"] .rev-btn[aria-pressed="true"]{color:#2b2003}
+      .rev-out{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:var(--surface-2)}
+      .rev-out:empty{display:none}
+      .rev-pair{font-family:"Noto Serif TC",serif;font-size:1.1rem;font-weight:700}
+
+      /* tables */
+      .cmp{width:100%;border-collapse:collapse;font-size:.94rem}
+      .cmp th,.cmp td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+      .cmp th{background:var(--surface-2);font-family:"Noto Serif TC",serif}
+      .table-scroll{overflow-x:auto}
+      @media (max-width:680px){
+        .cmp thead{display:none}
+        .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}
+        .cmp tr{border:1px solid var(--line);border-radius:10px;margin-bottom:.6rem;overflow:hidden}
+        .cmp td{border:none;border-bottom:1px solid var(--line)}
+        .cmp td:last-child{border-bottom:none}
+        .cmp td::before{content:attr(data-h);display:block;font-size:.72rem;font-weight:700;color:var(--muted);margin-bottom:.15rem}
+      }
+
+      .warn{border:1px solid var(--danger);background:var(--danger-soft);border-radius:12px;padding:.85rem 1rem}
+      .warn b{color:var(--danger)}
+      .person{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;background:var(--surface-2);margin-bottom:.7rem}
+      .person .name{font-family:"Noto Serif TC",serif;font-weight:700;font-size:1.02rem}
+      .person .era{font-size:.78rem;color:var(--muted);font-weight:700}
+
+      .takeaway{display:flex;gap:.75rem;padding:.6rem 0;border-bottom:1px solid var(--line)}
+      .takeaway:last-child{border-bottom:none}
+      .takeaway .no{font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.3rem;color:var(--gold);line-height:1.2}
+      .prayer{font-family:"Noto Serif TC",serif;font-size:1.05rem;background:var(--accent-soft);border-radius:12px;padding:1rem 1.1rem}
+      textarea{width:100%;min-height:7.5rem;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);
+        color:var(--ink);padding:.8rem;font:inherit;font-size:.95rem;resize:vertical}
+      textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+      .row-btns{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
+      .btn{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;
+        padding:.5rem 1rem;font-weight:700;font-size:.92rem;min-height:2.5rem}
+      html[data-theme="dark"] .btn{color:#0d2b25}
+      .btn.ghost{background:var(--surface);color:var(--accent-deep);border-color:var(--line-strong)}
+      html[data-theme="dark"] .btn.ghost{color:var(--accent)}
+
+      /* nav footer */
+      .stage-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:1.4rem;flex-wrap:wrap}
+      .step-ind{font-size:.88rem;color:var(--muted);font-weight:600}
+      .nav-btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:.55rem 1.1rem;
+        font-weight:700;min-height:2.6rem}
+      .nav-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+      html[data-theme="dark"] .nav-btn.primary{color:#0d2b25}
+      .nav-btn:disabled{opacity:.4;cursor:default}
+      footer.src{margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.82rem;color:var(--muted)}
+      footer.src ul{margin:.3rem 0 0 1.1rem;padding:0}
+      footer.src li{margin:.25rem 0}
+
+      .toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,5rem);opacity:0;transition:all .3s;
+        background:var(--ink);color:var(--bg);padding:.65rem 1.1rem;border-radius:12px;font-size:.9rem;z-index:80;box-shadow:var(--shadow)}
+      .toast.show{transform:translate(-50%,0);opacity:1}
+      @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+    </style>
+  </head>
+  <body class="hl-on">
+    <div class="topbar">
+      <div class="topbar-in">
+        <span class="passage">撒母耳記上 1–2 章（和修本）</span>
+        <span class="sess">互動查經 ‧ 75–90 分鐘</span>
+        <span class="spacer"></span>
+        <div class="timer" aria-label="本段計時器">
+          <span aria-hidden="true">⏱</span>
+          <span class="t" id="timerDisplay">08:00</span>
+          <button id="timerToggle" type="button" aria-label="開始或暫停計時">▶</button>
+          <button id="timerReset" type="button" aria-label="重設本段計時">↺</button>
+        </div>
+        <button class="ctl-btn" id="hlToggle" type="button" aria-pressed="true"><span class="dot"></span>高亮重點</button>
+        <button class="ctl-btn" id="leaderToggle" type="button" aria-pressed="false"><span class="dot"></span>組長帶領模式</button>
+        <button class="ctl-btn" id="themeToggle" type="button" aria-label="切換深淺色">☾ 深色</button>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="leader-banner">組長帶領模式已開啟：每個階段會顯示金色的「帶領提示」，包括如何開口、如何收尾，以及敏感題目要留意的位。</div>
+      <div class="page-title">
+        <p class="pt-kicker">撒母耳記上 1:1 – 2:11 ‧ 互動查經</p>
+        <h1 class="pt-h">神聽見了——祂介入，祂撥亂反正</h1>
+        <p class="pt-sub">哈拿的委屈、傾心吐意的禱告，與一首唱到受膏君王的歌：神怎樣聽見卑微者的哭聲，高舉受膏者的角，又怎樣翻轉一個世代。</p>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="查經階段"></nav>
+      <div id="stageRoot"></div>
+      <div class="stage-nav">
+        <button class="nav-btn" id="prevBtn" type="button">← 上一個階段</button>
+        <span class="step-ind" id="stepInd"></span>
+        <button class="nav-btn primary" id="nextBtn" type="button">下一個階段 →</button>
+      </div>
+      <footer class="src">
+        <p>經文：和合本修訂版（和修本）。傳統詮釋部分整理自公開註釋與講道研究，來源包括：</p>
+        <ul>
+          <li>馬太·亨利《全本聖經註釋》撒上 2 章 — <a href="https://biblehub.com/commentaries/mhcw/1_samuel/2.htm" target="_blank" rel="noopener">biblehub.com</a></li>
+          <li>奧古斯丁《上帝之城》17.4 — <a href="https://katholikon.org/augustine/city-of-god/b17c4" target="_blank" rel="noopener">katholikon.org</a></li>
+          <li>基爾—德里茨《舊約註釋》撒上 2 章 — <a href="https://www.StudyLight.org/commentaries/eng/kdo/1-samuel-2.html" target="_blank" rel="noopener">StudyLight.org</a></li>
+          <li>詹正義《天道聖經註釋：撒母耳記上》書目與目錄 — <a href="https://shop.campus.org.tw/ProductDetails.aspx?productID=000576314" target="_blank" rel="noopener">校園書房</a>；信望愛聖經研經資料 — <a href="https://a2z.fhl.net/php/pcom.php?book=3&engs=1+Sam" target="_blank" rel="noopener">a2z.fhl.net</a></li>
+          <li>加爾文未著撒母耳記註釋之澄清 — CCEL〈Calvin as Biblical Commentator〉<a href="https://ccel.org/ccel/calvin/calcom.iv.html" target="_blank" rel="noopener">ccel.org</a></li>
+        </ul>
+      </footer>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var H = function(inner, title){ return "<span class='verse-hl' title='" + title + "'>" + inner + "</span>";};
+
+var POLL = [
+{ id:"fight", label:"反擊回去", note:"<b>反擊回去</b>——受了委屈，第一反應往往是「以牙還牙」：講贏對方、令對方難受返。哈拿年年被毗尼拿刺激，卻沒有選擇這條路；不是她不痛，而是她把力氣用在另一個方向。"},
+{ id:"hide", label:"收埋自己", note:"<b>收埋自己</b>——哭、不吃飯、避開人群。哈拿起初正是這樣（1:7「她就哭泣，不吃飯」）。收埋不是錯，是痛最誠實的第一反應；問題是停在這裡，痛不會自己走。"},
+{ id:"fill", label:"搵嘢填補", note:"<b>搵嘢填補</b>——用成就、忙碌、消費，甚至別人的好意去蓋住空虛。以利加拿給哈拿雙份祭肉（1:5），是真愛，卻填不滿她心裡那個位。"},
+{ id:"numb", label:"麻木習慣", note:"<b>麻木習慣</b>——年年如是，索性不再期望。哈拿沒有麻木：她年年上示羅，年年把同一個痛帶到同一個神面前。未麻木，本身已經是一種不放棄。"}
+];
+
+var REVERSALS = [
+{ id:"bow", label:"勇士 / 跌倒者", pair:"勇士的弓折斷 — 跌倒的人束上力量（2:4）", body:"傳統解讀：強者很快衰弱、弱者很快得力。神衡量的不是誰手握多少力量，而是誰肯謙卑倚靠祂（馬太亨利）。"},
+{ id:"food", label:"飽足 / 飢餓", pair:"飽足的反雇人求食 — 飢餓的不再飢餓（2:5）", body:"傳統解讀：際遇的翻轉不是運氣，而是神的主權。飽足者不要自誇，飢餓者不要絕望，因為掌管際遇的不是際遇本身。"},
+{ id:"womb", label:"不育 / 多子", pair:"不生育的生了七個 — 多有兒女的反倒衰微（2:5）", body:"傳統解讀：「七」是完全數，是詩歌的象徵用語，不是字面數目——哈拿後來共生六名兒女（撒母耳加三男二女，2:21）。字面上指哈拿自己；教父則寓意地讀為教會由不育變為多產。"},
+{ id:"life", label:"死 / 活", pair:"耶和華使人死，也使人活；使人下陰間，也使人上來（2:6）", body:"傳統解讀：神是生死之主。司布真稱這節為「生死對比的頭等鑽石」；教父更把「使人上來」與基督的復活相連。"},
+{ id:"rank", label:"貧富 / 卑尊", pair:"使人貧窮，也使人富足；從灰塵、糞堆抬舉貧寒人與王子同坐（2:7-8）", body:"傳統解讀：降卑與升高皆出於神。根基在 2:8 下半節——「地的柱子屬耶和華」：翻轉不是命運輪轉，而是創造主有目的的主權作為。對象也不是抽象的窮人對富人，而是敬虔的卑微者對不虔的驕傲者（基爾—德里茨）。"}
+];
+
+var stages = [
+{
+id:"intro", title:"引言破冰", badge:"開場熱身", time:8, type:"intro",
+head:"一句過年的問候，點中年年都痛的位",
+tagline:"由過年團聚的一句說話，切入哈拿年年上示羅、年年被刺痛的處境。",
+analogyTitle:"經典對照：過年的問候 vs 毗尼拿的刺激",
+leftName:"過年團聚的飯桌",
+leftDesc:"對未結婚、未有小朋友的人，過年最怕親戚那一句：「幾時有小朋友呀？」說的人可能出於關心，聽的人卻像被每年點名一次——提醒你「好似缺少咗啲乜，先算完整」。",
+rightName:"《撒母耳記上 1:6-7》哈拿",
+rightDesc:"毗尼拿有兒女，哈拿沒有。她年年刺激哈拿，專揀全家上示羅獻祭的日子——在最神聖、最應該喜樂的場合，刺中最痛的那一處，而且年年如是，沒有完結的日期。",
+ice:"「有冇試過一句本來普通、甚至出於關心的說話，聽落卻年年提醒你『你好似缺少咗啲乜』？嗰一刻，你通常會點反應？」",
+tip:"先讓大家輕鬆分享過年經驗，笑著開口就好，不要一開始就要求交心。這個話題可能點中組員真實處境（生育、婚姻、事業），講明可以只聽不講，不追問、不代人下結論。"
+},
+{
+id:"part1", title:"第一段：1:1-8", badge:"委屈的日常 ‧ 和修本全文", time:10, type:"passage",
+head:"雙份的愛，補不了那個空位",
+tagline:"以利加拿愛哈拿、給她雙份，卻解決不了她沒有孩子的痛。",
+ref:"撒母耳記上 1:1-8（和合本修訂版）",
+verses:[
+{n:"1", t:"以法蓮山地拉瑪瑣非有一個以法蓮人，名叫以利加拿，是耶羅罕的兒子；耶羅罕是以利戶的兒子，以利戶是陀戶的兒子，陀戶是瑣非的兒子。"},
+{n:"2", t:"他有兩個妻子：一個名叫哈拿，另一個名叫毗尼拿。"+H("毗尼拿有兒女，哈拿卻沒有兒女","全章的張力一句講完：同一個家，一個有、一個沒有")+"。"},
+{n:"3", t:"這人每年從本城上到示羅，在那裡敬拜並獻祭給萬軍之耶和華。在那裡，有以利的兩個兒子何弗尼和非尼哈作耶和華的祭司。"},
+{n:"4", t:"以利加拿獻祭的時候，總是把祭肉分給妻子毗尼拿和她的兒女。"},
+{n:"5", t:"他給哈拿的份數是"+H("雙倍","好意補償：用加倍的禮物填補她的空虛")+"的，因為他愛哈拿。"+H("耶和華卻不使哈拿生育","經文把原因指向神的主權，沒有怪罪哈拿")+"。"},
+{n:"6", t:"毗尼拿見耶和華不使哈拿生育，就"+H("常常刺激她，要使她生氣","刺激是持續的、故意的，不是一次失言")+"。"},
+{n:"7", t:H("每年","「每年」是關鍵詞：痛不是一次，是年年重複")+"上到耶和華殿的時候，以利加拿都這樣待哈拿。毗尼拿刺激她，她就哭泣，不吃飯。"},
+{n:"8", t:"她的丈夫以利加拿對她說：「哈拿，你為何哭泣，為何不吃飯，為何心裡難過呢？"+H("我對你不比十個兒子更好嗎？","出於愛，卻完全錯過了她的痛——愛不能代替她想要的")+"」"}
+],
+insights:[
+{t:"雙份補不了空虛", d:"以利加拿的愛是真的，雙份也是真的，但好意反而突顯比較：人人有份，唯獨她缺的那一樣，給雙倍也補不上。把焦點放回神面前，才是哈拿後來的出路。"},
+{t:"名字的註腳：不要讀錯", d:"哈拿（Hannah）意思是「恩典、蒙恩」；毗尼拿（Peninnah，希伯來文 פְּנִנָּה）意思是「珍珠、珊瑚、寶石」，不是「惹怒人」。毗尼拿年年激哈拿，是她的行為，不是她名字的含意，兩者不要混淆。"},
+{t:"文化壓力，不是律法定罪", d:"當時孩子關乎身份與晚年保障；舊約律法並沒有說沒有孩子就是羞恥，但文化壓力令哈拿覺得自己被遺忘。這種「聖經沒有定罪、身邊眼光卻在定罪」的痛，今日依然存在。"}
+],
+questions:[
+"「我對你不比十個兒子更好嗎？」——以利加拿錯在哪裡？為甚麼出於愛的話，也可以令人更痛？",
+"有冇試過明明得到好多，心裡面仍然有一個位，甚麼都填不滿？",
+"當身邊人用好意補償你時，你最想對方明白的其實是甚麼？"
+],
+tip:"第 8 節是今晚第一個金句位，值得停留。引導方向：問題不是以利加拿不愛，而是他想用「我」去代替哈拿所求的——安慰者最容易犯的，正是急著給答案，而不是先聽見痛。"
+},
+{
+id:"part2", title:"第二段：1:9-20", badge:"傾心吐意 ‧ 和修本全文", time:12, type:"passage",
+head:"把最痛的，原原本本帶到神面前",
+tagline:"哈拿沒有反擊、沒有控訴，她選擇在神面前痛哭、許願、傾心吐意——連禱告都被誤會。",
+ref:"撒母耳記上 1:9-20（和合本修訂版）",
+verses:[
+{n:"9", t:"哈拿在示羅吃喝完了，就站起來。祭司以利坐在耶和華殿門框旁的位子上。"},
+{n:"10", t:"哈拿"+H("心裡愁苦，痛痛哭泣","她的禱告不體面：先有眼淚，才有話語")+"，向耶和華禱告，"},
+{n:"11", t:"許願說：「萬軍之耶和華啊，你若垂顧婢女的苦情，"+H("記念我，不忘記婢女","全段核心句：她首先求的是被記念、不被忘記，其次才是兒子——1:19「耶和華顧念哈拿」正正回應這一句")+"，賜給婢女一個兒子，我必使他終生歸給耶和華，不用剃頭刀剃他的頭。」"},
+{n:"12", t:"哈拿在耶和華面前不停地禱告，以利注意到她的嘴。"},
+{n:"13", t:"哈拿在心裡禱告，只有嘴唇動，聽不到聲音，以利就"+H("以為她喝醉了","最痛的禱告，連祭司都誤會")+"。"},
+{n:"14", t:"以利對她說：「你要醉到幾時呢？戒酒吧！」"},
+{n:"15", t:"哈拿回答：「我主啊，不是這樣。我是心裡愁苦的女子，沒有喝清酒烈酒，只在耶和華面前"+H("傾心吐意","「傾心吐意」：把心倒出來，不修飾、不包裝")+"。"},
+{n:"16", t:"不要把婢女看作不正經的女子。我因極其悲傷難過，所以禱告到如今。」"},
+{n:"17", t:"以利回答：「你"+H("平平安安回去吧","以利願意聽解釋、改口祝福——誤會可以被澄清")+"！願以色列的神應允你向他所求的。」"},
+{n:"18", t:"哈拿說：「願婢女在你眼前蒙恩。」於是婦人走開，"+H("吃了飯，臉上再沒有愁容了","環境未變、孩子未有，她先得著平安——轉變發生在答案之前")+"。"},
+{n:"19", t:"次日清早，他們清早起來，在耶和華面前敬拜，就回拉瑪，到自己的家。以利加拿和妻子哈拿同房，"+H("耶和華顧念哈拿","不是哈拿終於夠好，是神記得她")+"，"},
+{n:"20", t:"哈拿就懷孕。到了時候，生了一個兒子，給他起名叫撒母耳，說：「這是我從耶和華那裡求來的。」"}
+],
+insights:[
+{t:"記念我，不忘記婢女（1:11）：全段的核心", d:"哈拿許願，開口先講的不是「賜我兒子」，而是「垂顧婢女的苦情，記念我，不忘記婢女」。她最深的痛不只是未有所求，而是怕自己被遺忘——在丈夫、毗尼拿和神面前，好像都不被看見。到第 19 節，經文用同一條線回應她：「耶和華顧念哈拿」。聖經說神「記念」，不是指神本來忘記了，而是指神按祂的時候採取行動、介入處境。哈拿求的核心，是被記念；兒子，是記念的記號。"},
+{t:"解，不在禮物，在神面前", d:"當丈夫用雙倍禮物填補她的空虛時，哈拿一點也得不到幫助；反而當她願意把最痛的跟神講，甚至把兒子獻回給神，先至是解。焦點放回神面前，才是那個解。"},
+{t:"被誤會的禱告", d:"哈拿的禱告無聲、痛哭，連祭司以利都誤判為醉酒。金口約翰說，哈拿正是「心中默禱」的榜樣：神垂聽的，不一定是最工整的禱告。"},
+{t:"以利的另一面", d:"以利在聖所門口能對哈拿說「平平安安回去」，後來卻在家裡管不住自己的兒子（撒上 4 章），眼睛昏花，心也偏了。台上的祝福不能代替家裡的忠心——這不是要定他的罪，而是提醒：帶人到神面前的人，先讓自己的生命對齊神。不過今次，他願意聽哈拿解釋、改口祝福，這一步他做對了。"},
+{t:"平安先於答案", d:"第 18 節哈拿吃飯、面容轉變時，孩子還未出現。她的釋放不在「得著之後」，而在「傾倒之後」。"}
+],
+questions:[
+"【重點】1:11 哈拿說「記念我，不忘記婢女」——為甚麼「被記念、不被忘記」比「得到一個兒子」更接近她禱告的核心？「怕被遺忘」的痛，與「未得到想要的東西」的痛，有甚麼不同？",
+"留意 1:11 與 1:19 的呼應：哈拿求「記念我」，經文答「耶和華顧念哈拿」。對你來說，「神記念我」具體是甚麼意思？是得到所求的，還是先經歷被看見、被聽見？",
+"哈拿為甚麼不向毗尼拿反擊、不向丈夫控訴，而選擇在神面前哭？",
+"「把最痛的講出來」與「用禮物、成就去填補」，分別在哪裡？",
+"你禱告時最難開口的那一句是甚麼？（可以只寫在下面的筆記，不用分享。）"
+],
+tip:"本段最重要的停留位是 1:11「記念我，不忘記婢女」：先讓組員分清「未得到」與「怕被遺忘」是兩層不同的痛，再帶到 1:19「耶和華顧念哈拿」的呼應，不要匆匆跳去許願的內容。最後一題很私密，預先講明可以只寫不講，寫在總結階段的筆記欄。不要即場要求組員公開自己的「最痛」；願意講的，讓他講完，不要急著給屬靈答案——學以利改口祝福之前，先學聽完。"
+},
+{
+id:"part3", title:"第三段：1:21-28", badge:"獻上與放手 ‧ 和修本節錄", time:10, type:"passage",
+head:"求來的，又親手獻回去",
+tagline:"哈拿守約：孩子斷奶後，她帶他上示羅，終生歸給耶和華。",
+ref:"撒母耳記上 1:21-28；2:11（和合本修訂版）＋ 補充經文：2:21",
+verses:[
+{n:"21", t:"以利加拿和他全家都上示羅去，要獻年祭和還所許的願。"},
+{n:"22", t:"哈拿卻沒有上去，對丈夫說：「等孩子斷奶，我就帶他上去朝見耶和華，"+H("永遠住在那裡","不是借用，是真正的放手：孩子將長住聖所")+"。」"},
+{n:"23", t:"她丈夫以利加拿對她說：「就隨你的意行吧！等孩子斷了奶，你再帶他上去。不過，"+H("願耶和華成就他的話","丈夫成全哈拿的決定，也把孩子的將來交託給耶和華的話語")+"。」於是那婦人在家裡乳養孩子，直到斷奶。"},
+{n:"24", t:"孩子斷奶後，哈拿帶他上示羅去……那孩子還小。"},
+{n:"25", t:"他們宰了一隻公牛，就把孩子帶到以利面前。"},
+{n:"26", t:"哈拿說：「我主啊，請容許我說，我是在你這裡站在耶和華面前祈求的那婦人。"},
+{n:"27", t:"我祈求為要得到這孩子，"+H("耶和華已將我向他所求的賜給我了","她先數算恩典，才講獻上——獻上是回應，不是交易")+"。"},
+{n:"28", t:"所以，我把他獻給耶和華，使他終生歸給耶和華。」於是在那裡敬拜耶和華。"},
+{n:"2:11", t:"以利加拿往拉瑪回家去了。那孩子在祭司以利面前事奉耶和華。"},
+{n:"2:21 補充", t:"【補充經文 · 查經範圍 1:1–2:11 以外】耶和華眷顧哈拿，她就懷孕，生了三個兒子、兩個女兒。那孩子撒母耳在耶和華面前漸漸長大。"}
+],
+insights:[
+{t:"許願不是交易", d:"哈拿的許願（1:11）若看成「用兒子換兒子」的交易，就讀錯了。她獻上之前先宣告「耶和華已將我所求的賜給我」——次序是先蒙恩，後獻上；獻上是感恩的回應，不是要脅神的籌碼。"},
+{t:"獻一得五？先講清楚", d:"補充經文 2:21（在今次查經範圍 1:1–2:11 以外）記載哈拿後來再生三男二女，講道傳統常說「獻一子、神還五子」。但這是經文對哈拿一人的記述，不是「獻上必加倍奉還」的應許公式——這一點在後面的「小心位」階段會再深入處理。"},
+{t:"放手的人先得自由", d:"哈拿每年只能探望撒母耳一次（2:19），但敘事沒有再記她哭泣。得著又放手的人，反而是最自由的人。"}
+],
+questions:[
+"哈拿獻上撒母耳之前，先數算了甚麼？這個次序為甚麼重要？",
+"你生命中有沒有一樣東西，是「得著了卻握得太緊」的？",
+"「獻上」與「交易」之間，你會怎樣分辨？"
+],
+tip:"這一階段容易滑向「獻上就會得更多」的講法，帶領時要按住：先停在哈拿數算恩典的次序上，把公式化的應用留到「小心位」階段正面處理。"
+},
+{
+id:"song1", title:"哈拿之歌（一）2:1-3", badge:"個人讚美 ‧ 和修本全文", time:8, type:"passage",
+head:"越過禮物，讚美賜禮物的主",
+tagline:"哈拿開口的第一首歌，幾乎不提撒母耳——她的心因耶和華快樂，不因禮物快樂。",
+ref:"撒母耳記上 2:1-3（和合本修訂版）",
+verses:[
+{n:"1", t:"哈拿禱告說：「我的心"+H("因耶和華快樂","喜樂的源頭是耶和華本人，不是所得的禮物")+"，我的"+H("角","「角」（qeren）是力量與尊榮的象徵；第 1 節與第 10 節首尾呼應")+"因耶和華高舉。我的口向仇敵張開，我因你的救恩歡喜。"},
+{n:"2", t:"沒有誰像耶和華那樣"+H("聖潔","神的四個屬性之一：無玷污的純潔")+"，除你以外沒有可比的，也沒有"+H("磐石像我們的神","磐石：穩固可靠、唯獨可以倚靠")+"。"},
+{n:"3", t:"不要誇口說驕傲的話，口也不要出狂妄的言語，因為耶和華是"+H("全知的神","神全知：毗尼拿的刺激、以利的誤會，祂全都看見")+"，人的行為都被他"+H("衡量","神衡量行為、必照各人所行報應——司布真曾專以此節講道〈君王的衡量〉")+"。」"}
+],
+insights:[
+{t:"馬太亨利：越過禮物", d:"馬太亨利註釋指出，哈拿幾乎不提撒母耳本人，不像溺愛的父母稱讚孩子；她「越過禮物，讚美賜禮物的主」，而大多數人卻忘記賜主、只盯著禮物。她的感恩被稱為「禱告」，因為感恩本身就是禱告不可或缺的一部分。"},
+{t:"三段結構的第一段", d:"傳統註釋（馬太亨利、基爾—德里茨）把哈拿之歌分三段：2:1-3 個人得勝與神的屬性；2:4-8 普世的翻轉目錄；2:9-10 末世確信與受膏君王。視野一段比一段闊：由「我」，到「世界」，再到「將來的王」。"},
+{t:"先講神是誰，才講神做了甚麼", d:"第 2-3 節先宣告神聖潔、是磐石、全知、衡量行為——後面所有的翻轉，都建基在這個神的性格上。"}
+],
+questions:[
+"哈拿開口作歌，第一句為甚麼不提撒母耳？",
+"神的四個屬性（聖潔、磐石、全知、衡量）之中，哪一個最回應哈拿第一章的經歷？",
+"你的感恩，通常停在「禮物」，還是去到「賜禮物的主」？"
+],
+tip:"可以請組員用一句話講一件最近感恩的事，然後追問：如果拿走那件禮物，那句感恩還剩下甚麼？輕輕帶出「越過禮物」就夠，不要說教。"
+},
+{
+id:"song2", title:"哈拿之歌（二）2:4-8", badge:"翻轉目錄 ‧ 互動探索", time:10, type:"song2",
+head:"神主權的翻轉：高低對調",
+tagline:"五組對比，一個原則——降卑與升高，都在神的手中。",
+ref:"撒母耳記上 2:4-8（和合本修訂版）",
+verses:[
+{n:"4", t:"勇士的弓折斷，跌倒的人卻束上力量。"},
+{n:"5", t:"素來飽足的，反雇人求食；素來飢餓的，不再飢餓。不生育的生了七個兒子；多有兒女的，反倒衰微。"},
+{n:"6", t:"耶和華使人死，也使人活；使人下陰間，也使人上來。"},
+{n:"7", t:"耶和華使人貧窮，也使人富足；使人降卑，也使人升高。"},
+{n:"8", t:"他從灰塵裡抬舉貧寒人，從糞堆中提拔窮乏人，使他們與王子同坐，繼承榮耀的座位。地的柱子屬耶和華，他將世界立在其上。"}
+]
+},
+{
+id:"song3", title:"哈拿之歌（三）2:9-11", badge:"受膏者 ‧ 傳統與學術", time:12, type:"song3",
+head:"由個人的歌，唱到將來的王",
+tagline:"當時以色列還沒有王，哈拿之歌卻已經唱到「受膏者」——這是全首歌最大的謎，也是最大的盼望。歌唱完，鏡頭回到第 11 節：孩子留下來事奉，故事正式開始。",
+ref:"撒母耳記上 2:9-11（和合本修訂版）",
+verses:[
+{n:"9", t:"他必保護他聖民的腳步，使惡人在黑暗中緘默；因為"+H("人得勝不是靠力量","整首歌的神學前提：王的能力源於神，不源於人力")+"。"},
+{n:"10", t:"與耶和華相爭的必被打碎，耶和華必從天上以雷攻擊他們。耶和華必審判地極的人，他必賜力量給他的王，"+H("高舉他受膏者的角","聖經首次將「王」與「受膏者（彌賽亞）」並列；當時以色列尚無王")+"。」"},
+{n:"11", x:1, t:"以利加拿往拉瑪回家去了。那孩子在祭司以利面前"+H("事奉耶和華","序曲唱完，故事回到敘事：被獻上的孩子留下來事奉，他正是下文親手膏立君王的人")+"。"}
+]
+},
+{
+id:"careful", title:"反思：不是公式", badge:"小心位 ‧ 誠實面對落差", time:8, type:"careful",
+head:"哈拿被記念，不等於人人都會在同一刻翻轉",
+tagline:"這段經文最容易被講錯的地方，正是把它變成「照做就必得回應」的榜樣教導。",
+cards:[
+{h:"小心：不要把哈拿變成祈禱成功學", b:"有一種講法把哈拿當成公式：你肯這樣禱告、這樣獻上，神就必定這樣回應。這種教導最傷的，是那些等了很久仍未見翻轉的人——他們會反過來懷疑自己不夠信心、獻得不夠，痛上加痛。傳統註釋的讀法剛好相反：哈拿之歌是一首講「神怎樣翻轉局面」的詩，不是講「我們怎樣祈禱才有效」的秘訣。主角從頭到尾都是神的主權，不是人的技巧。"},
+{h:"誠實：承認落差，不給假保證", b:"哈拿得到記念，是真事；身邊有人等了很久仍在等，也是真事。聖經沒有保證每個人都會在同一個時間、以同一種方式看見翻轉。我們可以做的，是像哈拿那樣把「我是不是不被記念」這句話真的帶到神面前——哪怕答案未到，被聽見本身已經是一種同在。陪伴還在等的人，誠實比保證更重要。"},
+{h:"界線：翻轉不等於今生必然逆轉", b:"傳統註釋強調，翻轉的終局是神的審判與受膏君王的國度，而不是保證每個受苦者今生必得物質翻身。「獻一得五」是哈拿一人的經歷，不是普遍應許；把這首歌讀成成功神學，或者直接讀成社會革命綱領，都略過了它指向彌賽亞的終局。"},
+{h:"重點：這是給這個世代的應許", b:"這首歌放在撒母耳記的開頭，重點不只是個人的等候，而是面對這個世代的一個宣告：神會介入，神會撥亂反正。歷史不是由掌權者說了算；那位聽見哭聲、抬舉卑微者的神，仍然在帶領歷史。對活在亂世的人，這個應許不是叫人立刻得到答案，而是讓人知道：自己的處境，被放進了一個神一定會出手的大故事裡面。"}
+],
+questions:[
+"當身邊有人等了很久仍未見翻轉，我們可以怎樣陪伴，而不給假保證？",
+"「神會介入、會撥亂反正」這個應許，對你身處的世代有甚麼意義？",
+"今晚之後，你想帶哪一句哈拿之歌的話走？"
+],
+tip:"這一階段不要催淚，也不要即場呼召人分享自己的等待。讓問題停留就好；有人沉默，可能正是他在消化。收尾時把焦點放回應許本身——神會介入——而不是放在任何人的經歷上作比較。"
+},
+{
+id:"summary", title:"總結與禱告", badge:"帶著應許走", time:7, type:"summary",
+head:"總結：由眼淚唱成的歌",
+tagline:"哈拿的故事由哭泣開始，以一首唱到地極與君王的歌作結——而這首歌，成為整卷撒母耳記的序曲。",
+takeaways:[
+{t:"神聽見", d:"哈拿把最痛的帶到神面前傾心吐意，耶和華顧念她——不是她終於夠好，是神記得她。"},
+{t:"越過禮物", d:"感恩不停在禮物上：哈拿的心因耶和華快樂，不因撒母耳快樂。"},
+{t:"翻轉的神", d:"祂降卑驕傲、高舉卑微，掌管生死貧富；人得勝不是靠力量。"},
+{t:"指向受膏者", d:"個人的蒙恩連上國度的歷史：神會介入、會撥亂反正，這應許是給每個世代的。"}
+],
+prayer:"主啊，我們當中有人等了很久，也有人正為著未得到的東西心裡難過。哈拿教我們，痛可以原原本本帶到你面前，不用修飾，也不用先整理好情緒。求你記念每一位在你面前哭過的人；未見翻轉的，求你先讓我們經歷被聽見的同在。我們相信歷史不是由掌權者說了算——你會介入，你會撥亂反正，你必高舉你受膏者的角。奉主耶穌的名求，阿們。"
+}
+];
+
+var current = 0;
+var selectedPoll = null;
+var selectedRev = "bow";
+
+function esc(s){ return s;}
+function versesHtml(st){
+var out = "<div class='scripture'><div class='ref'>" + st.ref + "</div>";
+st.verses.forEach(function(v){ out += "<p class='verse'><span class='vnum'>" + v.n + "</span>" + v.t + "</p>";});
+out += "<p class='hl-note'>提示：開啟「高亮重點」後，把滑鼠停在（或輕觸）黃色經文上，可看該處的討論重點。</p></div>";
+return out;
+}
+function insightsHtml(list){
+var out = "<div class='card'><h2>經文亮點</h2>";
+list.forEach(function(it, i){
+out += "<div class='insight'><div class='mark'>" + (i+1) + "</div><div><b class='t'>" + it.t + "</b><span>" + it.d + "</span></div></div>";
+});
+return out + "</div>";
+}
+function questionsHtml(qs, title){
+var out = "<div class='card'><h2>" + (title || "討論問題") + "</h2><ol class='qs'>";
+qs.forEach(function(q){ out += "<li>" + q + "</li>";});
+return out + "</ol></div>";
+}
+function tipHtml(tip){
+if(!tip) return "";
+return "<div class='facilitator-tip'><b>組長帶領提示：</b>" + tip + "</div>";
+}
+function headHtml(st){
+return "<div class='stage-head'><span class='badge'>" + st.badge + "</span>" +
+"<h1>" + st.head + "</h1><p class='tagline'>" + st.tagline + "</p>" +
+"<div class='stage-meta'><span>建議時間：" + st.time + " 分鐘</span><span>階段 " + (current+1) + " / " + stages.length + "：" + st.title + "</span></div></div>";
+}
+
+function renderIntro(st){
+var pollBtns = POLL.map(function(p){
+return "<button type='button' class='poll-btn' data-poll='" + p.id + "' aria-pressed='" + (selectedPoll===p.id) + "'>" + p.label + "</button>";
+}).join("");
+var pollNote = "";
+if(selectedPoll){ POLL.forEach(function(p){ if(p.id===selectedPoll) pollNote = p.note;});}
+return headHtml(st) +
+"<div class='card'><h2>" + st.analogyTitle + "</h2><div class='versus'>" +
+"<div class='vs-box'><div class='who'>" + st.leftName + "</div><p>" + st.leftDesc + "</p></div>" +
+"<div class='vs-box accented'><div class='who'>" + st.rightName + "</div><p>" + st.rightDesc + "</p></div>" +
+"</div>" +
+"<h3 style='margin-top:1.1rem'>破冰投票：面對委屈，一般人最自然的反應是……</h3>" +
+"<div class='poll-grid'>" + pollBtns + "</div>" +
+"<div class='poll-out' id='pollOut'>" + pollNote + "</div>" +
+"<p class='small muted'>四種反應都人之常情，沒有標準答案。哈拿特別的地方，不是她不痛，而是她最終把痛帶到神面前——這正是今晚查經的路線。</p></div>" +
+"<div class='card'><h2>破冰問題</h2><div class='icebox'><p class='q'>" + st.ice + "</p></div>" + tipHtml(st.tip) + "</div>";
+}
+
+function renderPassage(st){
+return headHtml(st) + versesHtml(st) + insightsHtml(st.insights) + questionsHtml(st.questions) +
+"<div class='card'>" + tipHtml(st.tip) + (st.tip? "": "<p class='small muted'>開啟上方「組長帶領模式」可顯示本段帶領提示。</p>") + "</div>";
+}
+
+function renderSong2(st){
+var revBtns = REVERSALS.map(function(r){
+return "<button type='button' class='rev-btn' data-rev='" + r.id + "' aria-pressed='" + (selectedRev===r.id) + "'>" + r.label + "</button>";
+}).join("");
+var cur = REVERSALS[0];
+REVERSALS.forEach(function(r){ if(r.id===selectedRev) cur = r;});
+return headHtml(st) + versesHtml(st) +
+"<div class='card'><h2>翻轉目錄：逐組探索</h2><p class='small'>點選一組對比，看傳統註釋怎樣讀這一組翻轉。</p>" +
+"<div class='rev-grid'>" + revBtns + "</div>" +
+"<div class='rev-out' id='revOut'><p class='rev-pair'>" + cur.pair + "</p><p>" + cur.body + "</p></div>" +
+"<h3>一個原則</h3><p>五組翻轉背後是同一個宣告：翻轉不是隨機的命運輪轉，而是神有目的的主權作為。馬太亨利的應用很平衡——「我們貧窮嗎？神使我們貧窮，這是知足的好理由；我們富足嗎？神使我們富足，這是感恩、歡喜事奉的好理由。」</p>" +
+tipHtml("帶領時請每組停一停，不要趕完五組。最後問：五組之中，哪一組最觸動你？今日的世界，又最需要哪一組翻轉？") + "</div>" +
+questionsHtml([
+"五組翻轉之中，哪一組最觸動你？為甚麼？",
+"哈拿由自己的經歷（不育得子）唱到全世界的翻轉——她的視野怎樣一步步擴闊？",
+"「地的柱子屬耶和華」為甚麼是整段翻轉的根基？"
+]);
+}
+
+function renderSong3(st){
+return headHtml(st) + versesHtml(st) +
+"<div class='card'><h2>第 11 節：序曲唱完，故事開始</h2><p>哈拿之歌以第 10 節的受膏者作高峰，第 11 節隨即把鏡頭拉回平靜的敘事：父母回家，孩子留下，在以利面前事奉耶和華。這個落點很重要——被獻上的撒母耳，正是下文親手膏立掃羅與大衛的人。個人的禱告蒙記念，就這樣接上了整個王國的故事；查經範圍到這裡（1:1–2:11）正好是一個完整單位：由一個家庭的眼淚，走到一個世代的序幕。</p></div>" +
+"<div class='card'><h2>為甚麼傳統說這是預言？</h2>" +
+"<p>哈拿唱這首歌時，以色列還在士師時代，「以色列中沒有王」。但 2:10 已經出現「王」與「受膏者」（希伯來文 <i>mashiach</i>，即彌賽亞；七十士譯本譯為希臘文 <i>christos</i>）並列——這是聖經首次出現「受膏者」一詞。傳統註釋（奧古斯丁、馬太亨利、基爾—德里茨）一致以此立論：這些話超越了哈拿個人的處境。應驗分兩層：近層是撒母耳將要膏立的掃羅與大衛，遠層、終極是指大衛之子基督；而撒母耳——哈拿獻上的兒子——正是親手膏立君王的人。個人的蒙恩與國度的歷史，在這裡交匯。</p></div>" +
+"<div class='card'><h2>歷代怎樣讀這首歌</h2>" +
+"<div class='person'><span class='name'>奧古斯丁</span> <span class='era'>354–430 ‧《上帝之城》17.4</span><p>教父中最具影響力的讀法：哈拿預表教會。她當時只有一子、後來也沒有生七個，卻說「不育的生了七個」；當時尚無王，卻說「高舉祂基督的角」——奧古斯丁反問：這些話豈是一個婦人為生子謝恩的話？他認為藉哈拿說話的，是神的恩典本身；哈拿的名字，正是「祂的恩典」。驕傲者被剪除、謙卑者被恩典充滿，就是全歌的主調。（此為預表／寓意解讀，屬傳統第二層次。）</p></div>" +
+"<div class='person'><span class='name'>路德</span> <span class='era'>1483–1546 ‧《尊主頌註釋》（1521）</span><p>路德沒有寫撒母耳記註釋，他是藉註釋馬利亞的尊主頌來論哈拿：神「在對立之下工作」（<i>sub contrariis</i>）——藉降卑而高舉、藉殺而賜生、藉倒空而充滿。受苦者外表看似失敗，並非神缺席的證據；這個模式正是十字架的形狀。</p></div>" +
+"<div class='person'><span class='name'>馬太亨利</span> <span class='era'>1662–1714 ‧《全本聖經註釋》</span><p>開宗明義：哈拿的感恩「不僅是受禱告之靈感動，也是受預言之靈感動」。他把全歌三分（在神裡得勝／神護理的主權／預言聖民蒙保守），並說結語的關鍵是——「她的角高舉，因她預見彌賽亞的角將高舉。」</p></div>" +
+"<div class='person'><span class='name'>華人註釋與講道</span> <span class='era'>天道註釋 ‧ 華人牧者</span><p>詹正義《天道聖經註釋：撒母耳記上》把哈拿之歌列為撒母耳興起史的關鍵段落，與撒母耳記下 22 章大衛之歌首尾呼應：哈拿之歌前瞻王國，大衛之歌慶祝神的信實。顧曾輝牧師的主日講道則以三個主題作應用框架：立志愛神（1-3 節）、絕對信神（4-8 節）、盼望將來的王（9-10 節）。</p></div>" +
+"<div class='warn'><b>引用要小心：加爾文沒有寫過《撒母耳記註釋》。</b><p style='margin:.35rem 0 0'>加爾文只有 107 篇《撒母耳記上講道集》（1560 年代在日內瓦講道，拉丁文速記），並沒有逐節註釋。網上流傳的「加爾文《撒母耳記上註釋》，John Owen 譯，1847 年」是錯誤混淆，不要引用。加爾文對哈拿可靠的論述，見於《基督教要義》援引撒上 2:10——他指出早在未立王之前，哈拿已經論及「耶和華的基督」，說明舊約信徒同樣是藉中保基督得救。</p></div>" +
+"</div>" +
+"<div class='card'><h2>學術問題：這首歌會不會是後來編輯放進去的？</h2>" +
+"<p>不少現代學者認為，哈拿之歌是後來編輯時插入敘事的讚美詩，不一定是哈拿當日即席的原話。理由有三個，值得誠實面對：</p>" +
+"<ol class='qs'><li><b>時間差</b>——歌裡講到「受膏的王」，但當時大衛還未出現，以色列根本未有王。</li>" +
+"<li><b>文體突變</b>——前後都是散文敘事，這裡突然插入一首成熟的詩歌，打斷了故事的節奏。</li>" +
+"<li><b>內容距離</b>——全歌多講戰爭、作王、審判地極，與一個剛為人母的婦人的處境不完全吻合。</li></ol>" +
+"<p>傳統看法則認為這正是「預言」的證據：話語超越處境，恰恰說明是受感動而說。兩種讀法並存，查經時不必急於二選一。</p>" +
+"<h3>如果真是後加的，放在開頭想做甚麼？</h3>" +
+"<p>效果其實非常清楚：用一首歌為全卷書定調。它先告訴讀者，這卷書不只是講一個女人得子，而是講神怎樣把高低對調——敗壞以利家、興起撒母耳、膏立君王。讀者帶著這個盼望去讀後面掃羅與大衛、王國的興衰，就會明白：歷史的轉折位不在王宮，而在一個被記念的禱告。換句話說，這首歌是全書的「序曲」。</p>" +
+tipHtml("這一節資訊量大，組長不用逐項講解。重點帶出兩件事就夠：(1) 兩種讀法並存，不必二選一；(2) 無論哪種讀法，這首歌放在開頭的「序曲」功能都成立。") +
+"</div>" +
+"<div class='card'><h2>與馬利亞尊主頌的對照（路加福音 1:46-55）</h2>" +
+"<p class='small'>教父安波羅修早已指出，尊主頌有意識地以哈拿之歌為原型；後世因此稱哈拿之歌為「舊約的尊主頌」。兩首歌都是三段式：由個人、到普世、再到救贖歷史。</p>" +
+"<div class='table-scroll'><table class='cmp'><thead><tr><th>階段</th><th>哈拿之歌（撒上 2）</th><th>尊主頌（路 1）</th></tr></thead><tbody>" +
+"<tr><td data-h='階段'><b>個人感恩</b></td><td data-h='哈拿之歌'>2:1-3 因耶和華的救恩歡喜，讚美神的聖潔與全知</td><td data-h='尊主頌'>1:46-49 我心尊主為大，因神顧念使女的卑微，並成就大事</td></tr>" +
+"<tr><td data-h='階段'><b>顛覆秩序</b></td><td data-h='哈拿之歌'>2:4-8 勇士折斷、飽足的受雇、飢餓的得飽、不育的生七</td><td data-h='尊主頌'>1:50-53 狂傲的被趕散、有權柄的失位、卑微的升高、飢餓的得飽、富足的空手回去</td></tr>" +
+"<tr><td data-h='階段'><b>救贖終局</b></td><td data-h='哈拿之歌'>2:9-10 保護聖民、審判地極、賜力量給王、高舉受膏者</td><td data-h='尊主頌'>1:54-55 扶助僕人以色列，記念亞伯拉罕和他的後裔，直到永遠</td></tr>" +
+"</tbody></table></div>" +
+"<p class='small'>分別在於：哈拿站在舊約歷史的黎明，遠望並預言彌賽亞國度的輪廓（盼望式）；馬利亞站在新約救恩的正午，親身見證翻轉正式開始（宣告式）。相似不等於逐句抄襲——尊主頌亦引用其他詩篇，而且語氣較安靜克制，哈拿之歌則較凱旋激昂。</p></div>" +
+questionsHtml([
+"「當時未有王」這個時間差，你傾向讀成「預言的證據」，還是「後來編輯的痕跡」？為甚麼？",
+"如果這首歌是編輯放在全書開頭的序曲，它想你帶著甚麼眼光去讀掃羅與大衛的故事？",
+"哈拿之歌與尊主頌，哪一句對照最令你印象深刻？"
+]);
+}
+
+function renderCareful(st){
+var cards = st.cards.map(function(c){
+return "<div class='card'><h2>" + c.h + "</h2><p>" + c.b + "</p></div>";
+}).join("");
+return headHtml(st) + cards + questionsHtml(st.questions, "誠實討論") +
+"<div class='card'>" + tipHtml(st.tip) + "</div>";
+}
+
+function renderSummary(st){
+var takes = st.takeaways.map(function(t, i){
+return "<div class='takeaway'><div class='no'>" + (i+1) + "</div><div><b class='serif'>" + t.t + "</b>——" + t.d + "</div></div>";
+}).join("");
+return headHtml(st) +
+"<div class='card'><h2>今晚四個重點</h2>" + takes + "</div>" +
+"<div class='card'><h2>結束禱告</h2><div class='prayer'>" + st.prayer + "</div></div>" +
+"<div class='card'><h2>我的反思筆記</h2>" +
+"<p class='small muted'>寫下今晚最觸動你的一句經文、一個未問完的問題，或一句想帶走的禱告。筆記只留在這個頁面，寫好後可按「複製筆記」帶走。</p>" +
+"<textarea id='reflectionNotes' placeholder='例如：我最難開口的那句禱告是……'></textarea>" +
+"<div class='row-btns'><button type='button' class='btn' id='copyNotesBtn'>複製筆記</button>" +
+"<button type='button' class='btn ghost' id='copyScriptureBtn'>複製哈拿之歌（2:1-10）</button></div></div>";
+}
+
+function render(){
+var st = stages[current];
+var root = document.getElementById("stageRoot");
+var html = "";
+if(st.type === "intro") html = renderIntro(st);
+else if(st.type === "passage") html = renderPassage(st);
+else if(st.type === "song2") html = renderSong2(st);
+else if(st.type === "song3") html = renderSong3(st);
+else if(st.type === "careful") html = renderCareful(st);
+else if(st.type === "summary") html = renderSummary(st);
+root.innerHTML = html;
+renderTabs();
+document.getElementById("stepInd").textContent = "階段 " + (current+1) + " / " + stages.length + "：" + st.title;
+document.getElementById("prevBtn").disabled = current === 0;
+var nextBtn = document.getElementById("nextBtn");
+nextBtn.disabled = current === stages.length - 1;
+nextBtn.textContent = current === stages.length - 1? "已完成全部階段": "下一個階段 →";
+resetTimer(st.time);
+bindStageEvents();
+window.scrollTo({ top: 0, behavior: "smooth"});
+}
+
+function renderTabs(){
+var tabs = document.getElementById("tabs");
+tabs.innerHTML = stages.map(function(st, i){
+return "<button type='button' class='tab' data-stage='" + i + "' aria-current='" + (i===current) + "'><span class='n'>" + (i+1) + "</span>" + st.title + "</button>";
+}).join("");
+Array.prototype.forEach.call(tabs.querySelectorAll(".tab"), function(btn){
+btn.addEventListener("click", function(){ current = parseInt(btn.getAttribute("data-stage"), 10); render();});
+});
+}
+
+function bindStageEvents(){
+Array.prototype.forEach.call(document.querySelectorAll("[data-poll]"), function(btn){
+btn.addEventListener("click", function(){
+selectedPoll = btn.getAttribute("data-poll");
+var note = "";
+POLL.forEach(function(p){ if(p.id===selectedPoll) note = p.note;});
+document.getElementById("pollOut").innerHTML = note;
+Array.prototype.forEach.call(document.querySelectorAll("[data-poll]"), function(b){
+b.setAttribute("aria-pressed", b.getAttribute("data-poll") === selectedPoll? "true": "false");
+});
+});
+});
+Array.prototype.forEach.call(document.querySelectorAll("[data-rev]"), function(btn){
+btn.addEventListener("click", function(){
+selectedRev = btn.getAttribute("data-rev");
+var cur = REVERSALS[0];
+REVERSALS.forEach(function(r){ if(r.id===selectedRev) cur = r;});
+document.getElementById("revOut").innerHTML = "<p class='rev-pair'>" + cur.pair + "</p><p>" + cur.body + "</p>";
+Array.prototype.forEach.call(document.querySelectorAll("[data-rev]"), function(b){
+b.setAttribute("aria-pressed", b.getAttribute("data-rev") === selectedRev? "true": "false");
+});
+});
+});
+var cn = document.getElementById("copyNotesBtn");
+if(cn) cn.addEventListener("click", function(){
+var ta = document.getElementById("reflectionNotes");
+if(!ta.value.trim()){ showToast("筆記欄是空的，先寫一點再複製。"); return;}
+copyText("\n" + ta.value.trim());
+});
+var cs = document.getElementById("copyScriptureBtn");
+if(cs) cs.addEventListener("click", function(){
+var lines = [];
+stages.forEach(function(st){
+if(st.id === "song1" || st.id === "song2" || st.id === "song3"){
+st.verses.forEach(function(v){
+if(v.x) return;
+var tmp = document.createElement("div"); tmp.innerHTML = v.t;
+lines.push(v.n + " " + (tmp.textContent || tmp.innerText || ""));
+});
+}
+});
+copyText("哈拿之歌（撒母耳記上 2:1-10，和修本）\n" + lines.join("\n"));
+});
+}
+
+function copyText(text){
+function done(){ showToast("已複製到剪貼簿");}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(done, function(){ fallback();});
+} else { fallback();}
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+try { document.execCommand("copy"); done();} catch(e){ showToast("複製失敗，請手動選取文字");}
+document.body.removeChild(ta);
+}
+}
+
+var toastTimer = null;
+function showToast(msg){
+var t = document.getElementById("toast");
+t.textContent = msg; t.classList.add("show");
+if(toastTimer) clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+
+/* ---------- timer ---------- */
+var timerRemaining = 0, timerInt = null, timerRunning = false;
+function fmt(s){ var m = Math.floor(s/60), r = s%60; return (m<10?"0":"")+m + ":" + (r<10?"0":"")+r;}
+function drawTimer(){ document.getElementById("timerDisplay").textContent = fmt(Math.max(timerRemaining,0));}
+function resetTimer(mins){
+stopTimer(); timerRemaining = mins * 60; drawTimer();
+document.getElementById("timerToggle").textContent = "▶";
+}
+function stopTimer(){ if(timerInt) clearInterval(timerInt); timerInt = null; timerRunning = false;}
+function toggleTimer(){
+if(timerRunning){ stopTimer(); document.getElementById("timerToggle").textContent = "▶"; return;}
+if(timerRemaining <= 0) timerRemaining = stages[current].time * 60;
+timerRunning = true;
+document.getElementById("timerToggle").textContent = "⏸";
+timerInt = setInterval(function(){
+timerRemaining--; drawTimer();
+if(timerRemaining <= 0){ stopTimer(); document.getElementById("timerToggle").textContent = "▶"; showToast("本段建議時間到了，可按需要延長或進入下一階段");}
+}, 1000);
+}
+document.getElementById("timerToggle").addEventListener("click", toggleTimer);
+document.getElementById("timerReset").addEventListener("click", function(){ resetTimer(stages[current].time);});
+
+/* ---------- toggles ---------- */
+document.getElementById("hlToggle").addEventListener("click", function(){
+var on = document.body.classList.toggle("hl-on");
+this.setAttribute("aria-pressed", on? "true": "false");
+});
+document.getElementById("leaderToggle").addEventListener("click", function(){
+var on = document.body.classList.toggle("leader-on");
+this.setAttribute("aria-pressed", on? "true": "false");
+showToast(on? "組長帶領模式已開啟": "組長帶領模式已關閉");
+});
+var themeBtn = document.getElementById("themeToggle");
+function applyThemeLabel(){
+themeBtn.textContent = document.documentElement.getAttribute("data-theme") === "dark"? "☀ 淺色": "☾ 深色";
+}
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches){
+document.documentElement.setAttribute("data-theme", "dark");
+}
+applyThemeLabel();
+themeBtn.addEventListener("click", function(){
+var cur = document.documentElement.getAttribute("data-theme");
+document.documentElement.setAttribute("data-theme", cur === "dark"? "light": "dark");
+applyThemeLabel();
+});
+
+document.getElementById("prevBtn").addEventListener("click", function(){ if(current > 0){ current--; render();}});
+document.getElementById("nextBtn").addEventListener("click", function(){ if(current < stages.length - 1){ current++; render();}});
+
+render();
+</script>
+</body>
+</html>
