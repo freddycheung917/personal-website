@@ -1,0 +1,137 @@
+<title>主頁改版示意</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE occasion: a design preview of Freddy's homepage
+   IDEA the two candidate homepages themselves, switchable
+   PICTURE each mockup is the whole page
+   COLOUR A: #f5f5f7 ground, white tiles, #0071e3; B: black, gold #bf9b5a, #2997ff
+   TYPE system sans + Noto Sans TC
+   LAYOUT switcher bar on top, mockup below; bento collapses to one column on phone */
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Noto Sans CJK TC",sans-serif;-webkit-font-smoothing:antialiased;background:#f5f5f7;overflow-x:clip}
+body.dark{background:#000}
+.sw{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px max(16px,4vw);background:#1d1d1f;color:#f5f5f7;font-size:14px}
+.sw span{opacity:.7;margin-right:6px}
+.sw button{font:inherit;padding:8px 16px;border-radius:99px;border:1px solid #555;background:transparent;color:#f5f5f7;cursor:pointer;min-height:40px}
+.sw button[aria-pressed=true]{background:#f5f5f7;color:#1d1d1f;border-color:#f5f5f7}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.gut{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lk{color:#0071e3;text-decoration:none;font-size:17px}
+/* ---------- A ---------- */
+.A{color:#1d1d1f}
+.A nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:10;height:48px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#333;background:rgba(245,245,247,.75);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.A nav div{display:flex;gap:clamp(14px,3vw,34px)}
+.A nav b{font-size:15px}
+.A .hero{text-align:center;padding-block:clamp(64px,10vw,120px) clamp(40px,6vw,72px)}
+.A .hero p{color:#6e6e73;font-size:17px;margin:0 0 10px;font-weight:500}
+.A h1{font-size:clamp(44px,8vw,84px);line-height:1.06;letter-spacing:-.02em;margin:0;font-weight:700}
+.A .hero h2{font-size:clamp(19px,2.4vw,26px);font-weight:500;color:#6e6e73;margin:18px 0 28px}
+.cta{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cta a{padding:11px 22px;border-radius:980px;font-size:16px;text-decoration:none}
+.cta .p{background:#0071e3;color:#fff}.cta .s{color:#0071e3;border:1px solid #0071e3}
+.bento{max-width:1120px;margin:0 auto;padding-bottom:80px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.t{background:#fff;border-radius:28px;padding:clamp(28px,4vw,44px);overflow:hidden;position:relative;min-height:280px;transition:transform .4s ease,box-shadow .4s ease}
+.t:hover{transform:scale(1.01);box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.t small{color:#6e6e73;font-size:14px;font-weight:600}
+.t h3{font-size:clamp(26px,3vw,34px);line-height:1.15;margin:10px 0 8px;letter-spacing:-.01em}
+.t p{color:#6e6e73;font-size:17px;margin:0 0 18px}
+.big{grid-column:span 6;min-height:400px;background:linear-gradient(135deg,#fff 40%,#eaf0ff);display:flex;align-items:center}
+.big h3{font-size:clamp(32px,4.5vw,50px);max-width:620px}
+.big .n{position:absolute;right:5%;top:50%;transform:translateY(-50%);font-size:clamp(120px,18vw,220px);line-height:1;color:#d5e0ff;font-weight:800}
+.big>div:first-child{position:relative;z-index:1}
+.half{grid-column:span 3}.third{grid-column:span 2;min-height:230px}
+.blk{background:#000;color:#f5f5f7}.blk p,.blk small{color:#a1a1a6}.blk .lk{color:#2997ff}
+.vids{display:flex;gap:12px;margin-top:22px}
+.vid{flex:1;aspect-ratio:16/9;border-radius:14px;color:#fff;font-size:13px;display:flex;align-items:flex-end;padding:10px;position:relative}
+.vid:before{content:"▶";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:11px}
+.g1{background:linear-gradient(135deg,#3b2f63,#c08a3e)}.g2{background:linear-gradient(135deg,#1f3b4d,#5c8a8a)}.g3{background:linear-gradient(135deg,#4a2c2a,#a0644a)}
+.slide{margin:24px calc(-1*clamp(28px,4vw,44px)) calc(-1*clamp(28px,4vw,44px));height:200px;background:linear-gradient(160deg,#0d1b3d,#1e2f5c 55%,#c9a24a);display:grid;place-items:center;color:#f3e2b3;font-size:28px;font-weight:700;letter-spacing:.1em}
+.tag{position:absolute;top:18px;right:22px;font-size:12px;background:#ffd60a;color:#000;padding:3px 10px;border-radius:99px;font-weight:700}
+.A footer{text-align:center;color:#86868b;font-size:13px;padding:30px 0 50px;border-top:1px solid #d2d2d7}
+@media(max-width:820px){.half{grid-column:span 6}.third{grid-column:span 3}}
+@media(max-width:600px){.third{grid-column:span 6}.big .n{opacity:.5}.A nav div span:nth-child(3){display:none}}
+/* ---------- B ---------- */
+.B{color:#f5f5f7;background:#000}
+.B nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + 60px);z-index:10;height:48px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#ccc;background:rgba(0,0,0,.65);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.B nav div{display:flex;gap:clamp(14px,3vw,30px)}.B nav b{color:#fff;font-size:15px}
+.B .hero{min-height:min(88svh,780px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse at 50% 120%,#1b2a55 0%,#000 62%)}
+.B h1{font-size:clamp(72px,14vw,140px);line-height:1;margin:0;font-weight:800;letter-spacing:-.03em;background:linear-gradient(180deg,#fff 30%,#8a8aa0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.B .hero p{font-size:clamp(20px,2.6vw,28px);color:#a1a1a6;margin:26px 0 0;font-weight:500}
+.hint{margin-top:64px;font-size:13px;color:#6e6e73}
+.ch{padding-block:clamp(90px,12vw,150px);text-align:center}
+.ch small{display:block;color:#bf9b5a;font-size:17px;font-weight:600;margin-bottom:14px}
+.ch h2{font-size:clamp(44px,7vw,76px);line-height:1.08;margin:0;letter-spacing:-.02em}
+.ch>p{font-size:clamp(18px,2vw,22px);color:#a1a1a6;max-width:720px;margin:22px auto 30px;line-height:1.6}
+.ch .lk{color:#2997ff;font-size:20px;margin:0 12px}
+.n25{font-size:clamp(150px,24vw,280px);font-weight:800;line-height:1;margin-top:40px;background:linear-gradient(180deg,#bf9b5a,#000 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 20px;margin-top:50px;text-align:left}
+.card{flex:0 0 min(520px,82vw);aspect-ratio:16/9;border-radius:24px;position:relative;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;scroll-snap-align:center}
+.card:after{content:"";position:absolute;inset:0;border-radius:24px;background:linear-gradient(transparent 40%,rgba(0,0,0,.8))}
+.card span,.card em{position:relative;z-index:1}.card span{font-size:clamp(18px,2vw,22px);font-weight:700}.card em{color:#c7c7cc;font-style:normal;font-size:14px;margin-top:6px}
+.play{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.2);z-index:1;display:grid;place-items:center}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px;max-width:1120px;margin:56px auto 0;text-align:left}
+.split>div{background:#111;border-radius:24px;padding:clamp(32px,5vw,56px) clamp(24px,4vw,40px)}
+.split h3{font-size:clamp(26px,3vw,36px);margin:0 0 8px}.split p{font-size:17px;margin:0 0 16px;color:#a1a1a6}
+.B footer{text-align:center;color:#6e6e73;font-size:13px;padding:30px 0 50px;border-top:1px solid #222}
+.note{font-size:13px;text-align:center;padding:14px 16px;color:#86868b}
+</style>
+
+<div class="sw" role="group" aria-label="揀方向">
+  <span>示意圖</span>
+  <button id="bA" aria-pressed="true">A 白色 Bento</button>
+  <button id="bB" aria-pressed="false">B 深色電影感</button>
+</div>
+
+<div class="A" id="A">
+  <nav class="gut"><b>Freddy</b><div><span>查經</span><span>講道</span><span>簡報</span><span>小工具</span></div></nav>
+  <section class="hero gut">
+    <p class="rv">freddycheung.link</p>
+    <h1 class="rv">讀經。講道。<br>寫啲小玩意。</h1>
+    <h2 class="rv">一個人嘅資源角落，慢慢整理，慢慢加。</h2>
+    <div class="cta rv"><a class="p" href="#A">開始查經</a><a class="s" href="#A">睇最新講道 ›</a></div>
+  </section>
+  <div class="bento gut">
+    <div class="t big rv"><div><small>查經 · 撒母耳記上 25</small><h3>理智斷線與覺醒</h3><p>當受膏者遇上職場小人與談判專家。和修本全文互動查經，75–90 分鐘。</p><a class="lk" href="#A">開始閱讀 ›</a></div><div class="n" aria-hidden="true">25</div></div>
+    <div class="t half blk rv"><small>講道回顧</small><h3>唔駛驚，上帝係大廳</h3><p>約伯記一 1–12 · 2026-10-31</p><a class="lk" href="#A">播放 ›</a><div class="vids"><div class="vid g2">撕開牆紙看教會</div><div class="vid g3">公平咩？</div></div></div>
+    <div class="t half rv"><small>講道簡報</small><h3>超過所求所想</h3><p>以弗所書 3:20 · 簡報同完整講稿</p><a class="lk" href="#A">開啟簡報 ›</a><div class="slide">弗 3:20</div></div>
+    <div class="t third rv"><small>小工具</small><h3>數學小遊戲</h3><p>Grade 3–6 生活情景練習</p><a class="lk" href="#A">開啟 ›</a></div>
+    <div class="t third rv"><span class="tag">NEW</span><small>小遊戲</small><h3>Campground Sasquatch</h3><p>露營區潛行冒險</p><a class="lk" href="#A">開啟 ›</a></div>
+    <div class="t third rv" style="background:linear-gradient(160deg,#fff,#efeff2)"><small>查經總目錄</small><h3>所有書卷</h3><p>1 篇已上架</p><a class="lk" href="#A">瀏覽 ›</a></div>
+  </div>
+  <footer class="gut">Freddy · freddycheung.link</footer>
+</div>
+
+<div class="B" id="B" hidden>
+  <nav class="gut"><b>Freddy</b><div><span>查經</span><span>講道</span><span>小工具</span></div><span aria-hidden="true">◐</span></nav>
+  <section class="hero gut"><h1 class="rv">Freddy.</h1><p class="rv">讀經、講道，同埋寫啲小玩意。</p><div class="hint">向下捲動 ↓</div></section>
+  <section class="ch gut"><small class="rv">查經 · 撒母耳記上 25</small><h2 class="rv">理智斷線<br>與覺醒。</h2><p class="rv">當受膏者遇上職場小人與談判專家。和修本全文互動查經。</p><div class="rv"><a class="lk" href="#B">開始閱讀 ›</a><a class="lk" href="#B">總目錄 ›</a></div><div class="n25 rv" aria-hidden="true">25</div></section>
+  <section class="ch gut" style="background:#0a0a0a"><small class="rv">講道回顧</small><h2 class="rv">最新講道。</h2><p class="rv">宣道會錫安堂 Yonge &amp; Finch</p><a class="lk rv" href="#B">完整播放清單 ›</a>
+    <div class="rail rv"><div class="card g1"><div class="play">▶</div><span>唔駛驚，上帝係大廳</span><em>約伯記一 1–12 · 2026-10-31</em></div><div class="card g2"><div class="play">▶</div><span>撕開牆紙看教會</span><em>使徒行傳二 42–47 · 2026-07-25</em></div><div class="card g3"><div class="play">▶</div><span>公平咩？</span><em>瑪拉基書三 13–四 6 · 2026-05-23</em></div></div>
+  </section>
+  <section class="ch gut"><small class="rv">講道簡報</small><h2 class="rv">超過所求所想。</h2><p class="rv">以弗所書 3:20 · 簡報同完整講稿</p><div class="rv"><a class="lk" href="#B">開啟簡報 ›</a><a class="lk" href="#B">閱讀講稿 ›</a></div></section>
+  <section class="ch gut" style="background:#0a0a0a"><small class="rv">小工具</small><h2 class="rv">寫俾屋企人嘅小遊戲。</h2>
+    <div class="split"><div class="rv"><h3>數學小遊戲</h3><p>Grade 3–6 生活情景練習</p><a class="lk" href="#B" style="margin:0">開啟 ›</a></div><div class="rv"><h3>Campground Sasquatch</h3><p>露營區潛行冒險</p><a class="lk" href="#B" style="margin:0">開啟 ›</a></div></div>
+  </section>
+  <footer class="gut">Freddy · freddycheung.link</footer>
+</div>
+<p class="note">示意用：講道縮圖用色塊代替，真網站會用 YouTube 縮圖；連結未接駁。</p>
+
+<script>
+{
+  const els=[...document.querySelectorAll('.rv')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let io=null;
+  if(!reduce&&'IntersectionObserver' in window){
+    io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  }
+  const arm=root=>root.querySelectorAll('.rv').forEach(el=>{if(io){el.classList.remove('in');io.observe(el)}else el.classList.add('in')});
+  const A=document.getElementById('A'),B=document.getElementById('B'),bA=document.getElementById('bA'),bB=document.getElementById('bB');
+  const show=w=>{A.hidden=w!=='A';B.hidden=w!=='B';bA.setAttribute('aria-pressed',w==='A');bB.setAttribute('aria-pressed',w==='B');document.body.classList.toggle('dark',w==='B');scrollTo(0,0);arm(w==='A'?A:B)};
+  bA.addEventListener('click',()=>show('A'));bB.addEventListener('click',()=>show('B'));
+  show('A');
+  setTimeout(()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),50);
+}
+</script>
