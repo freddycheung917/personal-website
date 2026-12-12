@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
+<title>最心痛是信得太遲｜講稿</title>
+<style>
+/* 提詞機：蘋方字、恩雨配色（米白 #faf5ea／深青 #0f2a28／金 #b7791f），預設深色 */
+:root{--fs:32px;--bg:#0c2321;--ink:#F3EBDA;--mute:#9FB3AC;--gold:#E3A84A;--goldk:#F2C46D;--card:#143633;--line:#E3A84A;--bar:#081a18ee}
+body.light{--bg:#faf5ea;--ink:#1b2e2c;--mute:#6f7f7a;--gold:#a8691a;--goldk:#9a5d10;--card:#f1e7d2;--line:#b7791f;--bar:#f3ead8f2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.playing{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"PingFang TC","PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif;transition:background .3s,color .3s}
+header{position:sticky;top:0;z-index:20;background:var(--bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14;padding:max(8px,env(safe-area-inset-top)) 12px 8px}
+.ttl{display:flex;align-items:baseline;gap:12px;padding:0 4px 6px}
+.ttl h1{margin:0;font-size:18px;color:var(--gold)}
+.ttl small{color:var(--mute);font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;padding:7px 12px;border-radius:999px;background:var(--card);white-space:nowrap;border:1px solid transparent}
+nav a b{color:var(--gold);font-weight:700}
+nav a.sub{font-size:13px;opacity:.85}
+nav a.on{border-color:var(--gold)}
+main{max-width:min(1100px,92vw);margin:0 auto;padding:4vh 0 70vh;font-size:var(--fs);line-height:1.75;letter-spacing:.02em}
+.sec{margin:2.2em 0 1em;padding-top:.4em;scroll-margin-top:110px}
+.sec:first-child{margin-top:.6em}
+.secnum{font-size:2.4em;line-height:1;color:var(--gold);font-weight:700}
+.sec h2{margin:.15em 0 .2em;font-size:1.25em}
+.meta{display:flex;gap:10px;font-size:.5em;color:var(--mute)}
+.meta span{background:var(--card);padding:2px 12px;border-radius:999px}
+h3{scroll-margin-top:110px;font-size:1em;color:var(--gold);margin:1.6em 0 .4em;padding-top:.6em;border-top:1px dashed #ffffff30}
+p{margin:0 0 .9em}
+p.key{font-size:1.2em;font-weight:700;color:var(--goldk);margin:1em 0}
+p.stage{color:var(--mute);font-size:.72em;font-style:italic}
+i.cue{color:var(--mute);font-size:.72em}
+blockquote{margin:0 0 1em;padding:.6em .9em;background:var(--card);border-radius:14px;font-size:.92em}
+blockquote p{margin:0}
+blockquote cite{display:block;text-align:right;font-style:normal;color:var(--gold);font-size:.62em;margin-top:.3em}
+p.prayer{line-height:2;font-size:1.05em}
+b{color:var(--goldk)}
+.ppw{float:left;margin-left:-3.2em;width:2.9em;text-align:right;line-height:1}
+.pp{display:inline-block;font-size:.42em;font-weight:700;color:var(--bg);background:var(--gold);border-radius:6px;padding:3px 6px;margin:.6em 0 2px;letter-spacing:0}
+@media (max-width:1250px){.ppw{float:none;margin:0 .4em 0 0;width:auto;display:inline}.pp{vertical-align:middle;margin:0 4px 0 0}}
+#rline{position:fixed;left:0;right:0;top:38vh;height:3px;background:var(--line);opacity:.55;pointer-events:none;z-index:15;display:none;box-shadow:0 0 12px var(--line)}
+body.rl #rline{display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bar);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid #ffffff14;padding:8px 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:15px;transition:transform .3s}
+body.hidebar .bar{transform:translateY(110%)}
+.grp{display:flex;align-items:center;gap:4px;background:var(--card);border-radius:12px;padding:3px}
+.bar button{min-width:44px;height:42px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:inherit;font-size:16px;cursor:pointer;padding:0 10px}
+.bar button:active{background:#ffffff22}
+.bar button.on{background:var(--gold);color:var(--bg)}
+.bar .val{min-width:4.2em;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink)}
+#clock{font-size:20px;font-weight:700;min-width:3.6em}
+#clock.warn{color:#E3A84A}#clock.over{color:#ff7b6b}
+#cur{color:var(--gold);font-weight:700;min-width:3.4em;text-align:center}
+#show{position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:29;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--gold);font-size:20px;display:none}
+body.hidebar #show{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl"><h1>最心痛是：信得太遲</h1><small>路加福音 16:19–31 · 啟示錄 3:20 · 講稿</small></div>
+  <nav id="nav"><a href="#s1" class="" data-t="s1"><b>一</b> 同神講數</a><a href="#s2" class="" data-t="s2"><b>二</b> 狂歡過後</a><a href="#s3" class="" data-t="s3"><b>三</b> 冇咗先至知</a><a href="#s4" class="" data-t="s4"><b>四</b> 五兄弟</a><a href="#s5" class="" data-t="s5"><b>五</b> 門外嘅聲音</a><a href="#s6" class="" data-t="s6"><b>呼召</b></a><a href="#s6-1" class="sub" data-t="s6-1"><b>傳十字架</b></a><a href="#s6-2" class="sub" data-t="s6-2"><b>邀請出嚟</b></a><a href="#s6-3" class="sub" data-t="s6-3"><b>決志禱告</b></a></nav>
+</header>
+<div id="rline"></div>
+<main id="main">
+<section class="sec" id="s1"><div class="secnum">一</div><h2>同神講數</h2><div class="meta"><span>3 分鐘</span><span>P.1–5</span></div></section>
+<p><span class="ppw"><span class="pp" data-p="1">P.1</span><span class="pp" data-p="2">P.2</span></span>多謝 Johnny。</p>
+<p>啱啱條片入面，有一句我好鍾意。Johnny 同神講數，佢話：</p>
+<blockquote><p>「神呀，I'm businessman，我係做生意喎，傳福音留返畀牧師做啦，與我無關喎。」</p></blockquote>
+<p>所以，跟住就交俾我呢個傳道人同大家繼續講落去喇。大家好，我係恩雨之聲嘅 Pastor Freddy。</p>
+<p class="stage">（停頓）</p>
+<p><span class="ppw"><span class="pp" data-p="3">P.3</span></span>想問下大家：今日有邊位係第一次嚟呢間教會嘅？可唔可以舉下手？</p>
+<p><i class="cue">（等人舉手）</i>俾啲掌聲佢哋！</p>
+<p>點解你哋會嚟嘅？你朋友有冇講清楚俾你知嚟做咩架？</p>
+<p>冇？咁你又會跟佢嚟嘅？你好信得過你朋友喎～</p>
+<p class="stage">（可以笑一笑）</p>
+<p>我唔知你哋點諗啦，我以前未信耶穌嘅時候，我都好怕聽人講耶穌嫁。心裡面嗰句係：「又請我食飯，又車埋我嚟。邊有咁大隻蛤乸隨街跳？」</p>
+<p>係嫁，我哋知道：</p>
+<p>有啲嘢、免費嘅嘢先係最貴。</p>
+<p>但無論點都好，你今日已經係度。聽到 Johnny 嘅故事，你係咪覺得好神奇呀？</p>
+<p><span class="ppw"><span class="pp" data-p="4">P.4</span></span>所謂三歲定八十，要改變一個人容唔容易呀？唔容易。</p>
+<p>我都唔諗住改變你。改變人嘅，從來唔係我，係神。</p>
+<p>我只係想你俾 20分鐘我，聽我講一個聖經嘅故事。故事入面嘅人，都係一個有錢人。</p>
+<p><span class="ppw"><span class="pp" data-p="5">P.5</span></span>古巨基有首流行曲叫《愛得太遲》。</p>
+<p>裡面嘅歌詞係：「最深痛是，愛得太遲。」<br>但今日我想講嘅，係另一種更心痛嘅太遲。</p>
+<p class="key">最心痛是：信得太遲。</p>
+<p>但今日你仲聽緊，就唔會太遲。</p>
+<section class="sec" id="s2"><div class="secnum">二</div><h2>狂歡過後</h2><div class="meta"><span>2 分鐘</span><span>P.6–8</span></div></section>
+<p><span class="ppw"><span class="pp" data-p="6">P.6</span></span>我哋一齊睇路加福音 16 章 19 至 21 節：</p>
+<blockquote><p>「有一個財主，穿著紫色袍和細麻布衣服，天天奢華宴樂。又有一個討飯的，名叫拉撒路，渾身生瘡，被人放在財主門口，要得財主桌子上掉下來的零碎充飢，並且狗來舔他的瘡。」</p></blockquote>
+<p><span class="ppw"><span class="pp" data-p="7">P.7</span></span>一個喺天，一個喺地。</p>
+<p>財主「天天」都喺度飲飲食食、開派對。開唔開心呀？開心。Johnny 都試過咁。佢喺片入面講，佢以前去蒲、玩通頂，玩到天光。</p>
+<p>但係佢講咗一句好真嘅說話：</p>
+<blockquote><p>「狂歡過後呢，你嘅寂寞就湧晒出嚟。」</p></blockquote>
+<p><span class="ppw"><span class="pp" data-p="8">P.8</span></span>但財主從來冇停過。甚至乎呢個討飯嘅拉撒路，就瞓咗喺佢門口，佢明明知道佢叫咩名，但從來冇理過佢。</p>
+<section class="sec" id="s3"><div class="secnum">三</div><h2>冇咗先至知</h2><div class="meta"><span>6 分鐘</span><span>P.9–23</span></div></section>
+<blockquote><span class="ppw"><span class="pp" data-p="9">P.9</span></span><p>「後來那討飯的死了，被天使帶去放在亞伯拉罕的懷裏。財主也死了，並且埋葬了。他在陰間受痛苦，舉目遠遠地望見亞伯拉罕，又望見拉撒路在他懷裏。」</p><cite>路 16:22-23</cite></blockquote>
+<p><span class="ppw"><span class="pp" data-p="10">P.10</span></span>兩個人都死咗。</p>
+<p>死亡係最公平嘅。唔理你有錢冇錢、做過幾大嘅生意，每個人都要行呢條路。</p>
+<p>拉撒路去咗佢祖先亞伯拉罕嘅懷裏，即係去咗一個有安慰嘅地方。財主就喺陰間受苦。</p>
+<p>生前，一個喺天，一個喺地。而家，倒轉咗。</p>
+<p><span class="ppw"><span class="pp" data-p="11">P.11</span></span>呢個時候，財主開始同亞伯拉罕講數喇。佢話：</p>
+<blockquote><p>「我祖亞伯拉罕哪，可憐我吧！打發拉撒路來，用指頭尖蘸點水，涼涼我的舌頭。」</p></blockquote>
+<p>大家睇吓幾諷刺。生前日日喺佢門口，佢從來冇理過嘅人，而家佢就叫人過嚟服侍佢。</p>
+<p><span class="ppw"><span class="pp" data-p="12">P.12</span></span>亞伯拉罕點答佢？</p>
+<blockquote><p>「兒啊，你該回想你生前享過福，拉撒路也受過苦；如今他在這裏得安慰，你倒受痛苦。不但這樣，並且在你我之間有深淵限定，以致人要從這邊過到你們那邊是不能的；要從那邊過到我們這邊也是不能的。」</p><cite>路 16:25-26</cite></blockquote>
+<p class="stage">（停頓）</p>
+<p><span class="ppw"><span class="pp" data-p="13">P.13</span></span>財主過唔到去。佢終於明白，但已經太遲。</p>
+<p class="key">最心痛是：信得太遲。</p>
+<p><span class="ppw"><span class="pp" data-p="14">P.14</span></span>其實今日喺度嘅我哋，同神之間都有一道深淵。聖經叫佢做「罪」。</p>
+<p>罪唔係單單指犯法。罪係心入面冇神，自己做自己嘅主。財主嘅問題唔係有錢，係佢心中無神，眼中無人。用Johnny頭先分享嘅說話：「驕傲、睇唔起人」</p>
+<p>呢道深淵，有錢填唔到，做好人都填唔到。</p>
+<p>唯一嘅方法，就係耶穌基督。</p>
+<p><span class="ppw"><span class="pp" data-p="15">P.15</span></span>當我哋過唔到去，耶穌就由神嗰邊行過嚟。</p>
+<p>佢喺十字架上面，代我哋擔當咗罪嘅刑罰。佢死咗，埋葬咗，第三日從死裏復活。</p>
+<p><span class="ppw"><span class="pp" data-p="16">P.16</span></span>耶穌話：</p>
+<blockquote><p>「我就是道路、真理、生命；若不藉著我，沒有人能到父那裏去。」</p><cite>約 14:6</cite></blockquote>
+<p class="stage">（停頓，慢慢講）</p>
+<p><span class="ppw"><span class="pp" data-p="17">P.17</span></span>大家有冇諗過，財主喺陰間求嘅係乜嘢？佢唔係求返佢啲錢，唔係求返佢件紫色袍。佢求嘅，只係一滴水。</p>
+<p>人好奇怪。擁有嘅時候唔覺，冇咗先知自己真正需要乜嘢。</p>
+<p><span class="ppw"><span class="pp" data-p="18">P.18</span></span>今日坐喺度嘅好多人，人生都經歷過失去：</p>
+<p>有人仔女大咗，一個個搬出去。以前成日嫌佢哋嘈，而家屋企靜晒，食飯得返兩公婆，甚至得返自己一個。</p>
+<p>有人冇咗健康，以前行得走得，而家要人扶。</p>
+<p>有人離開咗自己生活咗幾十年嘅地方，嚟到加拿大，老朋友一個一個少咗。</p>
+<p>失去嘅時候，我哋先發現，原來最需要嘅，唔係錢，唔係面子。係有人愛你，有人記得你。</p>
+<p><span class="ppw"><span class="pp" data-p="19">P.19</span></span>Johnny 喺片入面講咗一句，我聽咗好有感觸：</p>
+<blockquote><p>「我冇咗先至知叫愛呀。」</p></blockquote>
+<p>佢仲講：</p>
+<blockquote><p>「當我睇到呢種愛嗰陣呢，我就睇到我哋嘅神。」</p></blockquote>
+<p>太太嘅愛，令佢見到一份更大嘅愛。一份唔會因為你老、你病、你冇用而消失嘅愛。</p>
+<p><span class="ppw"><span class="pp" data-p="20">P.20</span></span>呢份愛喺邊度？喺十字架上面。聖經話：</p>
+<blockquote><p>「惟有基督在我們還作罪人的時候為我們死，神的愛就在此向我們顯明了。」</p><cite>羅 5:8</cite></blockquote>
+<p><span class="ppw"><span class="pp" data-p="21">P.21</span></span>朋友們，使唔使做好咗先信呢位耶穌呀？</p>
+<p>仲記唔記條見證片講，當佢朋友見到佢睇聖經、戒煙，佢哋第一句話係咩呀：「你都信耶穌？」<br><br>人會咁睇，神唔係咁睇。係喺我哋仲未好嘅時候，佢已經為我哋死。</p>
+<p><span class="ppw"><span class="pp" data-p="22">P.22</span></span>人生嘅際遇係點？有無人控制得到？無。但係有一樣嘢係確定嘅，聖經羅馬書10:9話我哋知：「你若口裡認耶穌為主，心裡信神叫他從死裡復活，就必得救。」- 呢個，就係福音。</p>
+<p><span class="ppw"><span class="pp" data-p="23">P.23</span></span>免費嘅嘢先係最貴呀係真㗎。</p>
+<p>一方面福音係免費嘅，你今日入嚟有無人收過你錢？有嘅同我講，又或同你信咗耶穌嘅朋友講，問佢攞返；</p>
+<p>不過對你係免費，對耶穌係最貴。因為係耶穌連條命都唔要，代你還咗呢個罪債。</p>
+<section class="sec" id="s4"><div class="secnum">四</div><h2>五兄弟</h2><div class="meta"><span>2 分鐘</span><span>P.24–27</span></div></section>
+<p><span class="ppw"><span class="pp" data-p="24">P.24</span></span>我哋返返去睇呢個故事。財主求水求唔到，佢再同亞伯拉罕講第二次數：</p>
+<blockquote><p>「我祖啊，既是這樣，求你打發拉撒路到我父家去，因為我還有五個弟兄，他可以對他們作見證，免得他們也來到這痛苦的地方。」</p></blockquote>
+<p>大家留意，財主一世人只係顧住自己。去到呢一刻，佢第一次記掛其他人，就係佢屋企五個兄弟。</p>
+<p><span class="ppw"><span class="pp" data-p="25">P.25</span></span>但亞伯拉罕話：</p>
+<blockquote><p>「他們有摩西和先知的話可以聽從。」</p></blockquote>
+<p>意思係：神嘅說話已經擺喺佢哋面前，佢哋可以聽。</p>
+<p>財主仲唔放棄，佢話：「若有一個從死裏復活的，到他們那裏去，他們必要悔改。」</p>
+<p>亞伯拉罕答：</p>
+<blockquote><p>「若不聽從摩西和先知的話，就是有一個從死裏復活的，他們也是不聽勸。」</p></blockquote>
+<p class="stage">（停頓）</p>
+<p><span class="ppw"><span class="pp" data-p="26">P.26</span></span>各位朋友，其實真係有一位從死裏復活咗。佢叫耶穌。</p>
+<p>佢死，係為咗我哋嘅罪；佢復活，證明死亡唔係終點，佢應承我哋嘅，全部都係真嘅。</p>
+<p>問題從來唔係神有冇講，而係我哋聽唔聽。</p>
+<p>要改變一個人，難唔難呀？難！唔係因為你見到啲咩神蹟你就會信。Johnny會轉變，係因為佢心裡面有一種扎心嘅感覺。</p>
+<p><span class="ppw"><span class="pp" data-p="27">P.27</span></span>呢個故事入嗰五兄弟下場係點？聖經無講。但故事話俾我哋知，佢哋有摩西和先知的話可以聽。亦即係呢本聖經。所以經文話緊俾我哋聽，<b>今日你仲聽緊呢個故事，就唔會太遲。</b></p>
+<section class="sec" id="s5"><div class="secnum">五</div><h2>門外嘅聲音</h2><div class="meta"><span>3 分鐘</span><span>P.28–33</span></div></section>
+<p><span class="ppw"><span class="pp" data-p="28">P.28</span></span>財主嘅門口，日日躺住一個人，佢一次都冇開門理過。</p>
+<p><span class="ppw"><span class="pp" data-p="29">P.29</span></span>今日，有另一位企喺你門口。啟示錄 3 章 20 節，耶穌話：</p>
+<blockquote><p>「看哪，我站在門外叩門，若有聽見我聲音就開門的，我要進到他那裏去，我與他，他與我一同坐席。」</p></blockquote>
+<p><span class="ppw"><span class="pp" data-p="30">P.30</span></span>「坐席」即係食飯呀。財主天天宴樂，但係佢自己一個人食。耶穌就話，佢想入嚟，同你一齊坐低食飯。</p>
+<p>人一生有幾多都好，去到最後，都只係想兒孫喺身邊，好好道別。冇人想自己一個走。</p>
+<p>耶穌應承你：你開門，佢就入嚟同你一齊坐席。今生佢陪你行，去到最後，佢亦都會帶你返屋企。你唔使一個人走。</p>
+<p><span class="ppw"><span class="pp" data-p="31">P.31</span></span>Johnny 聽到呢把聲音。佢狂歡完、寂寞湧晒出嚟嗰陣，佢話自己係「爬都爬返教會」。</p>
+<p>佢開咗門。</p>
+<p>咁佢而家係咪變咗聖人呢？唔係。佢都仲有脾氣。但係用佢自己嘅講法：「由霹靂火，到而家冇乜火。」因為而家佢一發脾氣，心入面就會「紮心」，脾氣慢慢發細咗。</p>
+<p class="stage">（可以笑一笑）</p>
+<p><span class="ppw"><span class="pp" data-p="32">P.32</span></span>所以你唔使等自己變好晒先嚟。過深淵嘅路，耶穌已經為你行咗。你只需要開門。</p>
+<p>財主信得太遲。</p>
+<p>但你今日仲喺度，你仲聽到耶穌喺門外叩門。</p>
+<p class="key"><span class="ppw"><span class="pp" data-p="33">P.33</span></span>最心痛是：信得太遲。但今日你仲聽緊，就唔會太遲。</p>
+<section class="sec" id="s6"><div class="secnum">✝</div><h2>呼召</h2><div class="meta"><span>另計</span><span>P.34–38</span></div></section>
+<p><span class="ppw"><span class="pp" data-p="34">P.34</span></span>各位朋友，聽完霹靂火嘅故事，睇完聖經嘅信息，我唔知你心裡面有無一份札心。</p>
+<p>正如我一開始就講，我改變唔到你；改變你，改變我，改變霹靂火嘅，係呢一位上帝。</p>
+<p><span class="ppw"><span class="pp" data-p="35">P.35</span></span>你可能諗：我脾氣咁差、壞習慣咁多，神會唔會要我？霹靂火講得好清楚：「首先你要真真正正相信佢先，神咪可以去改你囉。」</p>
+<p>你可能諗：咁老先信，會唔會太遲？但耶穌透過聖經同你講：你一日仲有一口氣，一日都唔會太遲。</p>
+<p><span class="ppw"><span class="pp" data-p="36">P.36</span></span>你可能諗：我係一個做咗好多壞事嘅人，仲點可以做返個好人？耶穌係釘十字架時，隔離嗰個人，去到最後一刻，只係講咗一句「求你記念我」，耶穌就同佢講：「今日你要同我在樂園裏。」</p>
+<p><span class="ppw"><span class="pp" data-p="37">P.37</span></span>今日，一啲都唔遲。只要你願意。</p>
+<h3 id="s6-1">傳十字架</h3>
+<p><span class="ppw"><span class="pp" data-p="38">P.38</span></span>等陣我哋嘅同工會拎住一盤細細嘅十字架，由左至右傳開。</p>
+<p>如果你今日心入面願意信耶穌，請你喺個盤傳到你面前嘅時候，伸手攞一個十字架，揸喺手心。</p>
+<p>呢個十字架代表耶穌為你死，亦都代表你今日同佢講：我願意。</p>
+<p>弟兄姊妹，係傳盤期間，我哋一齊唱回應詩，新天新地。</p>
+<p class="stage">（傳盤期間，慢慢講，每句之間停一停）</p>
+<p>耶穌今日企喺你門外叩門，你聽唔聽到？</p>
+<p>唔使講好多嘢。你可以喺心入面同佢講一句：「耶穌，我需要你。」</p>
+<p>如果你以前聽過好多次，但一直未決定，今日可以係你決定嘅日子。</p>
+<p>最心痛是：信得太遲。但今日你仲聽緊，就唔會太遲。</p>
+<h3 id="s6-2">邀請出嚟</h3>
+<p>多謝大家，可以擘大眼喇。</p>
+<p>我想邀請手上攞住十字架嘅朋友，出嚟前面，我好想同你一齊禱告。</p>
+<p>如果你行得唔方便，唔緊要，坐喺度舉一舉手，我哋同工會過嚟陪你。如果有屋企人或者朋友陪你嚟，可以請佢陪你一齊出嚟。</p>
+<h3 id="s6-3">決志禱告（一句一句跟讀）</h3>
+<p class="prayer">親愛嘅天父，<br>多謝你愛我。<br>我知道我有好多錯，<br>求你赦免我。<br>我相信耶穌為我死，<br>第三日從死裏復活。<br>今日我願意打開心門，<br>接受耶穌，<br>做我嘅救主，<br>做我生命嘅主。<br>多謝你接納我，<br>多謝你應承我，<br>永遠同我一齊。<br>奉耶穌基督嘅名求，<br>阿們。</p>
+<p class="stage" style="text-align:center;margin-top:2em">— 完 —</p>
+</main>
+<div class="bar" id="bar">
+  <div class="grp"><button id="tgo" title="計時 (T)">⏱ 開始</button><span id="clock" class="val">16:00</span><button id="tm" aria-label="減一分鐘">−</button><button id="tp" aria-label="加一分鐘">＋</button><button id="tr" aria-label="重設">↺</button></div>
+  <div class="grp"><button id="sd" aria-label="慢啲">慢 −</button><button id="play" title="自動捲動 (空白鍵)">▶</button><button id="su" aria-label="快啲">快 ＋</button><span class="val" id="spd">速度 3</span></div>
+  <div class="grp"><button id="fd">A−</button><button id="fu">A＋</button><button id="th">深淺</button><button id="rl">閱讀線</button></div>
+  <div class="grp"><span id="cur">P.1</span><button id="top" aria-label="返頂">↑</button><button id="hb" aria-label="收埋工具列">⌄</button></div>
+</div>
+<button id="show" aria-label="顯示工具列">⌃</button>
+<script>
+(function(){
+const $=id=>document.getElementById(id), B=document.body, H=document.documentElement;
+const store={get(k,d){try{const v=localStorage.getItem('tp_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('tp_'+k,JSON.stringify(v))}catch(e){}}};
+
+// 字體大小
+let fs=store.get('fs',32);
+const setFs=v=>{fs=Math.max(18,Math.min(72,v));H.style.setProperty('--fs',fs+'px');store.set('fs',fs)};
+setFs(fs);
+$('fd').onclick=()=>setFs(fs-3); $('fu').onclick=()=>setFs(fs+3);
+
+// 深淺
+if(store.get('light',false)) B.classList.add('light');
+$('th').onclick=()=>{B.classList.toggle('light');store.set('light',B.classList.contains('light'))};
+
+// 閱讀線
+if(store.get('rl',false)){B.classList.add('rl');$('rl').classList.add('on')}
+$('rl').onclick=()=>{const on=B.classList.toggle('rl');$('rl').classList.toggle('on',on);store.set('rl',on)};
+
+// 工具列收埋
+$('hb').onclick=()=>B.classList.add('hidebar'); $('show').onclick=()=>B.classList.remove('hidebar');
+$('top').onclick=()=>{stop();window.scrollTo({top:0,behavior:'smooth'})};
+
+// 螢幕唔好瞓
+let wl=null;
+async function wake(){try{if('wakeLock' in navigator && !wl){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&(playing||tRun))wake()});
+
+// 自動捲動
+let spd=store.get('spd',3), playing=false, last=0, acc=0;
+const showSpd=()=>{$('spd').textContent='速度 '+spd};showSpd();
+const setSpd=v=>{spd=Math.max(1,Math.min(10,v));store.set('spd',spd);showSpd()};
+$('sd').onclick=()=>setSpd(spd-1); $('su').onclick=()=>setSpd(spd+1);
+function step(t){if(!playing)return;const dt=last?Math.min(100,t-last):16;last=t;acc+=spd*9*dt/1000*(fs/32);const n=Math.floor(acc);if(n){acc-=n;window.scrollBy(0,n)}
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-2){stop();return}requestAnimationFrame(step)}
+function start(){if(playing)return;playing=true;H.classList.add('playing');$('play').textContent='❚❚';$('play').classList.add('on');last=0;acc=0;wake();requestAnimationFrame(step)}
+function stop(){playing=false;H.classList.remove('playing');$('play').textContent='▶';$('play').classList.remove('on')}
+$('play').onclick=()=>playing?stop():start();
+
+// 計時（倒數）
+let total=store.get('total',16*60), left=total, tRun=false, tLast=0, tId=null;
+const fmt=s=>{const neg=s<0;s=Math.abs(Math.round(s));return (neg?'+':'')+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function drawClock(){const c=$('clock');c.textContent=fmt(left);c.classList.toggle('warn',left<=120&&left>0);c.classList.toggle('over',left<=0)}
+drawClock();
+function tick(){const n=Date.now();left-=(n-tLast)/1000;tLast=n;drawClock()}
+$('tgo').onclick=()=>{if(tRun){tick();clearInterval(tId);tRun=false;$('tgo').textContent='⏱ 繼續';$('tgo').classList.remove('on')}else{tLast=Date.now();tId=setInterval(tick,250);tRun=true;wake();$('tgo').textContent='⏱ 暫停';$('tgo').classList.add('on')}};
+const adj=d=>{total=Math.max(60,total+d);store.set('total',total);left+=d;drawClock()};
+$('tm').onclick=()=>adj(-60); $('tp').onclick=()=>adj(60);
+$('tr').onclick=()=>{clearInterval(tId);tRun=false;left=total;$('tgo').textContent='⏱ 開始';$('tgo').classList.remove('on');drawClock()};
+
+// 而家講到邊（PPT 頁數 + 段落）
+const marks=[...document.querySelectorAll('.pp')], navs=[...document.querySelectorAll('#nav a')], anchors=navs.map(a=>document.getElementById(a.dataset.t));
+let raf=0;
+function where(){raf=0;const y=window.innerHeight*0.38;let p='1';for(const m of marks){if(m.getBoundingClientRect().top<=y)p=m.dataset.p;else break}$('cur').textContent='P.'+p;
+  let k=0;anchors.forEach((a,i)=>{if(a&&a.getBoundingClientRect().top<=y)k=i});navs.forEach((a,i)=>a.classList.toggle('on',i===k));
+  const on=navs[k];if(on&&!playing){const n=$('nav');const r=on.offsetLeft-n.clientWidth/2+on.clientWidth/2;if(Math.abs(n.scrollLeft-r)>40)n.scrollTo({left:r,behavior:'smooth'})}
+  const h=location.hash.slice(1),id=navs[k]&&navs[k].dataset.t;if(id&&h!==id&&!playing)history.replaceState(null,'','#'+id)}
+window.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(where)},{passive:true});
+where();
+
+// 鍵盤：空白鍵捲動、[ ] 速度、+ − 字體、T 計時、L 閱讀線、D 深淺
+document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+  if(k===' '){e.preventDefault();playing?stop():start()}
+  else if(k===']')setSpd(spd+1);else if(k==='[')setSpd(spd-1);
+  else if(k==='+'||k==='=')setFs(fs+3);else if(k==='-'||k==='_')setFs(fs-3);
+  else if(k==='t'||k==='T')$('tgo').click();else if(k==='l'||k==='L')$('rl').click();else if(k==='d'||k==='D')$('th').click();
+  else if(k==='h'||k==='H')B.classList.toggle('hidebar')});
+// 用手撥嘅時候自動暫停（之後再撳 ▶）
+['wheel','touchstart'].forEach(ev=>window.addEventListener(ev,e=>{if(playing&&!(e.target.closest&&e.target.closest('.bar,header')))stop()},{passive:true}));
+})();
+</script>
+</body>
+</html>
