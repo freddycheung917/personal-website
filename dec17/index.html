@@ -154,6 +154,92 @@
   .thumb.song-2{background:linear-gradient(135deg,#26050a,#57111b)}
   .thumb.song-3{background:linear-gradient(180deg,#040b26,#24457e)}
 
+  /* ---------- livelier motion ---------- */
+  /* song 1 — night sky */
+  .stars{animation:starsDrift 46s ease-in-out infinite alternate}
+  @keyframes starsDrift{from{transform:translateX(-.7%)}to{transform:translateX(.7%)}}
+  .stars i{animation:twinkleStrong 2.6s ease-in-out infinite}
+  @keyframes twinkleStrong{
+    0%,100%{opacity:.15;transform:scale(.7)}
+    40%{opacity:1;transform:scale(1.35)}
+    65%{opacity:.4;transform:scale(.95)}
+  }
+  .glow{animation:glowBreath 6s ease-in-out infinite}
+  @keyframes glowBreath{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+  .bethlehem-star{animation:bethPulse 4.4s ease-in-out infinite;transform-origin:center}
+  @keyframes bethPulse{
+    0%,100%{transform:scale(1);filter:drop-shadow(0 0 12px rgba(227,185,89,.55))}
+    50%{transform:scale(1.07);filter:drop-shadow(0 0 30px rgba(243,210,122,.95))}
+  }
+
+  /* lyrics / title entrance: line by line, then still */
+  @keyframes lineIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes ruleIn{from{opacity:0;transform:scaleX(.3)}to{opacity:1;transform:scaleX(1)}}
+  .slide.active .lyrics p{animation:lineIn .85s cubic-bezier(.22,.61,.36,1) both}
+  .slide.active .lyrics p:nth-child(2){animation-delay:.14s}
+  .slide.active .lyrics p:nth-child(3){animation-delay:.28s}
+  .slide.active .lyrics p:nth-child(4){animation-delay:.42s}
+  .slide.song-2.active .lyrics p{animation-duration:.75s}
+  .slide.song-2.active .lyrics p:nth-child(2){animation-delay:.16s}
+  .slide.song-2.active .lyrics p:nth-child(3){animation-delay:.32s}
+  .slide.song-2.active .lyrics p:nth-child(4){animation-delay:.48s}
+  .slide.active .song-no{animation:lineIn .8s cubic-bezier(.22,.61,.36,1) both}
+  .slide.active .title-main{animation:lineIn .9s cubic-bezier(.22,.61,.36,1) .12s both}
+  .slide.active .title-sub,.slide.active .credit{animation:lineIn .9s cubic-bezier(.22,.61,.36,1) .3s both}
+  .slide.active .rule{animation:ruleIn .9s ease .05s both}
+
+  /* song 2 — deep red: drifting glow, light flowing along the arcs, rising gold dust */
+  .bg-red::before{content:"";position:absolute;inset:-25%;pointer-events:none;
+    background:
+      radial-gradient(ellipse 45% 55% at 72% 28%, rgba(255,170,80,.20), transparent 65%),
+      radial-gradient(ellipse 40% 50% at 18% 82%, rgba(190,40,55,.28), transparent 65%);
+    animation:redGlowDrift 15s ease-in-out infinite alternate}
+  @keyframes redGlowDrift{from{transform:translate(-5%,-3%) scale(1)}to{transform:translate(6%,4%) scale(1.12)}}
+  .bg-red .arc.main{animation:arcGlow 5.2s ease-in-out infinite alternate}
+  @keyframes arcGlow{
+    from{box-shadow:0 0 3.5vmin rgba(255,190,90,.28),inset 0 0 3.5vmin rgba(255,190,90,.18)}
+    to{box-shadow:0 0 7.5vmin rgba(255,205,110,.55),inset 0 0 7vmin rgba(255,190,90,.38)}
+  }
+  .bg-red .arc.thin{animation:arcThinPulse 6.5s ease-in-out infinite alternate}
+  @keyframes arcThinPulse{from{opacity:.5}to{opacity:1}}
+  .bg-red .arc-flow{position:absolute;border-radius:50%;overflow:visible;pointer-events:none}
+  .bg-red .arc-flow.main-flow{right:-28vmin;top:-53vmin;width:103vmin;height:103vmin}
+  .bg-red .arc-flow.thin-flow{right:-37vmin;top:-62vmin;width:121vmin;height:121vmin}
+  .bg-red .arc-flow.low-flow{left:-43vmin;bottom:-75vmin;width:92vmin;height:92vmin}
+  .bg-red .arc-flow circle{fill:none;stroke:#ffe9a8;stroke-linecap:round;
+    filter:drop-shadow(0 0 6px rgba(255,205,110,.9))}
+  .bg-red .main-flow circle{stroke-width:.9;stroke-dasharray:54 258;animation:arcFlow 7.5s linear infinite}
+  .bg-red .thin-flow circle{stroke-width:.5;stroke-dasharray:36 276;opacity:.75;animation:arcFlowRev 12s linear infinite}
+  .bg-red .low-flow circle{stroke-width:.55;stroke-dasharray:42 270;opacity:.55;animation:arcFlow 16s linear infinite}
+  @keyframes arcFlow{to{stroke-dashoffset:-312}}
+  @keyframes arcFlowRev{from{stroke-dashoffset:-312}to{stroke-dashoffset:0}}
+  .bg-red .star-pt{opacity:0;animation:goldRise 10s linear infinite}
+  @keyframes goldRise{
+    0%{opacity:0;transform:translate(0,7vmin) scale(.65)}
+    14%{opacity:.95}
+    45%{opacity:.75;transform:translate(1.4vmin,-6vmin) scale(1.15)}
+    78%{opacity:.55}
+    100%{opacity:0;transform:translate(-1vmin,-19vmin) scale(.8)}
+  }
+
+  /* song 3 — Bethlehem silhouette: pulsing beam, breathing manger glow, gentle parallax */
+  .bg-blue .beam{animation:beamPulse 5.6s ease-in-out infinite;transform-origin:50% 0}
+  @keyframes beamPulse{0%,100%{opacity:.55;transform:scaleX(.9)}50%{opacity:1;transform:scaleX(1.1)}}
+  .bg-blue .beth-star{animation:bethStarSway 7s ease-in-out infinite;transform-origin:center}
+  @keyframes bethStarSway{
+    0%,100%{transform:rotate(-13deg) scale(1);filter:drop-shadow(0 0 1.6vmin rgba(255,214,120,.75))}
+    50%{transform:rotate(13deg) scale(1.1);filter:drop-shadow(0 0 3.2vmin rgba(255,224,150,1))}
+  }
+  .bg-blue .scene{animation:sceneDrift 20s ease-in-out infinite alternate;transform-origin:50% 100%}
+  @keyframes sceneDrift{from{transform:translateX(-.45%) scale(1.025)}to{transform:translateX(.45%) scale(1.025)}}
+  .bg-blue .manger-glow-main{transform-box:fill-box;transform-origin:center;animation:mangerBreath 4.8s ease-in-out infinite}
+  .bg-blue .manger-halo{transform-box:fill-box;transform-origin:center;animation:mangerBreath 4.8s ease-in-out -2.4s infinite}
+  @keyframes mangerBreath{0%,100%{opacity:.6;transform:scale(.94)}50%{opacity:1;transform:scale(1.07)}}
+  .bg-blue .windows{animation:windowFlicker 4.2s ease-in-out infinite alternate}
+  @keyframes windowFlicker{from{opacity:.55}to{opacity:1}}
+  .bg-blue .palms{transform-box:fill-box;transform-origin:50% 100%;animation:palmSway 8s ease-in-out infinite alternate}
+  @keyframes palmSway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+
   @media (max-width:560px){
     .slide.song-2{padding-left:8vw;padding-right:6vw}
     .slide.song-2 .lyrics{max-width:88vw}
@@ -169,7 +255,8 @@
   }
   @media (prefers-reduced-motion:reduce){
     .slide{transition:none;transform:none}
-    .stars i{animation:none}
+    *,*::before,*::after{animation:none !important}
+    .bg-red .star-pt{opacity:.7}
   }
 </style>
 </head>
@@ -178,6 +265,9 @@
     <div class="arc thin"></div>
     <div class="arc main"></div>
     <div class="arc low"></div>
+    <svg class="arc-flow thin-flow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.7"/></svg>
+    <svg class="arc-flow main-flow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.7"/></svg>
+    <svg class="arc-flow low-flow" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="49.7"/></svg>
   </div>
   <div class="bg-blue" aria-hidden="true">
     <div class="beam"></div>
@@ -213,7 +303,7 @@
           <path d="M1448 326 L1448 290 L1510 290 L1510 326 Z M1442 292 L1479 266 L1516 292 Z"/>
         </g>
         <!-- lit windows -->
-        <g fill="#ffd98c" opacity=".9">
+        <g class="windows" fill="#ffd98c" opacity=".9">
           <rect x="58" y="290" width="7" height="10" rx="3"/>
           <rect x="140" y="298" width="7" height="10" rx="3"/>
           <rect x="222" y="302" width="7" height="10" rx="3"/>
@@ -223,7 +313,7 @@
           <rect x="1472" y="304" width="7" height="10" rx="3"/>
         </g>
         <!-- palm silhouettes -->
-        <g stroke="#0a1c40" stroke-width="7" fill="none" stroke-linecap="round">
+        <g class="palms" stroke="#0a1c40" stroke-width="7" fill="none" stroke-linecap="round">
           <path d="M330 340 C326 306 324 284 330 258"/>
           <path d="M330 258 C306 240 284 238 264 248 M330 258 C318 234 300 224 280 224 M330 258 C342 234 360 224 380 226 M330 258 C354 242 376 240 394 252"/>
           <path d="M1108 344 C1112 312 1114 292 1108 268"/>
@@ -239,7 +329,7 @@
           <path d="M1290 434 L1290 390 L1372 390 L1372 434 Z M1280 392 Q1331 354 1382 392 Z"/>
           <path d="M1402 440 L1402 404 L1470 404 L1470 440 Z M1394 406 L1436 378 L1478 406 Z"/>
         </g>
-        <g fill="#ffcf7d" opacity=".85">
+        <g class="windows" style="animation-delay:-2.1s" fill="#ffcf7d" opacity=".85">
           <rect x="92" y="402" width="8" height="11" rx="4"/>
           <rect x="194" y="412" width="8" height="11" rx="4"/>
           <rect x="1324" y="406" width="8" height="11" rx="4"/>
@@ -250,7 +340,7 @@
         <path d="M0 486 Q420 440 860 470 T1600 462 L1600 560 L0 560 Z" fill="#030a1e"/>
 
         <!-- glow behind the manger -->
-        <ellipse cx="1024" cy="430" rx="300" ry="168" fill="url(#mangerGlow)"/>
+        <ellipse class="manger-glow-main" cx="1024" cy="430" rx="300" ry="168" fill="url(#mangerGlow)"/>
 
         <!-- stable silhouette -->
         <g fill="#02081a">
@@ -299,7 +389,7 @@
           <rect x="712" y="534" width="7" height="20"/>
         </g>
         <!-- soft halo over the child -->
-        <ellipse cx="1034" cy="466" rx="52" ry="26" fill="url(#mangerGlow)" opacity=".8"/>
+        <ellipse class="manger-halo" cx="1034" cy="466" rx="52" ry="26" fill="url(#mangerGlow)" opacity=".8"/>
       </svg>
   </div>
   <div class="glow"></div>
@@ -632,25 +722,27 @@
   var starsEl = document.getElementById("stars");
   for (var i = 0; i < 130; i++) {
     var st = document.createElement("i");
-    var size = Math.random() * 2.2 + 0.8;
+    var size = Math.random() * 2.6 + 0.9;
     st.style.width = st.style.height = size + "px";
     st.style.left = Math.random() * 100 + "%";
     st.style.top = Math.random() * 72 + "%";
-    st.style.animationDelay = (Math.random() * 3.4) + "s";
+    st.style.animationDuration = (1.9 + Math.random() * 2.2) + "s";
+    st.style.animationDelay = (-Math.random() * 4) + "s";
     st.style.opacity = 0.25 + Math.random() * 0.6;
     starsEl.appendChild(st);
   }
 
-  /* gold star points on the deep-red song */
+  /* rising gold dust on the deep-red song */
   var bgRed = document.getElementById("bgRed");
-  for (var g = 0; g < 22; g++) {
+  for (var g = 0; g < 46; g++) {
     var gp = document.createElement("span");
     gp.className = "star-pt";
-    var gs = 0.6 + Math.random() * 1.2;
-    gp.style.left = (4 + Math.random() * 92) + "%";
-    gp.style.top = (6 + Math.random() * 82) + "%";
+    var gs = 0.45 + Math.random() * 1.35;
+    gp.style.left = (3 + Math.random() * 94) + "%";
+    gp.style.top = (12 + Math.random() * 80) + "%";
     gp.style.width = gp.style.height = gs + "vmin";
-    gp.style.animationDelay = (Math.random() * 4) + "s";
+    gp.style.animationDuration = (7 + Math.random() * 7) + "s";
+    gp.style.animationDelay = (-Math.random() * 14) + "s";
     bgRed.appendChild(gp);
   }
 
@@ -663,25 +755,29 @@
   }
   sizeCanvas();
   window.addEventListener("resize", sizeCanvas);
-  for (var j = 0; j < 90; j++) {
+  for (var j = 0; j < 128; j++) {
     flakes.push({
       x: Math.random() * window.innerWidth,
       y: Math.random() * window.innerHeight,
-      r: Math.random() * 2.4 + 0.8,
-      speed: Math.random() * 0.55 + 0.25,
-      drift: Math.random() * 0.6 - 0.3,
-      phase: Math.random() * Math.PI * 2
+      r: Math.random() * 2.8 + 0.7,
+      speed: Math.random() * 0.7 + 0.3,
+      drift: Math.random() * 0.5 - 0.25,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0.3 + Math.random() * 0.5,
+      swayAmp: 0.25 + Math.random() * 0.4,
+      swaySpeed: 1.2 + Math.random() * 1.0
     });
   }
   function drawSnow(t){
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "rgba(250,245,234,.75)";
+    var gust = Math.sin(t / 4200) * 0.18;
     flakes.forEach(function(f){
       f.y += f.speed;
-      f.x += f.drift + Math.sin(t / 1600 + f.phase) * 0.25;
+      f.x += f.drift + gust + Math.sin(t / 1000 * f.swaySpeed + f.phase) * f.swayAmp;
       if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
       if (f.x > canvas.width + 6) f.x = -6;
       if (f.x < -6) f.x = canvas.width + 6;
+      ctx.fillStyle = "rgba(250,245,234," + f.alpha + ")";
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
     });
     requestAnimationFrame(drawSnow);
@@ -707,7 +803,7 @@
       y: h * (0.04 + Math.random() * 0.34),
       vx: Math.cos(angle) * speed * dir,
       vy: Math.sin(angle) * speed,
-      len: Math.min(w, h) * (0.16 + Math.random() * 0.12),
+      len: Math.min(w, h) * (0.2 + Math.random() * 0.14),
       born: performance.now(),
       life: 950 + Math.random() * 550
     });
@@ -761,7 +857,7 @@
     setTimeout(function(){
       if (!document.hidden && !blackout.classList.contains("open") && flat[cur].songIndex === 0) spawnMeteor();
       scheduleMeteor(false);
-    }, first ? 1600 : 3800 + Math.random() * 4600);
+    }, first ? 1200 : 3000 + Math.random() * 3000);
   }
   scheduleMeteor(true);
 
