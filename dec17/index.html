@@ -104,6 +104,66 @@
   #blackout{position:fixed;inset:0;background:#000;z-index:40;display:none;cursor:pointer}
   #blackout.open{display:block}
 
+  /* ---------- per-song themes ---------- */
+  .glow,.stars,.hills,.bethlehem-star,#snow,#meteors{transition:opacity .7s ease}
+  .bg-red,.bg-blue{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .7s ease;overflow:hidden}
+  body.theme-1 .bg-red{opacity:1}
+  body.theme-2 .bg-blue{opacity:1}
+  body.theme-1 .glow,body.theme-1 .stars,body.theme-1 .hills,body.theme-1 .bethlehem-star,
+  body.theme-1 #snow,body.theme-1 #meteors{opacity:0}
+  body.theme-2 .glow,body.theme-2 .hills,body.theme-2 .bethlehem-star,body.theme-2 #meteors{opacity:0}
+
+  /* song 2 — 深紅現代 */
+  .bg-red{background:
+    radial-gradient(ellipse 55% 70% at 88% 8%, rgba(255,190,90,.16), transparent 60%),
+    linear-gradient(128deg,#26050a 0%,#420d14 52%,#57111b 100%)}
+  .bg-red .arc{position:absolute;border-radius:50%}
+  .bg-red .arc.main{right:-28vmin;top:-53vmin;width:103vmin;height:103vmin;
+    border:.55vmin solid rgba(255,214,120,.85);
+    box-shadow:0 0 5.5vmin rgba(255,190,90,.4),inset 0 0 5.5vmin rgba(255,190,90,.28)}
+  .bg-red .arc.thin{right:-37vmin;top:-62vmin;width:121vmin;height:121vmin;border:1px solid rgba(255,214,120,.32)}
+  .bg-red .arc.low{left:-43vmin;bottom:-75vmin;width:92vmin;height:92vmin;border:1px solid rgba(255,214,120,.20)}
+  .bg-red .star-pt{position:absolute;border-radius:50%;
+    background:radial-gradient(circle,#ffe9a8,rgba(255,214,120,0) 72%);
+    animation:twinkle 3.4s ease-in-out infinite alternate}
+  .slide.song-2{align-items:flex-start;text-align:left;padding-left:11vw;padding-right:8vw}
+  .slide.song-2 .rule{margin-left:0;margin-right:0}
+  .slide.song-2 .song-no{color:#d8b26a}
+  .slide.song-2 .lyrics{max-width:84vw}
+  .slide.song-2 .lyrics p{color:#fbf4e2;text-shadow:0 2px 24px rgba(16,0,3,.75)}
+  .slide.song-2 .kicker{display:flex;align-items:center;gap:2.6vmin;
+    font-family:"Noto Sans TC",sans-serif;font-size:clamp(12px,2.2vmin,22px);font-weight:500;
+    letter-spacing:.5em;color:#d8b26a;margin-bottom:3.6vmin;white-space:nowrap}
+  .slide.song-2 .kicker::before{content:"";width:7vmin;height:1px;background:#d8b26a;flex:none}
+
+  /* song 3 — 伯利恆剪影 */
+  .bg-blue{background:linear-gradient(180deg,#040b26 0%,#0a1c46 42%,#173364 72%,#24457e 100%)}
+  .bg-blue .scene{position:absolute;left:0;bottom:0;width:100%;height:min(35vw,68vh);display:block}
+  .bg-blue .beam{position:absolute;left:55.5%;top:11vh;width:17%;height:58vh;
+    background:linear-gradient(180deg,rgba(255,224,150,.30),rgba(255,214,120,.05) 78%,transparent);
+    clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(2px)}
+  .bg-blue .beth-star{position:absolute;left:calc(64% - 4.5vmin);top:5.5vh;width:9vmin;height:9vmin;
+    filter:drop-shadow(0 0 2.4vmin rgba(255,214,120,.95))}
+  .slide.song-3{justify-content:flex-start;padding-top:7vmin}
+  .slide.song-3 .lyrics p{color:#fffaf0;text-shadow:0 2px 26px rgba(3,7,24,.95),0 0 4vmin rgba(3,7,24,.6)}
+  .slide.song-3 .title-main,.slide.song-3 .credit{text-shadow:0 2px 26px rgba(3,7,24,.9)}
+
+  /* chrome follows theme */
+  body.theme-1 .chrome .song-name b{color:#ffd678}
+  body.theme-1 .chrome .meta .section{color:#ffd678}
+  body.theme-1 .controls button{background:rgba(38,5,10,.72);border-color:rgba(255,214,120,.45)}
+  body.theme-2 .chrome .song-name,body.theme-2 .chrome .meta{color:rgba(243,230,207,.78)}
+  body.theme-2 .chrome .song-name b,body.theme-2 .chrome .meta .section{color:#ffe3ba}
+  body.theme-2 .controls button{background:rgba(4,11,38,.72);border-color:rgba(255,227,186,.45)}
+  .thumb.song-2{background:linear-gradient(135deg,#26050a,#57111b)}
+  .thumb.song-3{background:linear-gradient(180deg,#040b26,#24457e)}
+
+  @media (max-width:560px){
+    .slide.song-2{padding-left:8vw;padding-right:6vw}
+    .slide.song-2 .lyrics{max-width:88vw}
+    .slide.song-2 .kicker{letter-spacing:.28em;font-size:11.5px}
+    .slide.song-3{padding-top:9vmin}
+  }
   @media (max-width:560px){
     .slide{padding:10vmin 6vw 16vmin}
     .bethlehem-star{width:18vmin;height:18vmin;right:6vmin}
@@ -119,6 +179,134 @@
 </style>
 </head>
 <body>
+    <div class="bg-red" id="bgRed" aria-hidden="true">
+    <div class="arc thin"></div>
+    <div class="arc main"></div>
+    <div class="arc low"></div>
+  </div>
+  <div class="bg-blue" aria-hidden="true">
+    <div class="beam"></div>
+    <svg class="beth-star" viewBox="0 0 100 100">
+      <path d="M50 0 L56 38 L94 30 L60 48 L78 84 L50 60 L22 84 L40 48 L6 30 L44 38 Z" fill="#ffd678"/>
+      <circle cx="50" cy="48" r="6" fill="#fff6da"/>
+    </svg>
+    <svg class="scene" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="mangerGlow" cx=".5" cy=".55" r=".5">
+            <stop offset="0" stop-color="#ffe2a0" stop-opacity=".95"/>
+            <stop offset=".45" stop-color="#ffc96e" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="horizonGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb84d" stop-opacity="0"/>
+            <stop offset="1" stop-color="#ffb84d" stop-opacity=".16"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="180" width="1600" height="220" fill="url(#horizonGlow)"/>
+
+        <!-- far hills -->
+        <path d="M0 300 Q220 228 470 272 T980 258 T1600 282 L1600 560 L0 560 Z" fill="#122a5c"/>
+        <!-- Bethlehem rooftops, far layer -->
+        <g fill="#0d2150">
+          <path d="M40 318 L40 272 L92 272 L92 318 Z M34 274 Q66 244 98 274 Z"/>
+          <path d="M118 322 L118 282 L176 282 L176 322 Z M112 284 L147 258 L182 284 Z"/>
+          <path d="M205 326 L205 288 L252 288 L252 326 Z M198 290 Q228 262 258 290 Z"/>
+          <path d="M1180 320 L1180 278 L1240 278 L1240 320 Z M1172 280 Q1210 248 1248 280 Z"/>
+          <path d="M1270 324 L1270 286 L1330 286 L1330 324 Z M1264 288 L1300 262 L1336 288 Z"/>
+          <path d="M1362 320 L1362 274 L1418 274 L1418 320 Z M1356 276 Q1390 246 1424 276 Z"/>
+          <path d="M1448 326 L1448 290 L1510 290 L1510 326 Z M1442 292 L1479 266 L1516 292 Z"/>
+        </g>
+        <!-- lit windows -->
+        <g fill="#ffd98c" opacity=".9">
+          <rect x="58" y="290" width="7" height="10" rx="3"/>
+          <rect x="140" y="298" width="7" height="10" rx="3"/>
+          <rect x="222" y="302" width="7" height="10" rx="3"/>
+          <rect x="1204" y="294" width="7" height="10" rx="3"/>
+          <rect x="1294" y="300" width="7" height="10" rx="3"/>
+          <rect x="1384" y="290" width="7" height="10" rx="3"/>
+          <rect x="1472" y="304" width="7" height="10" rx="3"/>
+        </g>
+        <!-- palm silhouettes -->
+        <g stroke="#0a1c40" stroke-width="7" fill="none" stroke-linecap="round">
+          <path d="M330 340 C326 306 324 284 330 258"/>
+          <path d="M330 258 C306 240 284 238 264 248 M330 258 C318 234 300 224 280 224 M330 258 C342 234 360 224 380 226 M330 258 C354 242 376 240 394 252"/>
+          <path d="M1108 344 C1112 312 1114 292 1108 268"/>
+          <path d="M1108 268 C1086 250 1064 248 1046 258 M1108 268 C1098 246 1082 236 1064 236 M1108 268 C1120 246 1138 236 1156 238 M1108 268 C1130 254 1150 252 1166 262"/>
+        </g>
+
+        <!-- mid hill -->
+        <path d="M0 392 Q300 330 640 372 T1600 366 L1600 560 L0 560 Z" fill="#071633"/>
+        <!-- nearer rooftops, left and right -->
+        <g fill="#051026">
+          <path d="M60 430 L60 384 L140 384 L140 430 Z M50 386 Q100 348 150 386 Z"/>
+          <path d="M168 436 L168 398 L232 398 L232 436 Z M160 400 L200 372 L240 400 Z"/>
+          <path d="M1290 434 L1290 390 L1372 390 L1372 434 Z M1280 392 Q1331 354 1382 392 Z"/>
+          <path d="M1402 440 L1402 404 L1470 404 L1470 440 Z M1394 406 L1436 378 L1478 406 Z"/>
+        </g>
+        <g fill="#ffcf7d" opacity=".85">
+          <rect x="92" y="402" width="8" height="11" rx="4"/>
+          <rect x="194" y="412" width="8" height="11" rx="4"/>
+          <rect x="1324" y="406" width="8" height="11" rx="4"/>
+          <rect x="1430" y="416" width="8" height="11" rx="4"/>
+        </g>
+
+        <!-- foreground ground -->
+        <path d="M0 486 Q420 440 860 470 T1600 462 L1600 560 L0 560 Z" fill="#030a1e"/>
+
+        <!-- glow behind the manger -->
+        <ellipse cx="1024" cy="430" rx="300" ry="168" fill="url(#mangerGlow)"/>
+
+        <!-- stable silhouette -->
+        <g fill="#02081a">
+          <path d="M760 372 L1036 282 L1312 372 L1278 386 L1036 308 L794 386 Z"/>
+          <path d="M786 392 L1036 312 L1286 392 L1272 402 L1036 328 L800 402 Z" opacity=".85"/>
+          <rect x="806" y="382" width="17" height="148"/>
+          <rect x="1249" y="382" width="17" height="148"/>
+          <rect x="1028" y="330" width="15" height="200" opacity=".55"/>
+          <path d="M806 420 L866 404 L866 530 L806 530 Z" opacity=".8"/>
+        </g>
+
+        <!-- figures & animals, silhouette against the glow -->
+        <g fill="#02081a">
+          <!-- Joseph standing, right of manger, staff in hand -->
+          <circle cx="1168" cy="392" r="17"/>
+          <path d="M1148 410 Q1168 400 1188 410 L1198 530 L1138 530 Z"/>
+          <rect x="1206" y="386" width="6" height="144" rx="3" transform="rotate(4 1209 458)"/>
+          <path d="M1184 438 Q1200 446 1208 462 L1196 470 Q1188 456 1178 448 Z"/>
+          <!-- Mary kneeling, left of manger -->
+          <circle cx="928" cy="424" r="16"/>
+          <path d="M912 410 Q896 448 900 486 L892 530 L974 530 Q966 484 950 452 Q940 430 928 420 Q920 412 912 410 Z"/>
+          <path d="M946 460 Q970 468 986 484 L976 496 Q956 482 940 474 Z"/>
+          <!-- manger -->
+          <path d="M968 492 L1084 492 L1064 522 L988 522 Z"/>
+          <path d="M984 522 L972 546 L990 546 L1000 522 Z M1052 522 L1062 546 L1080 546 L1068 522 Z"/>
+          <!-- straw -->
+          <path d="M962 492 Q990 476 1026 484 Q1062 476 1090 492 Q1060 500 1026 496 Q990 500 962 492 Z"/>
+          <!-- baby, head raised clear of the straw -->
+          <ellipse cx="1020" cy="482" rx="28" ry="11"/>
+          <circle cx="1054" cy="466" r="12"/>
+          <!-- ox, far left inside stable, clear of Mary -->
+          <ellipse cx="848" cy="486" rx="40" ry="24"/>
+          <path d="M810 472 Q792 466 785 480 Q782 496 796 503 L818 501 Q814 486 810 472 Z"/>
+          <path d="M790 468 Q779 455 766 453 M802 464 Q797 450 786 444" stroke="#02081a" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <rect x="820" y="502" width="10" height="32"/>
+          <rect x="866" y="502" width="10" height="32"/>
+          <!-- sheep, right of the stable -->
+          <ellipse cx="1318" cy="516" rx="32" ry="19"/>
+          <circle cx="1290" cy="506" r="11"/>
+          <rect x="1300" y="528" width="8" height="22"/>
+          <rect x="1334" y="528" width="8" height="22"/>
+          <!-- small sheep, left foreground -->
+          <ellipse cx="700" cy="524" rx="27" ry="16"/>
+          <circle cx="676" cy="516" r="10"/>
+          <rect x="684" y="534" width="7" height="20"/>
+          <rect x="712" y="534" width="7" height="20"/>
+        </g>
+        <!-- soft halo over the child -->
+        <ellipse cx="1034" cy="466" rx="52" ry="26" fill="url(#mangerGlow)" opacity=".8"/>
+      </svg>
+  </div>
   <div class="glow"></div>
   <div class="stars" id="stars" aria-hidden="true"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -306,7 +494,7 @@
   var deck = document.getElementById("deck");
   var slideEls = flat.map(function(item){
     var s = item.slide, el = document.createElement("section");
-    el.className = "slide";
+    el.className = "slide song-" + (item.songIndex + 1);
     if (s.type === "title") {
       var html = '<div class="song-no">' + s.no + "</div><hr class=\"rule\">";
       html += '<h1 class="title-main' + (s.mainEn ? " en" : "") + '">' + s.main + "</h1>";
@@ -315,7 +503,8 @@
       el.innerHTML = html;
     } else {
       var cls = "lyrics" + (s.en ? " en" : "") + (s.lines.length <= 2 ? " two" : "");
-      el.innerHTML = '<div class="' + cls + '">' +
+      el.innerHTML = (item.songIndex === 1 ? '<div class="kicker">普世歡騰 · JOY TO THE WORLD</div>' : "") +
+        '<div class="' + cls + '">' +
         s.lines.map(function(l){ return "<p>" + l + "</p>"; }).join("") + "</div>";
     }
     deck.appendChild(el);
@@ -332,6 +521,8 @@
     cur = Math.max(0, Math.min(flat.length - 1, i));
     slideEls.forEach(function(el, j){ el.classList.toggle("active", j === cur); });
     var item = flat[cur];
+    document.body.classList.remove("theme-0", "theme-1", "theme-2");
+    document.body.classList.add("theme-" + item.songIndex);
     songNameEl.innerHTML = "<b>" + ["第一首","第二首","第三首"][item.songIndex] + "</b>　" + item.song;
     sectionEl.textContent = item.slide.section;
     pageEl.textContent = (cur + 1) + " / " + flat.length;
@@ -347,7 +538,7 @@
   var grid = document.getElementById("overviewGrid");
   flat.forEach(function(item, i){
     var s = item.slide, b = document.createElement("button");
-    b.type = "button"; b.className = "thumb";
+    b.type = "button"; b.className = "thumb song-" + (item.songIndex + 1);
     var text = s.type === "title" ? s.main + (s.sub ? "／" + s.sub : "") : s.lines.join(" ");
     b.innerHTML = '<span class="t-meta">' + (i + 1) + " · " + item.song + " · " + s.section +
       '</span><span class="t-text">' + text + "</span>";
@@ -456,6 +647,19 @@
     starsEl.appendChild(st);
   }
 
+  /* gold star points on the deep-red song */
+  var bgRed = document.getElementById("bgRed");
+  for (var g = 0; g < 22; g++) {
+    var gp = document.createElement("span");
+    gp.className = "star-pt";
+    var gs = 0.6 + Math.random() * 1.2;
+    gp.style.left = (4 + Math.random() * 92) + "%";
+    gp.style.top = (6 + Math.random() * 82) + "%";
+    gp.style.width = gp.style.height = gs + "vmin";
+    gp.style.animationDelay = (Math.random() * 4) + "s";
+    bgRed.appendChild(gp);
+  }
+
   /* gentle snow */
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var canvas = document.getElementById("snow"), ctx = canvas.getContext("2d");
@@ -561,7 +765,7 @@
   function scheduleMeteor(first){
     if (reduced) return;
     setTimeout(function(){
-      if (!document.hidden && !blackout.classList.contains("open")) spawnMeteor();
+      if (!document.hidden && !blackout.classList.contains("open") && flat[cur].songIndex === 0) spawnMeteor();
       scheduleMeteor(false);
     }, first ? 1600 : 3800 + Math.random() * 4600);
   }
