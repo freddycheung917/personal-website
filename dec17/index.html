@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>聖誕崇拜歌 PPT（三首）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0f2a28; --bg2:#081c1b; --gold:#b7791f; --gold-l:#e3b959;
+    --cream:#faf5ea; --cream-dim:rgba(250,245,234,.62);
+  }
+  html,body{height:100%}
+  body{
+    background:radial-gradient(120% 90% at 50% 0%, #17403c 0%, var(--bg) 45%, var(--bg2) 100%);
+    color:var(--cream);
+    font-family:"Noto Serif TC","Songti TC",serif;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+  }
+  /* ---------- scenery ---------- */
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars i{position:absolute;border-radius:50%;background:#fff8e6;animation:twinkle 3.4s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+  #meteors{position:fixed;inset:0;pointer-events:none;z-index:1}
+  .bethlehem-star{position:fixed;top:4.5vmin;right:9vmin;width:15vmin;height:15vmin;z-index:1;pointer-events:none;filter:drop-shadow(0 0 18px rgba(227,185,89,.75))}
+  .hills{position:fixed;left:0;right:0;bottom:0;width:100%;height:26vmin;z-index:0;pointer-events:none}
+  .glow{position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(55% 42% at 50% 46%, rgba(227,185,89,.10), transparent 70%)}
+
+  /* ---------- deck ---------- */
+  #deck{position:fixed;inset:0;z-index:2;cursor:pointer}
+  .slide{
+    position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:7vmin 6vw 12vmin;
+    opacity:0;visibility:hidden;transform:translateY(10px);
+    transition:opacity .55s ease,transform .55s ease,visibility .55s;
+  }
+  .slide.active{opacity:1;visibility:visible;transform:none}
+  .rule{width:9vmin;height:2px;background:linear-gradient(90deg,transparent,var(--gold-l),transparent);margin:3.2vmin auto;border:none}
+  .song-no{font-family:"Noto Sans TC",sans-serif;font-size:clamp(12px,1.9vmin,19px);letter-spacing:.55em;text-indent:.55em;color:var(--gold-l);font-weight:500}
+  .title-main{font-size:clamp(37px,10.4vmin,114px);font-weight:900;line-height:1.25;letter-spacing:.04em;text-wrap:balance}
+  .title-main.en{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;letter-spacing:.01em}
+  .title-sub{font-size:clamp(20px,4.6vmin,48px);font-weight:600;color:var(--cream);opacity:.92;line-height:1.4}
+  .title-sub.en{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;letter-spacing:.03em}
+  .credit{font-family:"Noto Sans TC",sans-serif;font-size:clamp(15px,2.85vmin,28px);color:var(--cream-dim);line-height:1.9;letter-spacing:.18em}
+  .credit b{color:var(--gold-l);font-weight:500}
+  .lyrics{display:flex;flex-direction:column;gap:2.3vmin;max-width:94vw}
+  .lyrics p{
+    font-size:clamp(28px,7.05vmin,75px);font-weight:700;line-height:1.42;letter-spacing:.04em;
+    text-wrap:balance;text-shadow:0 2px 24px rgba(0,0,0,.45);
+  }
+  .lyrics.en p{font-family:"Cormorant Garamond","Noto Serif TC",serif;font-weight:600;font-size:clamp(26px,6.6vmin,70px);letter-spacing:.015em;line-height:1.33}
+  .lyrics.two p{font-size:clamp(31px,8.15vmin,88px)}
+  .lyrics.en.two p{font-size:clamp(29px,7.25vmin,77px)}
+
+  /* ---------- chrome ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l));z-index:20;transition:width .4s ease}
+  .chrome{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+    padding:14px 20px calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    font-family:"Noto Sans TC",sans-serif;pointer-events:none}
+  .chrome .song-name{font-size:clamp(12px,1.8vmin,17px);color:var(--cream-dim);letter-spacing:.14em;min-width:0}
+  .chrome .song-name b{color:var(--gold-l);font-weight:500}
+  .chrome .meta{text-align:right;font-size:clamp(12px,1.8vmin,17px);color:var(--cream-dim);letter-spacing:.14em;white-space:nowrap}
+  .chrome .meta .section{color:var(--gold-l)}
+  .controls{position:fixed;bottom:calc(52px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translateX(-50%);z-index:16;
+    display:flex;gap:8px;opacity:0;transition:opacity .35s}
+  body.show-controls .controls, .controls:focus-within{opacity:1}
+  @media (hover:none){ .controls{opacity:.55} }
+  .controls button{
+    min-width:44px;min-height:44px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    background:rgba(8,28,27,.72);border:1px solid rgba(227,185,89,.45);color:var(--cream);
+    font-family:"Noto Sans TC",sans-serif;font-size:14px;letter-spacing:.08em;backdrop-filter:blur(6px);white-space:nowrap;
+  }
+  .controls button:active{background:rgba(183,121,31,.5)}
+  .hint{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:15;white-space:nowrap;
+    font-family:"Noto Sans TC",sans-serif;font-size:12.5px;letter-spacing:.12em;color:rgba(250,245,234,.45);
+    transition:opacity 1s;pointer-events:none}
+  body.idle .hint{opacity:0}
+
+  /* ---------- overlays ---------- */
+  .overlay{position:fixed;inset:0;z-index:30;background:rgba(5,18,17,.96);display:none;overflow:auto;
+    padding:28px 22px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .overlay.open{display:block}
+  .overlay h2{font-size:clamp(20px,3.4vmin,30px);font-weight:700;letter-spacing:.1em;color:var(--gold-l);margin-bottom:18px;text-align:center}
+  .overlay .close{position:sticky;top:0;float:right;min-width:44px;min-height:44px;border-radius:999px;cursor:pointer;
+    background:transparent;border:1px solid rgba(227,185,89,.5);color:var(--cream);font-size:16px;font-family:"Noto Sans TC",sans-serif;padding:8px 16px}
+  #overviewGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;max-width:1180px;margin:0 auto}
+  .thumb{min-height:122px;border:1px solid rgba(227,185,89,.35);border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;
+    background:linear-gradient(160deg,#17403c,var(--bg2));color:var(--cream);display:flex;flex-direction:column;gap:5px;overflow:hidden}
+  .thumb.current{border-color:var(--gold-l);box-shadow:0 0 0 1px var(--gold-l)}
+  .thumb .t-meta{font-family:"Noto Sans TC",sans-serif;font-size:11px;letter-spacing:.14em;color:var(--gold-l)}
+  .thumb .t-text{font-size:14px;font-weight:600;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .notes-body{max-width:760px;margin:0 auto;font-family:"Noto Sans TC",sans-serif;font-size:16.5px;line-height:2;color:var(--cream)}
+  .notes-body h3{font-family:"Noto Serif TC",serif;color:var(--gold-l);font-size:20px;margin:22px 0 4px;letter-spacing:.06em}
+  .notes-body .dim{color:var(--cream-dim);font-size:14.5px}
+  #blackout{position:fixed;inset:0;background:#000;z-index:40;display:none;cursor:pointer}
+  #blackout.open{display:block}
+
+  @media (max-width:560px){
+    .slide{padding:10vmin 6vw 16vmin}
+    .bethlehem-star{width:18vmin;height:18vmin;right:6vmin}
+    .hint{display:none}
+    #overviewGrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+    .controls{gap:5px;max-width:96vw}
+    .controls button{padding:8px 9px;font-size:13px;letter-spacing:0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .slide{transition:none;transform:none}
+    .stars i{animation:none}
+  }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <canvas id="meteors" aria-hidden="true"></canvas>
+
+  <svg class="bethlehem-star" viewBox="0 0 100 100" aria-hidden="true">
+    <defs>
+      <radialGradient id="starCore" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff6d8"/><stop offset="45%" stop-color="#e3b959"/><stop offset="100%" stop-color="#b7791f" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="16" fill="url(#starCore)"/>
+    <path d="M50 2 L54.5 42 L98 50 L54.5 58 L50 98 L45.5 58 L2 50 L45.5 42 Z" fill="#f3d27a"/>
+    <path d="M50 18 L52.6 45 L82 50 L52.6 55 L50 82 L47.4 55 L18 50 L47.4 45 Z" fill="#fff3cf"/>
+    <path d="M50 58 L51.6 100 L48.4 100 Z" fill="#e3b959" opacity=".55"/>
+  </svg>
+
+  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 150 Q 260 70 540 130 T 1080 120 T 1440 140 L1440 260 L0 260 Z" fill="#0a201e" opacity=".75"/>
+    <path d="M0 205 Q 320 140 700 190 T 1440 185 L1440 260 L0 260 Z" fill="#061716"/>
+    <g fill="#f3d27a" opacity=".8">
+      <rect x="238" y="196" width="4" height="5"/><rect x="292" y="188" width="4" height="5"/>
+      <rect x="640" y="198" width="4" height="5"/><rect x="706" y="192" width="4" height="5"/>
+      <rect x="1048" y="190" width="4" height="5"/><rect x="1116" y="198" width="4" height="5"/>
+    </g>
+  </svg>
+
+  <div id="progress"></div>
+  <div class="hint">← → 轉版　·　O 總覽　·　N 備註　·　B 黑屏　·　F 全螢幕</div>
+
+  <main id="deck" aria-live="polite"></main>
+
+  <div class="controls" id="controls">
+    <button type="button" id="btnPrev" aria-label="上一版">‹ 上一版</button>
+    <button type="button" id="btnOverview">總覽</button>
+    <button type="button" id="btnNotes">備註</button>
+    <button type="button" id="btnBlack">黑屏</button>
+    <button type="button" id="btnNext" aria-label="下一版">下一版 ›</button>
+  </div>
+
+  <footer class="chrome">
+    <div class="song-name" id="songName"></div>
+    <div class="meta"><span class="section" id="sectionName"></span><br><span id="pageNo"></span></div>
+  </footer>
+
+  <section class="overlay" id="overview" aria-label="總覽">
+    <button type="button" class="close" data-close="overview">關閉 ✕</button>
+    <h2>總覽</h2>
+    <div id="overviewGrid"></div>
+  </section>
+
+  <section class="overlay" id="notes" aria-label="講者備註">
+    <button type="button" class="close" data-close="notes">關閉 ✕</button>
+    <h2>講者備註 — 唱嘅次序</h2>
+    <div class="notes-body">
+      <h3>第一首《聽阿！天使高聲唱》</h3>
+      <p>歌名版 → 英文 Verse 前四行「Hark! The herald angels sing……God and sinners reconciled」→ 英文後四行「Joyful all ye nations rise……Christ is born in Bethlehem」→ 英文副歌兩行「Hark! The herald angels sing／Glory to the new-born king」→ 中文「聽阿！天使高聲唱：「榮耀歸與新生王；地上平安人蒙恩，神人和好再相親！」」→「興起！地上大小邦……」→ 最後兩行「樂與天使同宣告……聽阿！天使高聲唱……」重複一次作結。</p>
+      <h3>第二首《Joy to the World／普世歡騰》</h3>
+      <p>英文先唱：Verse 1（前四行）→ 重複三行「And Heaven and nature sing……」→ Verse 2（前四行）→ 重複三行「Repeat the sounding joy……」；跟住中文：第一段（前三行）→「諸天萬物歌唱」重複三行 → 第二段（前三行）→「響應歌聲嘹亮」重複三行。</p>
+      <h3>第三首《唯一聖誕主角》</h3>
+      <p>玻璃海樂團，曲、詞：方文聰。次序：Verse → Verse → Chorus → Verse → Chorus → Chorus → Chorus → 尾聲兩行「耶穌多麼愛我，耶穌是神，唯一，聖誕主角。」唱兩次作結。</p>
+      <p class="dim" style="margin-top:26px">操作：左右掣／撳畫面／滑動轉版；O 總覽、N 備註、B 黑屏（禱告或轉場用）、F 全螢幕、Esc 關閉。</p>
+    </div>
+  </section>
+
+  <div id="blackout" aria-label="黑屏，撳一下還原"></div>
+
+<script>
+(function(){
+  "use strict";
+  var SONGS = [
+    { name:"聽阿！天使高聲唱", slides:[
+      { type:"title", section:"歌名", no:"第一首",
+        main:"聽阿！天使高聲唱", sub:"Hark! The Herald Angels Sing", subEn:true },
+      { section:"英文 Verse", en:true, lines:[
+        "Hark! The herald angels sing",
+        "\"Glory to the new-born king",
+        "Peace on earth and mercy mild",
+        "God and sinners reconciled\""]},
+      { section:"英文 Verse", en:true, lines:[
+        "Joyful all ye nations rise",
+        "Join the triumph of the skies",
+        "With angelic host proclaim",
+        "\"Christ is born in Bethlehem\""]},
+      { section:"英文副歌", en:true, lines:[
+        "Hark! The herald angels sing",
+        "\"Glory to the new-born king\""]},
+      { section:"主歌", lines:[
+        "聽阿！天使高聲唱：",
+        "「榮耀歸與新生王；",
+        "地上平安人蒙恩，",
+        "神人和好再相親！」"]},
+      { section:"主歌", lines:[
+        "興起！地上大小邦，響應諸天共頌揚，",
+        "樂與天使同宣告：「基督生於伯利恆；」",
+        "聽阿！天使高聲唱：「榮耀歸與新生王」"]},
+      { section:"重複", lines:[
+        "樂與天使同宣告：「基督生於伯利恆；」",
+        "聽阿！天使高聲唱：「榮耀歸與新生王」"]}
+    ]},
+    { name:"Joy to the World／普世歡騰", slides:[
+      { type:"title", section:"歌名", no:"第二首",
+        main:"Joy to the World", mainEn:true, sub:"普世歡騰" },
+      { section:"Verse 1", en:true, lines:[
+        "Joy to the world, the Lord is come",
+        "Let earth receive her King",
+        "Let every heart prepare Him room",
+        "And Heaven and nature sing"]},
+      { section:"Verse 1 · 重複", en:true, lines:[
+        "And Heaven and nature sing",
+        "And Heaven and nature sing",
+        "And Heaven, and Heaven, and nature sing"]},
+      { section:"Verse 2", en:true, lines:[
+        "Joy to the World, the Savior reigns!",
+        "Let men their songs employ",
+        "While fields and floods, rocks, hills and plains",
+        "Repeat the sounding joy"]},
+      { section:"Verse 2 · 重複", en:true, lines:[
+        "Repeat the sounding joy",
+        "Repeat the sounding joy",
+        "Repeat, repeat, the sounding joy"]},
+      { section:"中文 · 第一段", lines:[
+        "普世歡騰！救主下降：",
+        "大地接她君王；",
+        "惟願眾心預備地方，"]},
+      { section:"中文 · 第一段重複", lines:[
+        "諸天萬物歌唱，",
+        "諸天萬物歌唱，",
+        "諸天，諸天萬物歌唱。"]},
+      { section:"中文 · 第二段", lines:[
+        "普世歡騰！主治萬方：",
+        "民眾首當歌唱；",
+        "沃野洪濤，山石，平原，"]},
+      { section:"中文 · 第二段重複", lines:[
+        "響應歌聲嘹亮，",
+        "響應歌聲嘹亮，",
+        "響應，響應歌聲嘹亮。"]}
+    ]},
+    { name:"唯一聖誕主角", slides:[
+      { type:"title", section:"歌名", no:"第三首",
+        main:"唯一聖誕主角", credit:["玻璃海樂團","曲、詞：方文聰"] },
+      { section:"Verse", lines:[
+        "聖誕夜，有位君王，誕生於，伯利恆，",
+        "聖誕夜，天上的神，降生，尋找你我。"]},
+      { section:"Verse", lines:[
+        "聖誕夜，有位君王，誕生於，伯利恆，",
+        "聖誕夜，天上的神，降生，尋找你我。"]},
+      { section:"Chorus", lines:[
+        "耶穌高天降世，耶穌活著，",
+        "眾天使，同聲唱，",
+        "耶穌多麼愛我，耶穌是神，",
+        "唯一，聖誕主角。"]},
+      { section:"Verse", lines:[
+        "聖誕夜，有位君王，誕生於，伯利恆，",
+        "聖誕夜，天上的神，降生，尋找你我。"]},
+      { section:"Chorus", lines:[
+        "耶穌高天降世，耶穌活著，",
+        "眾天使，同聲唱，",
+        "耶穌多麼愛我，耶穌是神，",
+        "唯一，聖誕主角。"]},
+      { section:"Chorus", lines:[
+        "耶穌高天降世，耶穌活著，",
+        "眾天使，同聲唱，",
+        "耶穌多麼愛我，耶穌是神，",
+        "唯一，聖誕主角。"]},
+      { section:"Chorus", lines:[
+        "耶穌高天降世，耶穌活著，",
+        "眾天使，同聲唱，",
+        "耶穌多麼愛我，耶穌是神，",
+        "唯一，聖誕主角。"]},
+      { section:"尾聲", lines:[
+        "耶穌多麼愛我，耶穌是神，",
+        "唯一，聖誕主角。"]},
+      { section:"尾聲 · 重複", lines:[
+        "耶穌多麼愛我，耶穌是神，",
+        "唯一，聖誕主角。"]}
+    ]}
+  ];
+
+  var flat = [];
+  SONGS.forEach(function(song, si){
+    song.slides.forEach(function(s){ flat.push({song:song.name, songIndex:si, slide:s}); });
+  });
+
+  var deck = document.getElementById("deck");
+  var slideEls = flat.map(function(item){
+    var s = item.slide, el = document.createElement("section");
+    el.className = "slide";
+    if (s.type === "title") {
+      var html = '<div class="song-no">' + s.no + "</div><hr class=\"rule\">";
+      html += '<h1 class="title-main' + (s.mainEn ? " en" : "") + '">' + s.main + "</h1>";
+      if (s.sub) html += '<hr class="rule"><div class="title-sub' + (s.subEn ? " en" : "") + '">' + s.sub + "</div>";
+      if (s.credit) html += '<hr class="rule"><div class="credit"><b>' + s.credit[0] + "</b><br>" + s.credit[1] + "</div>";
+      el.innerHTML = html;
+    } else {
+      var cls = "lyrics" + (s.en ? " en" : "") + (s.lines.length <= 2 ? " two" : "");
+      el.innerHTML = '<div class="' + cls + '">' +
+        s.lines.map(function(l){ return "<p>" + l + "</p>"; }).join("") + "</div>";
+    }
+    deck.appendChild(el);
+    return el;
+  });
+
+  var cur = 0;
+  var songNameEl = document.getElementById("songName");
+  var sectionEl = document.getElementById("sectionName");
+  var pageEl = document.getElementById("pageNo");
+  var progressEl = document.getElementById("progress");
+
+  function show(i){
+    cur = Math.max(0, Math.min(flat.length - 1, i));
+    slideEls.forEach(function(el, j){ el.classList.toggle("active", j === cur); });
+    var item = flat[cur];
+    songNameEl.innerHTML = "<b>" + ["第一首","第二首","第三首"][item.songIndex] + "</b>　" + item.song;
+    sectionEl.textContent = item.slide.section;
+    pageEl.textContent = (cur + 1) + " / " + flat.length;
+    progressEl.style.width = ((cur + 1) / flat.length * 100) + "%";
+    document.querySelectorAll(".thumb").forEach(function(t, j){
+      t.classList.toggle("current", j === cur);
+    });
+  }
+  function next(){ show(cur + 1); }
+  function prev(){ show(cur - 1); }
+
+  /* overview */
+  var grid = document.getElementById("overviewGrid");
+  flat.forEach(function(item, i){
+    var s = item.slide, b = document.createElement("button");
+    b.type = "button"; b.className = "thumb";
+    var text = s.type === "title" ? s.main + (s.sub ? "／" + s.sub : "") : s.lines.join(" ");
+    b.innerHTML = '<span class="t-meta">' + (i + 1) + " · " + item.song + " · " + s.section +
+      '</span><span class="t-text">' + text + "</span>";
+    b.addEventListener("click", function(){ show(i); toggleOverlay("overview", false); });
+    grid.appendChild(b);
+  });
+
+  function toggleOverlay(id, force){
+    var el = document.getElementById(id);
+    var open = typeof force === "boolean" ? force : !el.classList.contains("open");
+    el.classList.toggle("open", open);
+    return open;
+  }
+  function anyOverlayOpen(){
+    return document.querySelector(".overlay.open") !== null;
+  }
+  document.querySelectorAll("[data-close]").forEach(function(b){
+    b.addEventListener("click", function(){ toggleOverlay(b.getAttribute("data-close"), false); });
+  });
+
+  var blackout = document.getElementById("blackout");
+  function toggleBlack(force){
+    var open = typeof force === "boolean" ? force : !blackout.classList.contains("open");
+    blackout.classList.toggle("open", open);
+  }
+  blackout.addEventListener("click", function(){ toggleBlack(false); });
+
+  /* controls */
+  function bind(id, fn){
+    document.getElementById(id).addEventListener("click", function(e){ e.stopPropagation(); fn(); });
+  }
+  bind("btnPrev", prev);
+  bind("btnNext", next);
+  bind("btnOverview", function(){ toggleOverlay("overview"); });
+  bind("btnNotes", function(){ toggleOverlay("notes"); });
+  bind("btnBlack", function(){ toggleBlack(); });
+
+  /* click / tap on deck: left third = prev, rest = next */
+  deck.addEventListener("click", function(e){
+    if (anyOverlayOpen()) return;
+    if (e.clientX < window.innerWidth * 0.3) prev(); else next();
+  });
+
+  /* swipe */
+  var touchX = null, touchY = null;
+  document.addEventListener("touchstart", function(e){
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+  }, {passive:true});
+  document.addEventListener("touchend", function(e){
+    if (touchX === null || anyOverlayOpen() || blackout.classList.contains("open")) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) next(); else prev();
+    }
+    touchX = touchY = null;
+  }, {passive:true});
+
+  /* keyboard */
+  document.addEventListener("keydown", function(e){
+    var k = e.key;
+    if (blackout.classList.contains("open")) { toggleBlack(false); return; }
+    if (k === "Escape") {
+      document.querySelectorAll(".overlay.open").forEach(function(o){ o.classList.remove("open"); });
+      return;
+    }
+    if (anyOverlayOpen() && !/^[oOnN]$/.test(k)) return;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === " " || k === "PageDown") { e.preventDefault(); next(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "PageUp") { e.preventDefault(); prev(); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(flat.length - 1);
+    else if (k === "o" || k === "O") toggleOverlay("overview");
+    else if (k === "n" || k === "N") toggleOverlay("notes");
+    else if (k === "b" || k === "B") toggleBlack();
+    else if (k === "f" || k === "F") {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    }
+  });
+
+  /* show controls on mouse move, hide when idle */
+  var idleTimer = null;
+  function wake(){
+    document.body.classList.add("show-controls");
+    document.body.classList.remove("idle");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function(){
+      document.body.classList.remove("show-controls");
+      document.body.classList.add("idle");
+    }, 3200);
+  }
+  document.addEventListener("mousemove", wake);
+  document.addEventListener("touchstart", wake, {passive:true});
+  wake();
+
+  /* stars */
+  var starsEl = document.getElementById("stars");
+  for (var i = 0; i < 130; i++) {
+    var st = document.createElement("i");
+    var size = Math.random() * 2.2 + 0.8;
+    st.style.width = st.style.height = size + "px";
+    st.style.left = Math.random() * 100 + "%";
+    st.style.top = Math.random() * 72 + "%";
+    st.style.animationDelay = (Math.random() * 3.4) + "s";
+    st.style.opacity = 0.25 + Math.random() * 0.6;
+    starsEl.appendChild(st);
+  }
+
+  /* gentle snow */
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canvas = document.getElementById("snow"), ctx = canvas.getContext("2d");
+  var flakes = [];
+  function sizeCanvas(){
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  }
+  sizeCanvas();
+  window.addEventListener("resize", sizeCanvas);
+  for (var j = 0; j < 90; j++) {
+    flakes.push({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.4 + 0.8,
+      speed: Math.random() * 0.55 + 0.25,
+      drift: Math.random() * 0.6 - 0.3,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+  function drawSnow(t){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "rgba(250,245,234,.75)";
+    flakes.forEach(function(f){
+      f.y += f.speed;
+      f.x += f.drift + Math.sin(t / 1600 + f.phase) * 0.25;
+      if (f.y > canvas.height + 6) { f.y = -6; f.x = Math.random() * canvas.width; }
+      if (f.x > canvas.width + 6) f.x = -6;
+      if (f.x < -6) f.x = canvas.width + 6;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    });
+    requestAnimationFrame(drawSnow);
+  }
+  if (!reduced) requestAnimationFrame(drawSnow);
+
+  /* occasional shooting stars, behind the lyrics */
+  var mCanvas = document.getElementById("meteors"), mCtx = mCanvas.getContext("2d");
+  var meteors = [], meteorRaf = null, lastMeteorT = 0;
+  function sizeMeteorCanvas(){
+    mCanvas.width = window.innerWidth; mCanvas.height = window.innerHeight;
+  }
+  sizeMeteorCanvas();
+  window.addEventListener("resize", sizeMeteorCanvas);
+
+  function spawnMeteor(){
+    var w = mCanvas.width, h = mCanvas.height;
+    var dir = Math.random() < 0.5 ? -1 : 1;
+    var angle = (28 + Math.random() * 14) * Math.PI / 180;
+    var speed = Math.min(w, h) * (0.85 + Math.random() * 0.45);
+    meteors.push({
+      x: w * (0.18 + Math.random() * 0.64),
+      y: h * (0.04 + Math.random() * 0.34),
+      vx: Math.cos(angle) * speed * dir,
+      vy: Math.sin(angle) * speed,
+      len: Math.min(w, h) * (0.16 + Math.random() * 0.12),
+      born: performance.now(),
+      life: 950 + Math.random() * 550
+    });
+    if (!meteorRaf) {
+      lastMeteorT = performance.now();
+      meteorRaf = requestAnimationFrame(drawMeteors);
+    }
+  }
+  function drawMeteors(t){
+    var dt = Math.min(50, t - lastMeteorT) / 1000;
+    lastMeteorT = t;
+    mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+    meteors = meteors.filter(function(m){ return t - m.born < m.life; });
+    meteors.forEach(function(m){
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      var p = (t - m.born) / m.life;
+      var alpha = Math.sin(Math.PI * Math.min(1, p)) * 0.9;
+      var mag = Math.hypot(m.vx, m.vy);
+      var tx = m.x - (m.vx / mag) * m.len;
+      var ty = m.y - (m.vy / mag) * m.len;
+      var grad = mCtx.createLinearGradient(m.x, m.y, tx, ty);
+      grad.addColorStop(0, "rgba(255,246,216," + alpha + ")");
+      grad.addColorStop(0.35, "rgba(227,185,89," + (alpha * 0.55) + ")");
+      grad.addColorStop(1, "rgba(227,185,89,0)");
+      mCtx.strokeStyle = grad;
+      mCtx.lineWidth = 2.4;
+      mCtx.lineCap = "round";
+      mCtx.shadowColor = "rgba(227,185,89,.8)";
+      mCtx.shadowBlur = 10;
+      mCtx.beginPath();
+      mCtx.moveTo(m.x, m.y);
+      mCtx.lineTo(tx, ty);
+      mCtx.stroke();
+      mCtx.shadowBlur = 14;
+      mCtx.fillStyle = "rgba(255,250,230," + alpha + ")";
+      mCtx.beginPath();
+      mCtx.arc(m.x, m.y, 2.6, 0, Math.PI * 2);
+      mCtx.fill();
+      mCtx.shadowBlur = 0;
+    });
+    if (meteors.length) {
+      meteorRaf = requestAnimationFrame(drawMeteors);
+    } else {
+      meteorRaf = null;
+      mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height);
+    }
+  }
+  function scheduleMeteor(first){
+    if (reduced) return;
+    setTimeout(function(){
+      if (!document.hidden && !blackout.classList.contains("open")) spawnMeteor();
+      scheduleMeteor(false);
+    }, first ? 1600 : 3800 + Math.random() * 4600);
+  }
+  scheduleMeteor(true);
+
+  show(0);
+})();
+</script>
+</body>
+</html>
