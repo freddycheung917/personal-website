@@ -131,10 +131,6 @@
   .slide.song-2 .song-no{color:#d8b26a}
   .slide.song-2 .lyrics{max-width:84vw}
   .slide.song-2 .lyrics p{color:#fbf4e2;text-shadow:0 2px 24px rgba(16,0,3,.75)}
-  .slide.song-2 .kicker{display:flex;align-items:center;gap:2.6vmin;
-    font-family:"Noto Sans TC",sans-serif;font-size:clamp(12px,2.2vmin,22px);font-weight:500;
-    letter-spacing:.5em;color:#d8b26a;margin-bottom:3.6vmin;white-space:nowrap}
-  .slide.song-2 .kicker::before{content:"";width:7vmin;height:1px;background:#d8b26a;flex:none}
 
   /* song 3 — 伯利恆剪影 */
   .bg-blue{background:linear-gradient(180deg,#040b26 0%,#0a1c46 42%,#173364 72%,#24457e 100%)}
@@ -161,7 +157,6 @@
   @media (max-width:560px){
     .slide.song-2{padding-left:8vw;padding-right:6vw}
     .slide.song-2 .lyrics{max-width:88vw}
-    .slide.song-2 .kicker{letter-spacing:.28em;font-size:11.5px}
     .slide.song-3{padding-top:9vmin}
   }
   @media (max-width:560px){
@@ -503,8 +498,7 @@
       el.innerHTML = html;
     } else {
       var cls = "lyrics" + (s.en ? " en" : "") + (s.lines.length <= 2 ? " two" : "");
-      el.innerHTML = (item.songIndex === 1 ? '<div class="kicker">普世歡騰 · JOY TO THE WORLD</div>' : "") +
-        '<div class="' + cls + '">' +
+      el.innerHTML = '<div class="' + cls + '">' +
         s.lines.map(function(l){ return "<p>" + l + "</p>"; }).join("") + "</div>";
     }
     deck.appendChild(el);
