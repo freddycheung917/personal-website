@@ -184,7 +184,14 @@
     letter-spacing: .045em;
     text-shadow: 0 .25cqw 1.6cqw rgba(4,6,20,.75), 0 0 .8cqw rgba(4,6,20,.5);
   }
-  .lyrics .line { display: block; }
+  /* 長行（如主歌二）略縮字，確保一行過唔跳行 */
+  .lyrics.long { font-size: 3.95cqw; letter-spacing: .03em; }
+  .lyrics .line {
+    display: block;
+    width: fit-content;
+    margin-inline: auto;
+    white-space: nowrap;
+  }
   .slide.active .lyrics .line { animation: lineIn .55s cubic-bezier(.2,.75,.3,1) both; }
   .slide.active .lyrics .line:nth-child(1) { animation-delay: .03s; }
   .slide.active .lyrics .line:nth-child(2) { animation-delay: .10s; }
@@ -420,7 +427,7 @@
 
     <!-- 5 主歌二 女聲獨唱 -->
     <section class="slide" data-label="主歌二 · 女聲獨唱" data-en="VERSE 2 · FEMALE SOLO">
-      <p class="lyrics">
+      <p class="lyrics long">
         <span class="line">信心的旅程，總有風塵與阻礙，</span>
         <span class="line">但在主的帶領下，勇敢面對每一場挑戰。</span>
         <span class="line">祢的光明如晨星，驅散夜的黑暗，</span>
@@ -512,6 +519,22 @@
   var moonEl = document.getElementById('moon');
   var starEl = document.getElementById('morningStar');
   var sunEl = document.getElementById('sun');
+
+  /* 保底：任何一行闊過可用範圍就按比例縮細，永不跳行 */
+  function fitLyrics() {
+    document.querySelectorAll('.lyrics').forEach(function (el) {
+      el.style.fontSize = '';
+      var avail = stage.clientWidth * 0.84;
+      var max = 0;
+      el.querySelectorAll('.line').forEach(function (l) {
+        max = Math.max(max, l.getBoundingClientRect().width);
+      });
+      if (max > avail) {
+        var cur = parseFloat(window.getComputedStyle(el).fontSize);
+        el.style.fontSize = (cur * avail / max) + 'px';
+      }
+    });
+  }
 
   function render() {
     slides.forEach(function (s, i) { s.classList.toggle('active', i === idx); });
@@ -652,6 +675,11 @@
   }
 
   setTimeout(function () { hintEl.classList.add('faded'); }, 6000);
+  fitLyrics();
+  window.addEventListener('resize', fitLyrics);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(fitLyrics);
+  }
   render();
 })();
 </script>
