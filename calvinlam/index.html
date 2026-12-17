@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>感謝的心 崇拜歌 PPT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #05070f;
+    font-family: "Noto Sans TC", sans-serif;
+    overflow: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { min-height: 2.75rem; font-family: inherit; cursor: pointer; }
+
+  .viewport {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- 16:9 stage ---------- */
+  .stage {
+    position: relative;
+    width: min(100vw, calc(100dvh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    max-height: 100dvh;
+    overflow: hidden;
+    container-type: inline-size;
+    background: #0a1024;
+    color: #f6efe2;
+    isolation: isolate;
+    user-select: none;
+  }
+  @media (max-aspect-ratio: 16/9) {
+    .stage { width: 100vw; }
+  }
+
+  /* sky layers cross-fade as dawn progresses */
+  .sky {
+    position: absolute; inset: 0; z-index: 0;
+    transition: opacity 1.6s ease;
+  }
+  .sky-night {
+    background:
+      radial-gradient(120% 90% at 50% 115%, rgba(64,52,96,.55) 0%, rgba(64,52,96,0) 55%),
+      linear-gradient(180deg, #060a1c 0%, #0b1330 46%, #1a2148 78%, #2b2a52 100%);
+  }
+  .sky-dawn {
+    opacity: 0;
+    background:
+      radial-gradient(90% 70% at 50% 108%, rgba(255,176,92,.85) 0%, rgba(240,128,72,.45) 34%, rgba(240,128,72,0) 68%),
+      linear-gradient(180deg, #101a3e 0%, #27336a 38%, #6d4a6e 66%, #c46a4e 88%, #e8975a 100%);
+  }
+  .sky-morning {
+    opacity: 0;
+    background:
+      radial-gradient(85% 65% at 50% 104%, rgba(255,205,130,.95) 0%, rgba(255,170,95,.5) 36%, rgba(255,170,95,0) 70%),
+      linear-gradient(180deg, #1d2c5e 0%, #3d4f8f 34%, #9a6a7d 62%, #e08a5c 86%, #f4b06a 100%);
+  }
+
+  /* stars */
+  .stars { position: absolute; inset: 0; z-index: 1; transition: opacity 1.6s ease; }
+  .stars i {
+    position: absolute; border-radius: 50%;
+    background: #fff8e8;
+    animation: twinkle 3.4s ease-in-out infinite;
+  }
+  @keyframes twinkle { 0%,100% { opacity: .25; } 50% { opacity: .95; } }
+
+  /* morning star */
+  .morning-star {
+    position: absolute; z-index: 2;
+    left: 76%; top: 16%;
+    width: .55cqw; height: .55cqw; min-width: 4px; min-height: 4px;
+    border-radius: 50%;
+    background: #fff6dd;
+    box-shadow: 0 0 1.6cqw .5cqw rgba(255,238,196,.85), 0 0 4.5cqw 1.4cqw rgba(255,214,150,.35);
+    transition: opacity 1.6s ease;
+    animation: starPulse 4s ease-in-out infinite;
+  }
+  .morning-star::before, .morning-star::after {
+    content: ""; position: absolute; left: 50%; top: 50%;
+    background: linear-gradient(90deg, transparent, rgba(255,244,214,.8), transparent);
+    transform: translate(-50%,-50%);
+  }
+  .morning-star::before { width: 5.5cqw; height: 1px; }
+  .morning-star::after {
+    width: 1px; height: 5.5cqw;
+    background: linear-gradient(180deg, transparent, rgba(255,244,214,.8), transparent);
+  }
+  @keyframes starPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+  /* moon, fades as dawn comes */
+  .moon {
+    position: absolute; z-index: 2;
+    left: 15%; top: 11%;
+    width: 4.6cqw; height: 4.6cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 36%, #fdf6e0, #e9dcb8 62%, #cdbb8d);
+    box-shadow: 0 0 2.4cqw .6cqw rgba(250,238,200,.35);
+    transition: opacity 1.6s ease;
+  }
+  .moon::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background:
+      radial-gradient(circle at 64% 58%, rgba(160,140,95,.35) 0 9%, transparent 10%),
+      radial-gradient(circle at 42% 70%, rgba(160,140,95,.28) 0 7%, transparent 8%),
+      radial-gradient(circle at 70% 30%, rgba(160,140,95,.25) 0 6%, transparent 7%);
+  }
+
+  /* drifting clouds */
+  .cloud {
+    position: absolute; z-index: 3;
+    width: 34cqw; height: 5.5cqw;
+    border-radius: 50%;
+    background: radial-gradient(50% 100% at 50% 50%, rgba(230,222,240,.16), rgba(230,222,240,0) 70%);
+    filter: blur(.6cqw);
+    animation: drift linear infinite;
+    pointer-events: none;
+  }
+  .cloud.c1 { top: 12%; animation-duration: 95s; }
+  .cloud.c2 { top: 24%; width: 26cqw; animation-duration: 130s; animation-delay: -60s; }
+  .cloud.c3 { top: 6%;  width: 22cqw; animation-duration: 160s; animation-delay: -110s; }
+  @keyframes drift { from { left: -38cqw; } to { left: 104cqw; } }
+
+  /* rising sun glow */
+  .sun {
+    position: absolute; z-index: 2;
+    left: 50%; bottom: -16cqw;
+    width: 34cqw; height: 34cqw;
+    margin-left: -17cqw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,226,170,.95) 0%, rgba(255,190,110,.55) 34%, rgba(255,160,90,0) 68%);
+    transform: translateY(15cqw);
+    transition: transform 1.8s cubic-bezier(.22,.8,.3,1), opacity 1.6s ease;
+    opacity: .25;
+  }
+
+  /* light dust */
+  .dust { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  .dust i {
+    position: absolute; bottom: -2%;
+    border-radius: 50%;
+    background: rgba(255,222,170,.75);
+    animation: rise linear infinite;
+  }
+  @keyframes rise {
+    0% { transform: translateY(0) translateX(0); opacity: 0; }
+    12% { opacity: .8; }
+    85% { opacity: .5; }
+    100% { transform: translateY(-58cqh) translateX(2.5cqw); opacity: 0; }
+  }
+
+  /* hills silhouette */
+  .hills { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; width: 100%; display: block; }
+
+  /* ---------- slide content ---------- */
+  .slide {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6cqh 9cqw 13cqh;
+    opacity: 0; visibility: hidden;
+    transition: opacity .65s ease, visibility .65s;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+
+  .lyrics {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    font-size: 4.55cqw;
+    line-height: 1.62;
+    letter-spacing: .045em;
+    text-shadow: 0 .25cqw 1.6cqw rgba(4,6,20,.75), 0 0 .8cqw rgba(4,6,20,.5);
+  }
+  .lyrics .line { display: block; }
+  .slide.active .lyrics .line { animation: lineIn .55s cubic-bezier(.2,.75,.3,1) both; }
+  .slide.active .lyrics .line:nth-child(1) { animation-delay: .03s; }
+  .slide.active .lyrics .line:nth-child(2) { animation-delay: .10s; }
+  .slide.active .lyrics .line:nth-child(3) { animation-delay: .17s; }
+  .slide.active .lyrics .line:nth-child(4) { animation-delay: .24s; }
+  @keyframes lineIn {
+    from { opacity: 0; transform: translateY(1.6cqh); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* title slide */
+  .title-kicker {
+    font-size: 1.55cqw; letter-spacing: .62em; text-indent: .62em;
+    color: #f2cf9a; font-weight: 500;
+    margin-bottom: 3.2cqh;
+  }
+  .song-title {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 900;
+    font-size: 9.5cqw;
+    letter-spacing: .14em; text-indent: .14em;
+    line-height: 1.25;
+    text-shadow: 0 .4cqw 2.4cqw rgba(4,6,20,.8);
+  }
+  .title-rule {
+    width: 16cqw; height: 2px; margin: 4.2cqh auto 3.6cqh;
+    background: linear-gradient(90deg, transparent, #e9b96f, transparent);
+    transform-origin: center;
+  }
+  .slide.active .title-rule { animation: ruleIn 1.2s .35s cubic-bezier(.2,.75,.3,1) both; }
+  @keyframes ruleIn { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+  .title-sub {
+    font-family: "Noto Serif TC", serif;
+    font-size: 2.3cqw; letter-spacing: .3em; text-indent: .3em;
+    color: #efe3cb;
+    text-shadow: 0 .2cqw 1.2cqw rgba(4,6,20,.8);
+  }
+  .slide.active .title-kicker { animation: lineIn .55s .03s both; }
+  .slide.active .song-title { animation: lineIn .7s .1s both; }
+  .slide.active .title-sub { animation: lineIn .55s .32s both; }
+
+  /* ---------- chrome: label, page, progress, nav ---------- */
+  .section-label {
+    position: absolute; z-index: 8;
+    top: 4.6cqh; left: 5cqw;
+    font-size: 1.5cqw; font-weight: 700;
+    letter-spacing: .34em;
+    color: #f2cf9a;
+    text-shadow: 0 .15cqw .9cqw rgba(4,6,20,.85);
+    transition: opacity .4s ease;
+  }
+  .section-label .en {
+    display: block; margin-top: .8cqh;
+    font-size: 1.05cqw; font-weight: 500;
+    letter-spacing: .3em; color: rgba(246,239,226,.62);
+  }
+  .page-num {
+    position: absolute; z-index: 8;
+    top: 4.6cqh; right: 5cqw;
+    font-size: 1.5cqw; font-weight: 500;
+    letter-spacing: .22em;
+    color: rgba(246,239,226,.78);
+    text-shadow: 0 .15cqw .9cqw rgba(4,6,20,.85);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress {
+    position: absolute; z-index: 8;
+    left: 0; bottom: 0; height: 3px; width: 100%;
+    background: rgba(246,239,226,.14);
+  }
+  .progress i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, #c98a4b, #f2cf9a);
+    transition: width .6s ease;
+  }
+
+  .nav-btn {
+    position: absolute; z-index: 9;
+    bottom: 3.4cqh;
+    width: 5.2cqw; height: 5.2cqw;
+    min-width: 44px; min-height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(246,239,226,.35);
+    background: rgba(10,14,34,.42);
+    color: #f6efe2;
+    font-size: 2cqw; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    opacity: .55;
+    transition: opacity .25s ease, background .25s ease;
+    backdrop-filter: blur(4px);
+  }
+  .nav-btn:hover, .nav-btn:focus-visible { opacity: 1; background: rgba(20,26,58,.65); }
+  .nav-btn:disabled { opacity: .18; cursor: default; }
+  #prevBtn { left: 3.2cqw; }
+  #nextBtn { right: 3.2cqw; }
+
+  .hint {
+    position: absolute; z-index: 8;
+    bottom: 4.4cqh; left: 50%; transform: translateX(-50%);
+    font-size: 1.15cqw; letter-spacing: .18em;
+    color: rgba(246,239,226,.5);
+    white-space: nowrap;
+    transition: opacity 1s ease;
+    pointer-events: none;
+  }
+  .hint.faded { opacity: 0; }
+
+  /* ---------- overlays: overview / notes / blackout ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(4,6,16,.94);
+    display: none;
+    padding: 5vmin;
+    overflow-y: auto;
+    color: #f6efe2;
+  }
+  .overlay.open { display: block; }
+  .overlay h2 {
+    font-family: "Noto Serif TC", serif;
+    font-size: clamp(20px, 3.4vmin, 30px);
+    letter-spacing: .2em; margin-bottom: 3.5vmin;
+    color: #f2cf9a;
+  }
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+  }
+  .thumb {
+    text-align: left;
+    border: 1px solid rgba(246,239,226,.22);
+    border-radius: 10px;
+    padding: 16px 18px;
+    background: linear-gradient(180deg, #131c42, #2b2a52);
+    color: #f6efe2;
+    min-height: 44px;
+  }
+  .thumb:hover, .thumb:focus-visible { border-color: #e9b96f; }
+  .thumb.current { border-color: #e9b96f; box-shadow: 0 0 0 1px #e9b96f inset; }
+  .thumb .t-label { font-size: 12px; letter-spacing: .3em; color: #f2cf9a; margin-bottom: 8px; }
+  .thumb .t-lines {
+    font-family: "Noto Serif TC", serif;
+    font-size: 15px; line-height: 1.65; font-weight: 600;
+  }
+  .notes-list { list-style: none; max-width: 760px; }
+  .notes-list li {
+    display: flex; gap: 18px; align-items: baseline;
+    padding: 14px 4px;
+    border-bottom: 1px solid rgba(246,239,226,.14);
+    font-size: clamp(15px, 2.2vmin, 19px);
+  }
+  .notes-list .n-step { color: #f2cf9a; font-weight: 700; letter-spacing: .15em; white-space: nowrap; }
+  .notes-list .n-first { font-family: "Noto Serif TC", serif; color: rgba(246,239,226,.85); }
+  .overlay .keys {
+    margin-top: 4vmin; font-size: 14px; line-height: 2;
+    color: rgba(246,239,226,.65); letter-spacing: .06em;
+  }
+  .close-btn {
+    position: absolute; top: 3vmin; right: 4vmin;
+    width: 48px; height: 48px; border-radius: 50%;
+    border: 1px solid rgba(246,239,226,.35);
+    background: transparent; color: #f6efe2; font-size: 20px;
+  }
+  #blackout { background: #000; padding: 0; cursor: pointer; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stars i, .cloud, .dust i, .morning-star { animation: none; }
+    .slide.active .lyrics .line,
+    .slide.active .title-kicker, .slide.active .song-title,
+    .slide.active .title-sub, .slide.active .title-rule { animation: none; }
+    .sky, .sun, .stars, .moon, .morning-star { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="viewport">
+  <main class="stage" id="stage" aria-label="感謝的心 崇拜歌 PPT">
+    <div class="sky sky-night"></div>
+    <div class="sky sky-dawn" id="skyDawn"></div>
+    <div class="sky sky-morning" id="skyMorning"></div>
+    <div class="stars" id="stars"></div>
+    <div class="moon" id="moon"></div>
+    <div class="morning-star" id="morningStar"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="sun" id="sun"></div>
+    <div class="dust" id="dust"></div>
+
+    <svg class="hills" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,150 C220,90 380,130 560,105 C760,78 900,120 1100,92 C1300,65 1450,105 1600,80 L1600,260 L0,260 Z" fill="#141a38" opacity=".72"/>
+      <path d="M0,205 C260,150 460,190 700,168 C940,146 1120,185 1330,160 C1450,146 1540,165 1600,155 L1600,260 L0,260 Z" fill="#0a0f28" opacity=".92"/>
+      <path d="M0,242 C320,205 640,232 960,218 C1220,207 1420,228 1600,214 L1600,260 L0,260 Z" fill="#05081a"/>
+    </svg>
+
+    <!-- 1 標題 -->
+    <section class="slide" data-label="標題" data-en="TITLE">
+      <div class="title-kicker">歲末感恩 · 迎接新年</div>
+      <h1 class="song-title">感謝的心</h1>
+      <div class="title-rule"></div>
+      <div class="title-sub">以感恩的心，迎接新的曙光</div>
+    </section>
+
+    <!-- 2 主歌一 -->
+    <section class="slide" data-label="主歌一" data-en="VERSE 1">
+      <p class="lyrics">
+        <span class="line">在歲末的日子裏，心中充滿感激，</span>
+        <span class="line">回首過去的一年，神的恩典無窮無盡。</span>
+        <span class="line">經歷高低起伏，有笑聲也有泪，</span>
+        <span class="line">但主的手始終牽著我，帶我走每一步。</span>
+      </p>
+    </section>
+
+    <!-- 3 副歌 (上) -->
+    <section class="slide" data-label="副歌" data-en="CHORUS">
+      <p class="lyrics">
+        <span class="line">感謝主，祢的愛不變，</span>
+        <span class="line">在每個瞬間，都是祢的眷顧。</span>
+        <span class="line">無論喜樂或憂傷，祢都在我身邊，</span>
+        <span class="line">新的一年，祈求祢的引領。</span>
+      </p>
+    </section>
+
+    <!-- 4 副歌 (下) -->
+    <section class="slide" data-label="副歌" data-en="CHORUS">
+      <p class="lyrics">
+        <span class="line">讓我們，一起來歌唱，</span>
+        <span class="line">以感恩的心，迎接新的曙光。</span>
+        <span class="line">無論喜樂或憂傷，祢都在我身邊，</span>
+        <span class="line">新的一年，祈求祢的引領。</span>
+      </p>
+    </section>
+
+    <!-- 5 主歌二 女聲獨唱 -->
+    <section class="slide" data-label="主歌二 · 女聲獨唱" data-en="VERSE 2 · FEMALE SOLO">
+      <p class="lyrics">
+        <span class="line">信心的旅程，總有風塵與阻礙，</span>
+        <span class="line">但在主的帶領下，勇敢面對每一場挑戰。</span>
+        <span class="line">祢的光明如晨星，驅散夜的黑暗，</span>
+        <span class="line">在祢的懷抱中，我感受到前所未有的平安。</span>
+      </p>
+    </section>
+
+    <!-- 6 副歌 (上) 重唱 -->
+    <section class="slide" data-label="副歌" data-en="CHORUS">
+      <p class="lyrics">
+        <span class="line">感謝主，祢的愛不變，</span>
+        <span class="line">在每個瞬間，都是祢的眷顧。</span>
+        <span class="line">無論喜樂或憂傷，祢都在我身邊，</span>
+        <span class="line">新的一年，祈求祢的引領。</span>
+      </p>
+    </section>
+
+    <!-- 7 副歌 (下) 重唱 -->
+    <section class="slide" data-label="副歌" data-en="CHORUS">
+      <p class="lyrics">
+        <span class="line">讓我們，一起來歌唱，</span>
+        <span class="line">以感恩的心，迎接新的曙光。</span>
+        <span class="line">無論喜樂或憂傷，祢都在我身邊，</span>
+        <span class="line">新的一年，祈求祢的引領。</span>
+      </p>
+    </section>
+
+    <div class="section-label" id="sectionLabel"></div>
+    <div class="page-num" id="pageNum"></div>
+    <button class="nav-btn" id="prevBtn" aria-label="上一頁">‹</button>
+    <button class="nav-btn" id="nextBtn" aria-label="下一頁">›</button>
+    <div class="hint" id="hint">← → 翻頁 · O 總覽 · N 備註 · B 黑屏 · F 全螢幕</div>
+    <div class="progress"><i id="progressBar"></i></div>
+  </main>
+</div>
+
+<!-- 總覽 -->
+<div class="overlay" id="overview" role="dialog" aria-label="投影片總覽">
+  <button class="close-btn" data-close aria-label="關閉">✕</button>
+  <h2>總覽</h2>
+  <div class="overview-grid" id="overviewGrid"></div>
+</div>
+
+<!-- 講者備註 -->
+<div class="overlay" id="notes" role="dialog" aria-label="講者備註">
+  <button class="close-btn" data-close aria-label="關閉">✕</button>
+  <h2>演唱次序</h2>
+  <ol class="notes-list">
+    <li><span class="n-step">主歌一</span><span class="n-first">在歲末的日子裏，心中充滿感激……</span></li>
+    <li><span class="n-step">副歌</span><span class="n-first">感謝主，祢的愛不變……（8 行，分兩頁）</span></li>
+    <li><span class="n-step">主歌二</span><span class="n-first">女聲獨唱 — 信心的旅程，總有風塵與阻礙……</span></li>
+    <li><span class="n-step">副歌</span><span class="n-first">感謝主，祢的愛不變……（重唱，8 行，分兩頁）</span></li>
+  </ol>
+  <p class="keys">
+    操作：← → / 空格 / 點擊畫面左右 / 左右掃 — 翻頁<br>
+    O — 總覽　·　N — 講者備註　·　B — 黑屏　·　F — 全螢幕　·　Esc — 關閉
+  </p>
+</div>
+
+<div class="overlay" id="blackout" aria-label="黑屏，點擊返回"></div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+
+  var labelEl = document.getElementById('sectionLabel');
+  var pageEl = document.getElementById('pageNum');
+  var barEl = document.getElementById('progressBar');
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var hintEl = document.getElementById('hint');
+  var stage = document.getElementById('stage');
+
+  /* dawn progression per slide: [dawnSky, morningSky, stars, moon, morningStar, sunY(cqw), sunOpacity] */
+  var scenes = [
+    [0,   0,   1,    .9,  .55, 12,  .3],  /* 標題：歲末夜空 */
+    [0,   0,   1,    .9,  .4,  12,  .28],  /* 主歌一：回首夜裏 */
+    [.55, 0,   .55,  .45, .7,  8,   .6],  /* 副歌上：天邊微光 */
+    [.9,  .25, .3,   .2,  .85, 5,   .85 ],  /* 副歌下：迎接曙光 */
+    [.45, 0,   .7,   .5,  1,   8.5, .55 ],  /* 主歌二：晨星最亮 */
+    [.85, .55, .18,  .08, .6,  3,   .95],  /* 副歌重唱上：日出 */
+    [1,   1,   .05,  0,   .3,  0.5, 1  ]   /* 副歌重唱下：新曙光 */
+  ];
+  var skyDawn = document.getElementById('skyDawn');
+  var skyMorning = document.getElementById('skyMorning');
+  var starsEl = document.getElementById('stars');
+  var moonEl = document.getElementById('moon');
+  var starEl = document.getElementById('morningStar');
+  var sunEl = document.getElementById('sun');
+
+  function render() {
+    slides.forEach(function (s, i) { s.classList.toggle('active', i === idx); });
+    var s = slides[idx];
+    labelEl.innerHTML = s.dataset.label + '<span class="en">' + s.dataset.en + '</span>';
+    pageEl.textContent = (idx + 1) + ' / ' + total;
+    barEl.style.width = ((idx + 1) / total * 100) + '%';
+    prevBtn.disabled = idx === 0;
+    nextBtn.disabled = idx === total - 1;
+
+    var sc = scenes[idx];
+    skyDawn.style.opacity = sc[0];
+    skyMorning.style.opacity = sc[1];
+    starsEl.style.opacity = sc[2];
+    moonEl.style.opacity = sc[3];
+    starEl.style.opacity = sc[4];
+    sunEl.style.transform = 'translateY(' + sc[5] + 'cqw)';
+    sunEl.style.opacity = sc[6];
+
+    var thumbs = document.querySelectorAll('.thumb');
+    thumbs.forEach(function (t, i) { t.classList.toggle('current', i === idx); });
+  }
+  function go(n) { idx = Math.max(0, Math.min(total - 1, n)); render(); }
+  function next() { go(idx + 1); }
+  function prev() { go(idx - 1); }
+
+  prevBtn.addEventListener('click', function (e) { e.stopPropagation(); prev(); });
+  nextBtn.addEventListener('click', function (e) { e.stopPropagation(); next(); });
+
+  /* click left / right half */
+  stage.addEventListener('click', function (e) {
+    var r = stage.getBoundingClientRect();
+    if (e.clientX - r.left < r.width * 0.32) prev(); else next();
+  });
+
+  /* swipe */
+  var touchX = null, touchY = null;
+  stage.addEventListener('touchstart', function (e) {
+    touchX = e.changedTouches[0].clientX;
+    touchY = e.changedTouches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      if (dx < 0) next(); else prev();
+    }
+    touchX = touchY = null;
+  }, { passive: true });
+
+  /* overlays */
+  var overview = document.getElementById('overview');
+  var notes = document.getElementById('notes');
+  var blackout = document.getElementById('blackout');
+  function toggle(el) {
+    var open = el.classList.contains('open');
+    [overview, notes, blackout].forEach(function (o) { o.classList.remove('open'); });
+    if (!open) el.classList.add('open');
+  }
+  function closeAll() {
+    [overview, notes, blackout].forEach(function (o) { o.classList.remove('open'); });
+  }
+  document.querySelectorAll('[data-close]').forEach(function (b) {
+    b.addEventListener('click', closeAll);
+  });
+  blackout.addEventListener('click', closeAll);
+
+  /* build overview thumbnails */
+  var grid = document.getElementById('overviewGrid');
+  slides.forEach(function (s, i) {
+    var btn = document.createElement('button');
+    btn.className = 'thumb';
+    var lines;
+    if (i === 0) {
+      lines = '感謝的心';
+    } else {
+      lines = Array.prototype.map.call(s.querySelectorAll('.line'), function (l) {
+        return l.textContent;
+      }).join('<br>');
+    }
+    btn.innerHTML = '<div class="t-label">' + (i + 1) + ' · ' + s.dataset.label +
+      '</div><div class="t-lines">' + lines + '</div>';
+    btn.addEventListener('click', function () { go(i); closeAll(); });
+    grid.appendChild(btn);
+  });
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen();
+    } else if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (k === 'escape') { closeAll(); return; }
+    if (k === 'o') { toggle(overview); return; }
+    if (k === 'n') { toggle(notes); return; }
+    if (k === 'b') { toggle(blackout); return; }
+    if (k === 'f') { toggleFullscreen(); return; }
+    if (overview.classList.contains('open') || notes.classList.contains('open') ||
+        blackout.classList.contains('open')) return;
+    if (k === 'arrowright' || k === 'arrowdown' || k === ' ' || k === 'pagedown') {
+      e.preventDefault(); next();
+    } else if (k === 'arrowleft' || k === 'arrowup' || k === 'pageup') {
+      e.preventDefault(); prev();
+    } else if (k === 'home') { go(0); }
+    else if (k === 'end') { go(total - 1); }
+  });
+
+  /* stars */
+  var starBox = document.getElementById('stars');
+  for (var i = 0; i < 110; i++) {
+    var st = document.createElement('i');
+    var size = (Math.random() * 2 + 1).toFixed(1);
+    st.style.width = size + 'px';
+    st.style.height = size + 'px';
+    st.style.left = (Math.random() * 100) + '%';
+    st.style.top = (Math.pow(Math.random(), 1.4) * 68) + '%';
+    st.style.animationDelay = (Math.random() * 3.4) + 's';
+    st.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+    starBox.appendChild(st);
+  }
+
+  /* light dust */
+  var dustBox = document.getElementById('dust');
+  for (var j = 0; j < 26; j++) {
+    var d = document.createElement('i');
+    var ds = (Math.random() * 3 + 1.5).toFixed(1);
+    d.style.width = ds + 'px';
+    d.style.height = ds + 'px';
+    d.style.left = (Math.random() * 100) + '%';
+    d.style.animationDuration = (11 + Math.random() * 14) + 's';
+    d.style.animationDelay = (-Math.random() * 18) + 's';
+    dustBox.appendChild(d);
+  }
+
+  setTimeout(function () { hintEl.classList.add('faded'); }, 6000);
+  render();
+})();
+</script>
+</body>
+</html>
