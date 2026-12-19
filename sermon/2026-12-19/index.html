@@ -140,12 +140,11 @@
   .quote{ font-size:calc(4.5cqw * var(--fs,1)); font-weight:900; line-height:1.52; }
   .quote .hl{ color:var(--amber-soft); }
 
-  /* 「不要怕」短句 highlight：琥珀 marker，襯城市燈火，深色字遠睇都清楚 */
+  /* 「不要怕」短句 highlight：C 款底線光暈——白字，底下一條發光細線 */
   mark.dont-fear{
-    background:linear-gradient(180deg,#ffe7b8 0%, #f6c15c 55%, #eda93f 100%);
-    color:#211304; font-weight:900; text-shadow:none;
-    padding:.04em .18em; border-radius:.24em;
-    box-shadow:0 0 1.1cqw rgba(242,176,78,.45), inset 0 1px 0 rgba(255,255,255,.55);
+    color:#fff; font-weight:900; padding-bottom:.1em;
+    background:linear-gradient(90deg,transparent,rgba(255,183,71,.95),transparent) left bottom/100% .06em no-repeat;
+    text-shadow:0 0 .6em rgba(255,183,71,.75), 0 0 1.4em rgba(255,150,40,.45);
     -webkit-box-decoration-break:clone; box-decoration-break:clone;
     white-space:nowrap;
   }
