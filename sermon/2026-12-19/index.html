@@ -139,6 +139,16 @@
 
   .quote{ font-size:calc(4.5cqw * var(--fs,1)); font-weight:900; line-height:1.52; }
   .quote .hl{ color:var(--amber-soft); }
+
+  /* 「不要怕」短句 highlight：琥珀 marker，襯城市燈火，深色字遠睇都清楚 */
+  mark.dont-fear{
+    background:linear-gradient(180deg,#ffe7b8 0%, #f6c15c 55%, #eda93f 100%);
+    color:#211304; font-weight:900; text-shadow:none;
+    padding:.04em .18em; border-radius:.24em;
+    box-shadow:0 0 1.1cqw rgba(242,176,78,.45), inset 0 1px 0 rgba(255,255,255,.55);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+    white-space:nowrap;
+  }
   .cite{ font-family:var(--sans); font-size:calc(1.9cqw * var(--fs,1)); color:var(--dim); letter-spacing:.3em; margin-top:2.6cqw; }
 
   /* reading pages */
@@ -728,6 +738,35 @@ S.forEach(function(sl, i){
   grid.appendChild(c);
 });
 
+/* highlight every 「不要怕」 short phrase (incl. 不要害怕 / 不要懼怕 and the
+   Cantonese 唔好驚 / 唔使驚) wherever it appears in slide or overview text */
+function highlightDontFear(root){
+  var re = /「?(?:不要害怕|不要懼怕|不要怕|唔好驚|唔使驚)」?/g;
+  var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  var nodes = [];
+  while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(function(node){
+    var text = node.nodeValue;
+    re.lastIndex = 0;
+    if(!re.test(text)) return;
+    re.lastIndex = 0;
+    var frag = document.createDocumentFragment();
+    var last = 0, m;
+    while((m = re.exec(text)) !== null){
+      if(m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var mark = document.createElement('mark');
+      mark.className = 'dont-fear';
+      mark.textContent = m[0];
+      frag.appendChild(mark);
+      last = m.index + m[0].length;
+    }
+    if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  });
+}
+highlightDontFear(wrap);
+highlightDontFear(grid);
+
 
 /* auto-fit: if a slide's content is taller than its padded area, scale its
    type down (via --fs) just enough to fit — never clip, never cover the HUD */
@@ -769,7 +808,9 @@ function go(n){
   document.getElementById('hudSec').textContent = S[cur].sec;
   document.getElementById('hudPage').textContent = (cur+1) + ' / ' + S.length;
   document.getElementById('progress').style.width = ((cur+1)/S.length*100) + '%';
-  document.getElementById('noteText').textContent = S[cur].note || '';
+  var noteEl = document.getElementById('noteText');
+  noteEl.textContent = S[cur].note || '';
+  highlightDontFear(noteEl);
   document.getElementById('live').textContent = '第 ' + (cur+1) + ' 頁，共 ' + S.length + ' 頁：' + S[cur].label;
   try{ history.replaceState(null,'','#'+(cur+1)); }catch(e){}
 }
