@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>超過所求所想｜以弗所書 3:20</title>
+<meta name="description" content="講道簡報：以弗所書 3:20，祈禱，有甚麼用？">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Personal Hub">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:url" content="https://freddycheung.link/sermon/">
+<meta property="og:title" content="超過所求所想｜以弗所書 3:20">
+<meta property="og:description" content="講道簡報：以弗所書 3:20，祈禱，有甚麼用？">
+<meta property="og:image" content="https://freddycheung.link/assets/og/default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0E161D;--card:#16222B;--cream:#F3EFE7;--gold:#D4AA55;--teal:#5DB3AB;--dim:#7A8B99}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#070b0f;overflow:hidden;font-family:"Microsoft JhengHei","微軟正黑體","Noto Sans TC","PingFang TC",sans-serif;color:var(--cream);-webkit-font-smoothing:antialiased}
+#frame{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;flex:none;background:var(--bg);overflow:hidden;transform-origin:center center;user-select:none}
+/* ambient background */
+.glow{position:absolute;border-radius:50%;filter:blur(120px);opacity:.16;pointer-events:none}
+.glow.a{width:900px;height:900px;left:-200px;top:-300px;background:#D4AA55;animation:drift1 26s ease-in-out infinite alternate}
+.glow.b{width:800px;height:800px;right:-250px;bottom:-350px;background:#5DB3AB;opacity:.10;animation:drift2 32s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(260px,140px) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-240px,-120px) scale(1.2)}}
+#stars{position:absolute;inset:0;pointer-events:none}
+.star{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0;animation:tw 6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:translateY(0)}50%{opacity:.5;transform:translateY(-18px)}}
+#bar{position:absolute;left:0;top:0;height:6px;background:linear-gradient(90deg,var(--gold),#f0d58c);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1);z-index:30}
+/* slides */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1),visibility 0s .8s;transform:translateX(60px) scale(.985)}
+.slide.prev{transform:translateX(-60px) scale(.985)}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease .1s,transform .8s cubic-bezier(.2,.8,.2,1) .1s,visibility 0s}
+.label{position:absolute;left:60px;top:42px;font-size:44px;font-weight:700;color:var(--gold);letter-spacing:.02em;opacity:0;transform:translateX(-30px)}
+.label::after{content:"";display:block;height:4px;width:0;margin-top:10px;background:var(--gold);border-radius:2px;transition:width 1s ease .5s}
+.slide.active .label{opacity:1;transform:none;transition:all .8s cubic-bezier(.2,.8,.2,1) .25s}
+.slide.active .label::after{width:100%}
+.content{position:absolute;left:110px;right:110px;top:170px;bottom:170px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+h1{font-size:92px;line-height:1.15;font-weight:900;color:var(--cream);margin-bottom:14px;opacity:0;transform:translateY(34px)}
+.slide.active h1{opacity:1;transform:none;transition:all .8s cubic-bezier(.2,.8,.2,1) .3s}
+.card{background:var(--card);border-radius:28px;padding:26px 44px;font-size:58px;line-height:1.25;font-weight:500;color:var(--cream);opacity:0;transform:translateY(40px);border-left:8px solid transparent}
+.card.big{font-size:84px;font-weight:900;line-height:1.25;text-align:center;padding:44px 50px;border-left:none;background:linear-gradient(135deg,#1b2b36,#16222B);box-shadow:0 0 0 2px rgba(212,170,85,.35) inset}
+.plain{font-size:58px;line-height:1.3;color:var(--cream);opacity:0;transform:translateY(40px);padding:0 10px}
+.plain.big{font-size:84px;font-weight:900;text-align:center}
+.slide.active .card:not(.st),.slide.active .plain:not(.st){opacity:1;transform:none;transition:all .8s cubic-bezier(.2,.8,.2,1)}
+.slide.active .card:not(.st):nth-child(2),.slide.active .plain:not(.st):nth-child(2){transition-delay:.45s}
+.slide.active .card:not(.st):nth-child(3),.slide.active .plain:not(.st):nth-child(3){transition-delay:.6s}
+.slide.active .card:not(.st):nth-child(4),.slide.active .plain:not(.st):nth-child(4){transition-delay:.75s}
+.slide.active .st.on{opacity:1;transform:none;transition:all .75s cubic-bezier(.2,.8,.2,1)}
+.st.on.card{border-left-color:var(--gold)}
+.st.on.card.big{border-left-color:transparent}
+g{color:var(--gold);font-weight:900}
+t{color:var(--teal);font-weight:700}
+.dense .card{font-size:56px;padding:16px 40px}
+.dense .content{gap:16px}
+.dense h1{font-size:80px;margin-bottom:6px}
+.tight .card{font-size:56px}
+.dense .verse{padding:26px 54px}.dense .verse p{font-size:58px;line-height:1.3}.dense .vref{font-size:40px}
+/* verse */
+.verse{background:var(--card);border-radius:28px;padding:40px 60px;opacity:0;transform:scale(.97);position:relative}
+.verse::before{content:"";position:absolute;left:0;top:30px;bottom:30px;width:8px;background:var(--gold);border-radius:4px;transform:scaleY(0);transform-origin:top;transition:transform 1s ease .6s}
+.slide.active .verse{opacity:1;transform:none;transition:all .9s cubic-bezier(.2,.8,.2,1) .3s}
+.slide.active .verse::before{transform:scaleY(1)}
+.verse p{font-size:62px;line-height:1.38;font-weight:500;opacity:0;transform:translateY(22px)}
+.slide.active .verse p{opacity:1;transform:none;transition:all .7s ease}
+.slide.active .verse p:nth-child(1){transition-delay:.55s}.slide.active .verse p:nth-child(2){transition-delay:.85s}
+.slide.active .verse p:nth-child(3){transition-delay:1.15s}.slide.active .verse p:nth-child(4){transition-delay:1.45s}
+.slide.active .verse p:nth-child(5){transition-delay:1.75s}
+.verse g{animation:shine 3.2s ease-in-out 2s infinite}
+@keyframes shine{0%,100%{text-shadow:0 0 0 rgba(212,170,85,0)}50%{text-shadow:0 0 28px rgba(212,170,85,.7)}}
+.vref{font-size:44px;color:var(--gold);font-weight:700;margin-bottom:6px;opacity:0}
+.slide.active .vref{opacity:1;transition:opacity .8s ease .2s}
+/* cover */
+.cover .content{align-items:center;text-align:center;gap:20px}
+.cover h1{font-size:176px;letter-spacing:.06em;color:var(--cream);margin:0}
+.cover h1 span{display:inline-block;opacity:0;transform:translateY(60px);color:var(--cream)}
+.slide.active.cover h1 span{opacity:1;transform:none;transition:all .9s cubic-bezier(.2,.8,.2,1)}
+.cover .sub{font-size:60px;color:var(--gold);font-weight:700;opacity:0;transform:translateY(24px)}
+.cover .sub2{font-size:46px;color:var(--cream);opacity:0;transform:translateY(24px)}
+.slide.active.cover .sub{opacity:1;transform:none;transition:all .9s ease 1.3s}
+.slide.active.cover .sub2{opacity:1;transform:none;transition:all .9s ease 1.7s}
+.rule{width:0;height:5px;background:var(--gold);border-radius:3px;margin:10px 0}
+.slide.active.cover .rule{width:520px;transition:width 1.2s ease 1s}
+.hint{position:absolute;bottom:26px;width:100%;text-align:center;font-size:30px;color:var(--dim);opacity:0}
+.slide.active .hint{opacity:1;transition:opacity 1s ease 2.5s}
+
+.slide.pic .pbg{position:absolute;left:0;right:0;top:0;height:984px;background-size:cover;background-position:center;filter:blur(40px) brightness(.45);transform:scale(1.2)}
+.slide.pic .pimg{position:absolute;left:50%;top:0;height:984px;transform:translateX(-50%) scale(1.0);box-shadow:0 0 80px rgba(0,0,0,.6);transition:transform 9s ease-out}
+.slide.pic .pcap{position:absolute;bottom:130px;max-width:1100px;padding:18px 34px;font-size:56px;font-weight:700;line-height:1.3;color:#1a1a1a;background:#ffd84d;border:4px solid #1a1a1a;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.foot{margin-top:6px;padding:0 12px;font-size:44px;line-height:1.35;color:var(--cream);opacity:0;transform:translateY(20px)}
+.foot b{color:var(--gold);font-weight:700}.foot g{color:var(--gold);font-weight:900}
+.slide.active .foot{opacity:.95;transform:none;transition:all .9s cubic-bezier(.2,.8,.2,1) .9s}
+.slide.pic .pcap{opacity:0;transform:translateY(30px)}
+.slide.pic .pcap.l{left:90px}.slide.pic .pcap.r{right:90px}
+.slide.pic.active .pimg{transform:translateX(-50%) scale(1.035)}
+
+.vrow{display:flex;gap:30px;align-items:center;justify-content:space-between}
+.vsvg{flex:none;width:620px}.vsvg svg{width:620px;height:620px;overflow:visible}
+.vcol{flex:1;display:flex;flex-direction:column;gap:18px}
+.vcol .card{font-size:56px;padding:22px 34px}
+.vc{transform-box:fill-box;transform-origin:center;transform:scale(.3);opacity:0}
+.slide.active .vc{transform:none;opacity:1;transition:transform 1s cubic-bezier(.2,.8,.2,1) var(--d),opacity .8s ease var(--d)}
+.hl{opacity:0;transition:opacity .8s ease}.hl.on{opacity:1}
+.hl.k4.on .pulse{animation:vpulse 2.2s ease-in-out infinite}
+@keyframes vpulse{0%,100%{opacity:.75}50%{opacity:1}}
+.vt{font-family:inherit;font-weight:900;font-size:52px;text-anchor:middle;opacity:0}
+.slide.active .vt{opacity:1;transition:opacity .8s ease 1.6s}
+.cmx{width:100%;max-height:620px}
+g.st{opacity:0;transform:translateY(40px)}
+.dot{transform-box:fill-box;transform-origin:center;transform:scale(0)}
+.slide.active .dot{animation:pop .5s cubic-bezier(.3,1.7,.5,1) forwards;animation-delay:calc(1.1s + var(--i)*.3s)}
+@keyframes pop{to{transform:scale(1)}}
+.ring{transform-box:fill-box;transform-origin:center;animation:ringp 1.8s ease-out infinite}
+@keyframes ringp{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.7);opacity:0}}
+.flt{animation:flt 3.6s ease-in-out infinite alternate}
+@keyframes flt{to{transform:translateY(-14px)}}
+/* nav */
+#nav{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;padding:0 300px 0 60px;font-size:40px;color:var(--dim);z-index:20}
+#nav.hide{opacity:0}
+#nav span{flex:1;cursor:pointer;transition:color .5s,transform .5s;white-space:nowrap}
+#nav span:hover{color:var(--cream)}
+#nav span.on{color:var(--gold);font-weight:700;transform:translateY(-3px)}
+#pg{position:absolute;right:60px;bottom:26px;font-size:40px;color:var(--dim);z-index:21}
+#pg.hide{opacity:0}
+</style>
+</head>
+<body>
+<div id="frame"><div id="stage">
+  <div class="glow a"></div><div class="glow b"></div><div id="stars"></div>
+  <div id="bar"></div>
+  <div id="deck"></div>
+  <div id="nav"></div><div id="pg"></div>
+</div></div>
+<script>
+var SECS=["引言","經文世界","回到我們","見證","能，與必","如何頌讚"];
+/* prefix flags: + = 點擊才出現  # = 大字  ~ = 無卡片文字 ; <g>金色 <t>青色 */
+var S=[
+{cover:1},
+// ── 引言 ──
+{sec:0,img:"church"},
+{sec:0,img:"fence"},
+{sec:0,img:"lawsuit"},
+{sec:0,img:"judge"},
+{sec:0,lab:"01　一個故事",ti:"這個笑話，笑的是誰？",it:["+#笑的是<g>我們</g>","+我們心裡常有一把聲：","+<g>「求一下而已，應該不會真的成吧。」</g>"]},
+{sec:0,lab:"01　一個問題",ti:"祈禱，有甚麼用？",it:["令人心平氣和？","改變自己，不是改變事情？","與神傾談，不必有目的？","+今天，我們看一節經文"]},
+{sec:0,lab:"01　以弗所書 3:20",v:{ref:"以弗所書 3:20",l:["神能照著運行在我們心裏的大能，","充充足足地成就一切，","<g>超過我們所求所想的。</g>"]}},
+{sec:0,lab:"01　寫信的人",ti:"這句話，是誰寫的？",it:["不是在順境中寫的","+#他當時正在<g>坐牢</g>","+使徒保羅：沒有自由，不能選擇環境"]},
+// ── 經文世界 ──
+{sec:1,lab:"02　寫信的人",ti:"一封在監牢裡寫的信",it:["3:1「為你們外邦人作基督耶穌被囚的我保羅」","4:1「我為主被囚的」","+#被囚的人，寫下「神能」"]},
+{sec:1,lab:"02　收信的人",ti:"誰收到這封信？",it:["主要是以弗所一帶的<g>外邦信徒</g>（2:11）","+最古老抄本 1:1 沒有「在以弗所」","+可能是傳閱信，送往小亞細亞多間教會"]},
+{sec:1,lab:"02　收信的人",ti:"他們心裡的問題",it:["教會裡，有猶太的血統、傳統、聖經","+#「我真的屬於這裡嗎？」"]},
+{sec:1,lab:"02　以弗所書 2:11–12",v:{ref:"以弗所書 2:11–12",l:["從前你們按肉體是外邦人。","要記得那時候，你們與基督<g>無關</g>，","與以色列選民團體<g>隔絕</g>，","在所應許的約上是<g>局外人</g>，","在世上<g>沒有指望，沒有神</g>。"]}},
+{sec:1,lab:"02　2:12",ti:"他們的處境",dense:1,it:["+與基督<g>無關</g>","+與以色列選民團體<g>隔絕</g>","+在應許的約上是<g>局外人</g>","+<g>沒有指望</g>","+<g>沒有神</g>"]},
+{sec:1,lab:"02　以弗所書 2:13–14",v:{ref:"以弗所書 2:13–14",l:["從前你們是遠離神的人，","<g>如今</g>卻在基督耶穌裏，","靠著他的血，已經得以親近了。","因為他自己是我們的和平，","<g>拆毀了中間隔絕的牆</g>。"]}},
+{sec:1,lab:"02　那堵牆",ti:"那堵牆",it:["可能是聖殿裡，外邦人不得越過的隔牆","+保羅入獄的導火線：被指帶外邦人入聖殿","+被點名的外邦人：以弗所人特羅非摩<br>（使徒行傳 21:28–29）"]},
+{sec:1,lab:"02　以弗所書 2:19",v:{ref:"以弗所書 2:19",l:["這樣，你們不再作外人和客旅，","是與聖徒同國，","是<g>神家裡的人</g>了。"]},it:["+外人 → 同國　　客旅 → <g>家人</g>"]},
+// ── 回到我們 ──
+{sec:2,lab:"03　回到我們",ti:"這種感覺，作為移民的我們，並不陌生",it:["有住、有車、有工開、有交稅","日常生活，與加拿大人沒有分別","+#但總有一樣東西，<g>還未拿到</g>"]},
+{sec:2,lab:"03　你們不再作外人",ti:"保羅說",it:["#「你們<g>不再作外人</g>」","我想，不只是以弗所人想聽到","+#我們，也很想聽到"]},
+{sec:2,lab:"03　這兩年",ti:"Y&amp;F 這兩年多走過的路⋯⋯",dense:1,it:["+第一年（生存）：用 <g>$3.3</g>，兩小時內走最多華超買菜","+省一塊是一塊；未必是沒錢，<g>是怕不夠錢</g>","+走過第一個白色聖誕，在 -30 度下帶孩子步行上學","+找自己專業的工作，也是一種奢侈","+交足表格，卻<g>不代表有身分</g>"]},
+{sec:2,lab:"03　走到盡頭",ti:"走到最後",dense:1,it:["曾經憤怒，曾經爭取","+最後，只能以平常心面對","+當移民部長說：<g>「總有出路，為什麼不試試其他？」</g>","+#連憤怒的力氣，<g>也沒有了</g>","+見步行步，沒有路，就暫時站在這裡"]},
+{sec:2,lab:"03　被擋在牆外",ti:"以弗所人，被擋在牆外",it:["被擋在外面，懷疑自己屬不屬於","+#我想，我們都明白"]},
+// ── 見證 ──
+{sec:3,lab:"04　我的見證",ti:"見證",it:["#分享一個我的見證⋯⋯"]},
+{sec:3,img:"appr",caps:[{t:"「Freddy，有什麼需要我為你禱告？」",c:"l"},{t:"「PR。」",c:"r"}]},
+{sec:3,lab:"04　Appraisal 那天",ti:"他的禱告",it:["「神啊，我大膽地去求，求你給 Freddy 一家 PR 的申請，可以<g>今年之內</g>通過。」","+我心裡想：<g>「別玩了。有甚麼可能。」</g>"]},
+{sec:3,lab:"04　Appraisal 那天",ti:"",it:["「我們只是祈禱，祈禱怎可能真的叫一間酒吧結業？」","#我，<g>就是那班人</g>"]},
+{sec:3,lab:"04　突如其來的驚喜",ti:"11 月 5 日",it:["加拿大政府宣布特別移民政策","+增加 <g>20 萬</g> PR 配額","+其中 <g>3 萬多</g>，給 HK Pathway","+預期 2027 年內，完成所有申請過案"]},
+{sec:3,lab:"04　寫講章的那一天",ti:"寫這篇講章的那一天",it:["WhatsApp 裡，很多朋友、街坊","+都收到了：<g>打手指模</g>的通知信","+#Backlog，從 IRCC<br>轉到了<g>打手指模的店舖</g>"]},
+{sec:3,lab:"04　多謝",ti:"多謝",dense:1,it:["國會議員，在議會為香港人發聲","+民間組織，一直在背後出力","+每一位一起簽名、出席集會的香港人","+#還有我的上司","+「是他，讓我看見，原來可以放膽地求。」"]},
+{sec:3,img:"interview",caps:[{t:"集會那天，接受訪問",c:"l"}]},
+{sec:3,lab:"04　超過所求所想",ti:"直至今日，仍未收到",dense:1,it:["我對神的信心，原來很小","牧師求的：我一家，今年之內","+神讓我看見的：<g>整個群體</g>","+#超過我們所求所想的"]},
+// ── 能，與必 ──
+{sec:4,lab:"05　未完的見證",ti:"我的見證，是未完的",dense:1,it:["「別高興得太早，2027 年也未必做到。」","+他說得對：我現在，仍未收到","+#如果 PR 遲來，甚至不來？","+<g>我還可以怎樣面對神？</g>"]},
+{sec:4,lab:"05　一個誤解",ti:"常見的誤解",it:["#禱告越多，就一定蒙應允？","+我們聽到的見證，多是「求到的人」說的"]},
+{sec:4,img:"bias"},
+{sec:4,lab:"05　回到保羅",ti:"回到保羅",dense:1,it:["寫信時，他仍坐牢，沒有出獄","但他寫：「神<g>能</g>」","+#是「<g>能</g>」，不是「必定」","+這是頌讚，不是應許"],foot:"<b>以弗所書 3:20</b>　神<g>能</g>照著運行在我們心裏的大能充充足足地成就一切，<br>超過我們所求所想的。"},
+// ── 如何頌讚 ──
+{sec:5,lab:"06　一個問題",ti:"一個不能逃避的問題",it:["#我求一樣東西，我知道神能，<br>但祂沒有做。","+#我，還可以怎樣<g>頌讚</g>？"]},
+{sec:5,lab:"06　三個可能",ti:"如果祂沒有做，有三個可能",dense:1,it:["+#祂<g>沒有能力</g>？","+#祂<g>沒有愛</g>？","+#還是，祂有自己的<g>旨意</g>？"]},
+{sec:5,lab:"06　收信的人",ti:"收信的人，也有同樣的問題",it:["他們看見保羅，為外邦人入獄","+心裡想：他為我們出頭，才出事，我們怎麼辦？","+#神為什麼<g>不救他</g>？"]},
+{sec:5,lab:"06　第一",ti:"第一，祂沒有能力？",dense:1,it:["3:20　神<g>能</g>，超過所求所想","+3:7　保羅事奉，靠的是<g>同一股大能</g>","+#保羅沒有功勞，是<g>神做</g>"],foot:"<b>以弗所書 3:7–8</b>　我作了這福音的僕役，是照著神的恩賜，<br>是照他運行的<g>大能</g>賜給我的。雖然我比眾聖徒中最小的還小，<br>他還賜我這恩典，讓我把基督那測不透的豐富傳給外邦人，"},
+{sec:5,lab:"06　第二　祂沒有愛？",v:{ref:"以弗所書 3:14–15",l:["因此，我在<g>父</g>面前屈膝，","天上地上的各家，都是從祂得名。"]},it:["+跪在「<g>父</g>」面前，不是跪在老闆、機器面前"]},
+{sec:5,lab:"06　以弗所書 3:17–19",dense:1,v:{ref:"以弗所書 3:17–19",l:["又要他使基督因著你們的信住在你們心裏，","使你們既在愛中生根立基，","能夠和眾聖徒一同明白基督的愛是何等的長、闊、高、深，","並知道這愛是<g>超過人的知識所能測度</g>的，","為要使你們充滿神一切的豐盛。"]},it:["+#答案：不是祂沒有<g>愛</g>"]},
+{sec:5,lab:"06　第三",ti:"第三，祂有自己的旨意？",it:["3:1「為你們外邦人作了基督耶穌被囚的」","+不是羅馬的囚徒，是<g>基督耶穌的囚徒</g>","+入獄，是「<g>為你們</g>」外邦人"]},
+{sec:5,lab:"06　以弗所書 3:10–11",dense:1,v:{ref:"以弗所書 3:10–11",l:["為要在現今藉著教會，","使天上執政的、掌權的，","知道<g>神百般的智慧</g>。","這是照著神在我們主基督耶穌裏","所完成的<g>永恆的計劃</g>。"]}},
+{sec:5,lab:"06　3:10–11",ti:"這句話，用白話說",dense:1,it:["神要透過<g>教會</g>：猶太人和外邦人，坐在一起","+向天上地上的一切，顯明祂的智慧","+這不是臨時想出來的，是<g>永恆的計劃</g>","+#囚徒不是計劃外的意外，他仍在<g>計劃裏面</g>"]},
+{sec:5,lab:"06　3:13",ti:"不要喪膽",it:["3:13「不要因我為你們所受的患難喪膽，這原是你們的榮耀。」","+痛苦仍然是痛苦","+但在神的計劃裏，這是<g>你們的榮耀</g>"]},
+{sec:5,lab:"06　領袖會倒",ti:"領袖會倒，神不會",it:["保羅會被囚，但神的計劃，不會倒","+我不知道，神為何這樣安排我的 PR","+#但祂的計劃，不會因我們等得辛苦而<g>落空</g>"]},
+{sec:5,lab:"06　這位神",ti:"這位神，是怎樣的一位？",it:["3:10–11　神有自己的<g>旨意</g>","3:14–19　祂是<g>父</g>，愛過於人所能測度","3:20　　　祂<g>能</g>"]},
+{sec:5,lab:"06　這位神",ti:"四種「神」",venn:1,it:["+<g>① 暴君</g>：有能力，沒有愛","+<g>② 無奈的同情者</g>：有愛，沒能力","+<g>③ 神燈精靈</g>：有能力有愛，沒旨意","+<g>④ 父親</g>：三樣都有，可傾談，不能操控"]},
+{sec:5,lab:"06　以弗所書 3:12",dense:1,v:{ref:"以弗所書 3:12",l:["在祂裏面，因信祂，","我們<g>放膽無懼</g>，篤信不疑地","來到神面前。"]},it:["+我可以帶著失望，來到祂面前","+#不是因為 PR，而是因為祂是<g>神</g>"]},
+{sec:5,lab:"06　放膽與頌讚",ti:"放膽，也能頌讚",dense:1,it:["面對一位父親，我可以帶著失望，來到祂面前","+不用假裝沒事","+我可以問、可以求，還可以<g>頌讚</g>","+#就算今年未見，頌讚，是因為祂是<g>神</g>"]},
+{sec:5,lab:"06　祈禱有甚麼用",ti:"祈禱，有甚麼用？",it:["向一位有<g>能力</g>、是<g>父</g>、有自己<g>旨意</g>的神","放膽地求","+#求完，不論結果，繼續<g>頌讚</g>"]},
+{sec:5,lab:"06　馬太福音 7:9",v:{ref:"馬太福音 7:9",l:["你們中間誰有兒子求餅，","反給他石頭呢？","求魚，反給他蛇呢？"]}},
+{sec:5,lab:"06　這個星期",ti:"這個星期",it:["有沒有一樣東西，你很想求，<br>心裡卻有把聲：「求一下而已，應該不會成吧」","+#寫下它，<g>求一求</g>"]},
+{sec:5,lab:"06　以弗所書 3:20–21",v:{ref:"以弗所書 3:20–21",l:["神能照著運行在我們心裏的大能，","充充足足地成就一切，<g>超過我們所求所想的。</g>","願他在教會中，並在基督耶穌裏，","得著榮耀，直到世世代代，永永遠遠。","<g>阿們！</g>"]}}
+];
+var IMGS={interview:"img/interview.webp",appr:"img/appr.webp",bias:"img/bias.webp",church:"img/church.webp",judge:"img/judge.webp",lawsuit:"img/lawsuit.webp",fence:"img/fence.webp"};
+
+function planeSVG(dots,ghost){
+  var o=ghost?'opacity=".38" stroke-dasharray="14 10"':'';
+  var d=(dots||[]).map(function(q,i){return '<g transform="translate('+q[0]+','+q[1]+')"><circle class="dot" style="--i:'+i+'" r="13" fill="#e5484d" stroke="#7a1d22" stroke-width="4"/></g>'}).join('');
+  return '<g '+o+'>'+
+  '<rect x="-52" y="-170" width="84" height="340" rx="22" fill="url(#gw)" stroke="#44552a" stroke-width="6"/>'+
+  '<rect x="-182" y="-66" width="52" height="132" rx="14" fill="url(#gw)" stroke="#44552a" stroke-width="6"/>'+
+  '<path d="M138,0 C138,-32 96,-38 40,-38 L-178,-24 L-178,24 L40,38 C96,38 138,32 138,0 Z" fill="url(#gb)" stroke="#44552a" stroke-width="6"/>'+
+  '<ellipse cx="74" cy="0" rx="30" ry="19" fill="#bfe3ee" stroke="#44552a" stroke-width="4"/>'+
+  '<ellipse cx="146" cy="0" rx="9" ry="64" fill="rgba(255,255,255,.45)"/>'+
+  '<circle cx="-12" cy="-60" r="22" fill="#44552a"/><circle cx="-12" cy="60" r="22" fill="#44552a"/>'+
+  (ghost?'':d)+'</g>';
+}
+function bubble(x,y,w,h,tx,ty,lines){
+  return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="34" fill="#fff" stroke="#0E161D" stroke-width="6"/>'+
+  '<polygon points="'+(tx-26)+','+(y+h-4)+' '+(tx+26)+','+(y+h-4)+' '+tx+','+ty+'" fill="#fff" stroke="#0E161D" stroke-width="6" stroke-linejoin="round"/>'+
+  '<rect x="'+(tx-24)+'" y="'+(y+h-9)+'" width="48" height="10" fill="#fff"/>'+
+  lines.map(function(t,i){return '<text x="'+(x+w/2)+'" y="'+(y+62+i*60)+'" font-size="54" font-weight="900" fill="#0E161D" text-anchor="middle" font-family="inherit">'+t+'</text>'}).join('')+'</g>';
+}
+function bust(kind){
+  var h='<path d="M-100,0 C-100,-48 -58,-64 0,-64 C58,-64 100,-48 100,0 Z" fill="'+(kind=='g'?'#5b6b3a':'#e9eef2')+'" stroke="#2c3820" stroke-width="5"/>'+
+  '<rect x="-16" y="-86" width="32" height="30" fill="#e6b88c"/>'+
+  '<circle cx="0" cy="-122" r="58" fill="url(#gs)" stroke="#a9744a" stroke-width="5"/>'+
+  '<circle cx="-22" cy="-124" r="11" fill="#fff"/><circle cx="22" cy="-124" r="11" fill="#fff"/><circle cx="-20" cy="-122" r="6" fill="#2b1d12"/><circle cx="24" cy="-122" r="6" fill="#2b1d12"/>'+
+  '<path d="M-20,-96 Q0,-80 20,-96" fill="none" stroke="#7a3d2a" stroke-width="5" stroke-linecap="round"/>';
+  if(kind=='g'){h+='<path d="M-62,-140 C-62,-208 62,-208 62,-140 Z" fill="#5b6b3a" stroke="#2c3820" stroke-width="5"/><rect x="-70" y="-146" width="140" height="16" rx="8" fill="#3f4a29"/><circle cx="0" cy="-174" r="10" fill="#D4AA55"/><path d="M-24,-108 Q0,-100 24,-108" fill="none" stroke="#5a3b24" stroke-width="7" stroke-linecap="round"/>'}
+  else{h+='<path d="M-56,-130 C-50,-190 50,-190 56,-130 C30,-150 -30,-150 -56,-130 Z" fill="#5a3b24"/><circle cx="-22" cy="-124" r="19" fill="none" stroke="#2b1d12" stroke-width="5"/><circle cx="22" cy="-124" r="19" fill="none" stroke="#2b1d12" stroke-width="5"/><line x1="-3" y1="-124" x2="3" y2="-124" stroke="#2b1d12" stroke-width="5"/>'}
+  return h;
+}
+function biasSVG(){
+  var strip=function(ox,t){return '<rect x="'+ox+'" y="0" width="540" height="92" rx="26" fill="#FFF3C4" stroke="#0E161D" stroke-width="6"/><text x="'+(ox+270)+'" y="64" font-size="52" font-weight="900" fill="#0E161D" text-anchor="middle" font-family="inherit">'+t+'</text>'};
+  var frame=function(ox,c1,c2,id){return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+c1+'"/><stop offset="1" stop-color="'+c2+'"/></linearGradient></defs><rect x="'+ox+'" y="92" width="540" height="520" fill="url(#'+id+')" stroke="#0E161D" stroke-width="6"/>'};
+  var cloud=function(x,y,k){return '<g transform="translate('+x+','+y+') scale('+k+')" fill="#fff" opacity=".85"><ellipse cx="0" cy="0" rx="60" ry="26"/><ellipse cx="40" cy="-14" rx="40" ry="26"/><ellipse cx="-36" cy="-10" rx="34" ry="22"/></g>'};
+  var wing=[[-14,-128],[-6,-82],[-20,118],[2,76],[-150,34],[-146,-34],[-70,12]];
+  var defs='<defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9db36d"/><stop offset="1" stop-color="#6f8545"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bf79"/><stop offset="1" stop-color="#6a7f43"/></linearGradient><radialGradient id="gs" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#ffe0bd"/><stop offset="1" stop-color="#e6b88c"/></radialGradient></defs>';
+  // panel 1
+  var p1='<g>'+frame(0,'#8fd0ee','#fde7b4','b1')+strip(0,'戰後檢查返航飛機')+cloud(100,190,1)+cloud(430,160,.8)+
+   '<g transform="translate(270,370) rotate(-8) scale(1.1)">'+planeSVG(wing)+'</g></g>';
+  // panel 2
+  var rings=[[-14,-128],[-6,-82],[-20,118],[2,76],[-150,34],[-146,-34]].map(function(q){return '<circle class="ring" cx="'+q[0]+'" cy="'+q[1]+'" r="18" fill="none" stroke="#e5484d" stroke-width="6"/>'}).join('');
+  var dots2=wing.map(function(q){return '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="13" fill="#e5484d" stroke="#7a1d22" stroke-width="4"/>'}).join('');
+  var p2='<g class="st"><g transform="translate(570,0)">'+frame(0,'#f6dfb6','#d9b98a','b2')+strip(0,'將軍：加強哪裡？')+
+   '<g transform="translate(160,400) rotate(-8) scale(.62)">'+planeSVG(null)+dots2+rings+'</g>'+
+   bust('g').replace(/^/,'<g transform="translate(400,600)">')+'</g>'+
+   bubble(20,112,500,140,400,330,['中彈最多的地方，','就加強！']).replace('<g>','<g>')+'</g></g>';
+  // panel 3
+  var p3='<g class="st"><g transform="translate(1140,0)">'+frame(0,'#2a3a52','#4b4064','b3')+strip(0,'但是……')+
+   '<g class="flt"><g transform="translate(390,400) rotate(35) scale(.46)">'+planeSVG(null,true)+'</g></g>'+
+   '<g class="flt" style="animation-delay:-1.4s"><g transform="translate(455,520) rotate(70) scale(.36)">'+planeSVG(null,true)+'</g></g>'+
+   '<text x="300" y="350" font-size="84" font-weight="900" fill="#D4AA55" font-family="inherit">?</text><text x="480" y="440" font-size="70" font-weight="900" fill="#D4AA55" font-family="inherit">?</text>'+
+   '<g transform="translate(140,600)">'+bust('e')+'</g>'+
+   bubble(20,112,500,140,150,350,['你只看見','飛回來的！'])+'</g></g>';
+  return '<svg class="cmx" viewBox="-10 -10 1700 640" xmlns="http://www.w3.org/2000/svg">'+defs+p1+p2+p3+'</svg>';
+}
+function vennSVG(){
+  var P='cx="200" cy="210" r="180"',L='cx="440" cy="210" r="180"',W='cx="320" cy="420" r="180"';
+  return '<svg viewBox="0 0 640 640" xmlns="http://www.w3.org/2000/svg">'+
+  '<defs><clipPath id="cP"><circle '+P+'/></clipPath><clipPath id="cL"><circle '+L+'/></clipPath><clipPath id="cW"><circle '+W+'/></clipPath>'+
+  '<mask id="mP" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><circle '+P+' fill="#fff"/><circle '+L+' fill="#000"/><circle '+W+' fill="#000"/></mask>'+
+  '<mask id="mL" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><circle '+L+' fill="#fff"/><circle '+P+' fill="#000"/><circle '+W+' fill="#000"/></mask>'+
+  '<mask id="mPL" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="640"><g clip-path="url(#cL)"><circle '+P+' fill="#fff"/></g><circle '+W+' fill="#000"/></mask></defs>'+
+  '<g class="vc" style="--d:.3s"><circle '+P+' fill="rgba(212,170,85,.16)" stroke="#D4AA55" stroke-width="6"/></g>'+
+  '<g class="vc" style="--d:.7s"><circle '+L+' fill="rgba(93,179,171,.16)" stroke="#5DB3AB" stroke-width="6"/></g>'+
+  '<g class="vc" style="--d:1.1s"><circle '+W+' fill="rgba(243,239,231,.12)" stroke="#F3EFE7" stroke-width="6"/></g>'+
+  '<g class="hl k1" data-k="1"><rect width="640" height="640" fill="#c8574f" opacity=".8" mask="url(#mP)"/><text x="115" y="262" class="vt" style="opacity:1;fill:#fff;font-size:56px">①</text></g>'+
+  '<g class="hl k2" data-k="2"><rect width="640" height="640" fill="#5DB3AB" opacity=".8" mask="url(#mL)"/><text x="525" y="262" class="vt" style="opacity:1;fill:#0E161D;font-size:56px">②</text></g>'+
+  '<g class="hl k3" data-k="3"><rect width="640" height="640" fill="#9a86c9" opacity=".85" mask="url(#mPL)"/><text x="320" y="170" class="vt" style="opacity:1;fill:#fff;font-size:56px">③</text></g>'+
+  '<g class="hl k4" data-k="4"><g clip-path="url(#cL)"><g clip-path="url(#cW)"><circle class="pulse" '+P+' fill="#D4AA55" opacity=".9"/></g></g><text x="320" y="306" class="vt" style="opacity:1;fill:#0E161D;font-size:60px">④</text></g>'+
+  '<g style="paint-order:stroke" stroke="#0E161D" stroke-width="8"><text class="vt" x="112" y="172" fill="#F3EFE7">能力</text><text class="vt" x="528" y="172" fill="#F3EFE7">愛</text><text class="vt" x="320" y="548" fill="#F3EFE7">旨意</text></g></svg>';
+}
+function sync(){var sl=slides[cur];sl.querySelectorAll('.hl').forEach(function(h){var c=sl.querySelector('.card[data-k="'+h.dataset.k+'"]');h.classList.toggle('on',!!(c&&c.classList.contains('on')))})}
+var deck=document.getElementById('deck'),nav=document.getElementById('nav'),pg=document.getElementById('pg'),bar=document.getElementById('bar');
+function md(s){return s}
+function build(){
+  S.forEach(function(d,i){
+    var el=document.createElement('section');el.className='slide'+(d.cover?' cover':'')+(d.dense?' dense':'');
+    var h='';
+    if(d.img){el.classList.add('pic');h='<div class="pbg" style="background-image:url('+IMGS[d.img]+')"></div><img class="pimg" src="'+IMGS[d.img]+'" alt="">'+(d.caps||[]).map(function(c){return '<div class="pcap st '+c.c+'">'+c.t+'</div>'}).join('')}
+    else if(d.bias||d.venn){
+      h='<div class="label">'+d.lab+'</div><div class="content"><h1>'+d.ti+'</h1>';
+      if(d.bias)h+=biasSVG();
+      else{var k=0;h+='<div class="vrow"><div class="vsvg">'+vennSVG()+'</div><div class="vcol">'+d.it.map(function(x){k++;return '<div class="card st" data-k="'+k+'">'+x.replace(/^\+/,'')+'</div>'}).join('')+'</div></div>'}
+      h+='</div>';
+    }
+    else if(d.cover){
+      var t="超過所求所想".split('').map(function(c,k){return '<span style="transition-delay:'+(0.3+k*0.12)+'s">'+c+'</span>'}).join('');
+      h='<div class="content"><h1>'+t+'</h1><div class="rule"></div><div class="sub">以弗所書 3:20</div><div class="sub2">祈禱，有甚麼用？</div></div><div class="hint">← → 翻頁　點擊／空白鍵：逐點顯示　F 全螢幕　下方章節可點擊　數字鍵 1–6 跳章</div>';
+    }else{
+      h='<div class="label">'+d.lab+'</div><div class="content">';
+      if(d.ti)h+='<h1>'+d.ti+'</h1>';
+      if(d.v){h+='<div class="verse">'+d.v.l.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>'}
+      (d.it||[]).forEach(function(x){
+        var st=false,big=false,plain=false;
+        while(/^[+#~]/.test(x)){var c=x[0];if(c=='+')st=true;if(c=='#')big=true;if(c=='~')plain=true;x=x.slice(1)}
+        h+='<div class="'+(plain?'plain':'card')+(big?' big':'')+(st?' st':'')+'">'+x+'</div>';
+      });
+      if(d.foot)h+='<div class="foot">'+d.foot+'</div>';
+      h+='</div>';
+    }
+    el.innerHTML=h;deck.appendChild(el);
+  });
+  nav.innerHTML=SECS.map(function(s){return '<span>'+s+'</span>'}).join('');
+}
+build();
+var slides=[].slice.call(document.querySelectorAll('.slide')),cur=-1;
+function steps(i){return slides[i].querySelectorAll('.st')}
+function show(n,dir,allOn){
+  n=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach(function(s,i){
+    if(i===n){s.classList.add('active');s.classList.remove('prev')}
+    else{s.classList.remove('active');s.classList.toggle('prev',i<n)}
+  });
+  var st=steps(n);[].forEach.call(st,function(e){e.classList.toggle('on',!!allOn)});
+  cur=n;var d=S[n];
+  bar.style.width=(n/(slides.length-1)*100)+'%';
+  var cv=!!d.cover;nav.classList.toggle('hide',cv);pg.classList.toggle('hide',cv);
+  [].forEach.call(nav.children,function(e,i){var on=(i===d.sec);e.classList.toggle('on',on);e.textContent=(on?'● ':'')+SECS[i]});
+  pg.textContent=(n+1)+' / '+slides.length;sync();
+  try{history.replaceState(null,'','#'+(n+1))}catch(e){location.hash=(n+1)}
+}
+function next(){
+  var st=steps(cur),hid=[].filter.call(st,function(e){return !e.classList.contains('on')});
+  if(hid.length){hid[0].classList.add('on');sync()}else if(cur<slides.length-1){show(cur+1,1,false)}
+}
+function prev(){
+  var on=[].filter.call(steps(cur),function(e){return e.classList.contains('on')});
+  if(on.length){on[on.length-1].classList.remove('on');sync()}else if(cur>0){show(cur-1,-1,true)}
+}
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next()}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev()}
+  else if(k==='ArrowDown'){e.preventDefault();show(cur+1,1,false)}
+  else if(k==='ArrowUp'){e.preventDefault();show(cur-1,-1,true)}
+  else if(/^[1-6]$/.test(k)){jump(+k-1)}
+  else if(k==='Home'){show(0,-1,false)}
+  else if(k==='End'){show(slides.length-1,1,false)}
+  else if(k==='f'||k==='F'){try{var r=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else r.requestFullscreen()}catch(x){}}
+});
+var sx=null;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(sx===null)return;if(e.target.closest('#nav')){sx=null;return}var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){dx<0?next():prev()}else{next()}sx=null});
+function jump(sec){for(var i=0;i<S.length;i++){if(S[i].sec===sec){show(i,i>cur?1:-1,false);return}}}
+document.addEventListener('click',function(e){var sp=e.target.closest('#nav span');if(sp){e.stopPropagation();jump([].indexOf.call(nav.children,sp));return}
+  if(e.target.closest('#nav'))return;
+  var w=window.innerWidth;if(e.clientX<w*0.18)prev();else next()});
+function fit(){var s=Math.min(window.innerWidth/1920,window.innerHeight/1080);document.getElementById('stage').style.transform='scale('+s+')'}
+window.addEventListener('resize',fit);fit();
+var st=document.getElementById('stars');
+for(var i=0;i<26;i++){var d=document.createElement('div');d.className='star';d.style.left=Math.random()*100+'%';d.style.top=Math.random()*90+'%';d.style.animationDelay=(Math.random()*6)+'s';d.style.animationDuration=(5+Math.random()*6)+'s';st.appendChild(d)}
+var h=parseInt((location.hash||'').replace('#',''),10);
+show(isNaN(h)?0:h-1,1,false);
+</script>
+</body>
+</html>
