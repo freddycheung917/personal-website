@@ -148,6 +148,13 @@
     -webkit-box-decoration-break:clone; box-decoration-break:clone;
     white-space:nowrap;
   }
+  /* 重點句 highlight：同 C 款底線光暈，容許跨行 */
+  mark.keyline{
+    color:#fff; font-weight:900; padding-bottom:.08em;
+    background:linear-gradient(90deg,transparent,rgba(255,183,71,.95),transparent) left bottom/100% .07em no-repeat;
+    text-shadow:0 0 .6em rgba(255,183,71,.75), 0 0 1.4em rgba(255,150,40,.45);
+    -webkit-box-decoration-break:clone; box-decoration-break:clone;
+  }
   .cite{ font-family:var(--sans); font-size:calc(1.9cqw * var(--fs,1)); color:var(--dim); letter-spacing:.3em; margin-top:2.6cqw; }
 
   /* reading pages */
@@ -525,9 +532,10 @@ var S = [
   note:"聖經兩次話佢「把這一切的事存在心裏」。" },
 
 { sec:"二、馬利亞", mood:"cluster", label:"計唔清，仍尊主為大",
-  html:'<div class="bigline">「出於上帝的話，<br><em>沒有一句不帶能力的。</em>」</div>'
-     + '<div class="body" style="margin-top:3cqw">佢計唔清前面點樣，但清楚知道講呢句話嘅係邊一位；<br>睇唔清未來，但記得上帝點樣對待佢嘅子民。<br><em>「我心尊主為大；我靈以上帝我的救主為樂。」</em></div>',
-  note:"信仰焦點唔係願望會唔會成真，而係跟隨嗰一位值唔值得信靠——世人眼中「反智」，其實最有智慧。\n佢即刻起身去搵伊利莎白，兩個女人一齊確認：上帝真係做緊嘢。" },
+  html:'<div class="bigline" style="font-size:calc(4.3cqw * var(--fs,1))">「出於上帝的話，<br><em>沒有一句不帶能力的。</em>」</div>'
+     + '<div class="body" style="margin-top:2.4cqw;font-size:calc(2.8cqw * var(--fs,1));line-height:1.58">佢計唔清前面點樣，但清楚知道講呢句話嘅係邊一位；<br>睇唔清未來，但記得上帝點樣對待佢嘅子民。<br><em>「我心尊主為大；我靈以上帝我的救主為樂。」</em></div>'
+     + '<div class="body" style="margin-top:2.4cqw;line-height:1.6"><mark class="keyline">信仰嘅焦點，唔係我嘅願望會唔會成真，而係我跟隨嘅嗰一位，值唔值得信靠。喺世人眼中，呢個好似好「反智」。</mark></div>',
+  note:"信仰嘅焦點，唔係我嘅願望會唔會成真，而係我跟隨嘅嗰一位，值唔值得信靠。喺世人眼中，呢個好似好「反智」——其實最有智慧。\n佢即刻起身去搵伊利莎白，兩個女人一齊確認：上帝真係做緊嘢。" },
 
 { sec:"二、馬利亞", mood:"sparse", label:"經驗越多，越難相信？",
   html:'<div class="cols vs">'
@@ -536,10 +544,10 @@ var S = [
      + '</div><div class="sub">有時，經驗越多，越難相信；越後生，反而越敢交托。</div>',
   note:"同撒迦利亞對照：經驗可以成為信心嘅攔阻，年輕反而敢交托。" },
 
-{ sec:"二、馬利亞", mood:"cluster", label:"馬利亞小結：你計唔清，神清楚", cls:"center",
-  html:'<div class="quote">馬利亞嘅「不要怕」，唔係話前面冇風險——<br>係話：<span class="hl">你計唔清嘅嘢，神清楚。</span></div>'
+{ sec:"二、馬利亞", mood:"cluster", label:"馬利亞小結：信心放係神嘅本身", cls:"center",
+  html:'<div class="quote">不是不規劃人生，<br>而係要知道<span class="hl">生命無常</span>。<br>年輕嘅馬利亞提醒我哋，<br>要將信心放係<span class="hl">神嘅本身</span>。</div>'
      + '<div class="sub">當年決定嚟加拿大，如果早知搵工幾難、冬天幾凍，你仲會唔會嚟？<br>馬利亞至少仲有一首歌。下一個人，聖經連佢一句說話都冇記錄。</div>',
-  note:"計劃被打亂嘅人生：退休變照顧父母、一份報告改變晒計劃。\n轉場去約瑟。" },
+  note:"不是不規劃人生，而係要知道生命無常。年輕嘅馬利亞提醒我哋，要將信心放係神嘅本身。\n計劃被打亂嘅人生：退休變照顧父母、一份報告改變晒計劃。\n轉場去約瑟。" },
 
 /* ---------- 三、約瑟 ---------- */
 { sec:"三、約瑟", mood:"one", label:"三、約瑟：義人話不多，默默承擔嘅怕", cls:"center",
